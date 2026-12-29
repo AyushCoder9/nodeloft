@@ -25,7 +25,7 @@
   --color-bg: var(--bg); --color-surface: var(--surface); --color-raised: var(--raised); --color-line: var(--line); --color-line-strong: var(--line-strong);
   --color-fg: var(--fg); --color-dim: var(--dim); --color-faint: var(--faint); --color-brand: var(--brand); --color-brand-strong: var(--brand-strong); --color-brand-soft: var(--brand-soft); --color-brand-text: var(--brand-text); --color-violet: var(--violet);
   --color-ok: var(--ok); --color-warn: var(--warn); --color-bad: var(--bad); --color-bad-soft: var(--bad-soft);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif; --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif; --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --shadow-pop: var(--shadow);
 }
 @layer base {

@@ -15,7 +15,7 @@ If a page cannot be read, say so in the result instead of guessing. List the add
 export async function runAgentNode(c: RunContext, goal: string): Promise<RunResult> {
   if (env.testAi) { await spend(c.who, "agent"); await c.onDelta("[Test agent] "); return { outputs: { text: [{ t: "text", text: `[Test agent] ${goal.slice(0, 120)}` }] }, model: "test" }; }
   const p = c.node.params, max = Math.min(12, Math.max(2, Number(p.maxSteps) || 6));
-  return withTextModel(c.who, String(p.model || "auto"), "agent", async ({ model, id, signal, started }) => {
+  return withTextModel(c.who, String(p.model || "auto"), "agent", async ({ model, id, signal, alive }) => {
     const agent = new ToolLoopAgent({
       model, instructions: RULES, maxOutputTokens: 6000, maxRetries: 0, providerOptions: quick(id), stopWhen: isStepCount(max),
       prepareStep: ({ stepNumber }) => (stepNumber >= max - 1 ? { toolChoice: "none" as const } : {}),
@@ -25,7 +25,7 @@ export async function runAgentNode(c: RunContext, goal: string): Promise<RunResu
     let text = "";
     for await (const p of r.stream) {
       if (p.type === "error") throw p.error;
-      if (p.type === "tool-call" || p.type === "text-delta") started();
+      if (!p.type.startsWith("start")) alive();
       if (p.type === "text-delta") { text += p.text; await c.onDelta(p.text); }
     }
     const final = (await r.text).trim() || text.trim();

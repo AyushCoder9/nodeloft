@@ -23,7 +23,7 @@ export function LiveCanvas({ demo, prompt, stage }: { demo: Demo; prompt: string
     setBusy(true);
     if (mode === "build") {
       setState(all("hidden")); setTyped("");
-      for (let i = 1; i <= prompt.length; i++) { await wait(22); if (!alive(t)) return; setTyped(prompt.slice(0, i)); }
+      for (let i = 3; i < prompt.length + 3; i += 3) { await wait(70); if (!alive(t)) return; setTyped(prompt.slice(0, i)); }
       for (const n of demo.nodes) { await wait(170); if (!alive(t)) return; setState((s) => ({ ...s, [n.id]: "idle" })); }
       await wait(350);
     } else setState(all(mode === "change" ? "saved" : "idle"));
@@ -36,8 +36,7 @@ export function LiveCanvas({ demo, prompt, stage }: { demo: Demo; prompt: string
 
   useEffect(() => { const el = box.current!; const ro = new ResizeObserver(() => setScale(el.clientWidth / SPACE.w)); ro.observe(el); return () => ro.disconnect(); }, []);
   useEffect(() => {
-    if (stage) { const f = requestAnimationFrame(() => void play(stage)); return () => { cancelAnimationFrame(f); token.current++; }; }
-    const io = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { io.disconnect(); void play("build"); } }, { threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => { if (e!.isIntersecting) { io.disconnect(); void play(stage ?? "build"); } }, { threshold: 0.35 });
     io.observe(box.current!);
     return () => { io.disconnect(); token.current++; };
   }, [stage, play]);

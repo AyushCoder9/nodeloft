@@ -44,8 +44,8 @@ export function explain(e: unknown, label: string): Problem {
 }
 const retryable = (e: unknown) => { const s = statusOf(e); return s === undefined ? !(e instanceof Problem) : s === 429 || s === 404 || s >= 500; };
 
-/** Call `started` when the first words arrive. Until then a slow model may be replaced. */
-export interface Attempt { model: LanguageModel; id: string; signal: AbortSignal; started: () => void }
+/** Call `alive` whenever something arrives. A model that goes quiet is replaced, before or after its first words. */
+export interface Attempt { model: LanguageModel; id: string; signal: AbortSignal; alive: () => void }
 /** Cloudflare wants text in every message, while the SDK leaves it empty after a tool call. */
 const plainMessages: typeof fetch = (url, init) => {
   if (typeof init?.body !== "string") return fetch(url, init);
@@ -63,7 +63,7 @@ export async function withTextModel<T>(who: Payer, modelId: string, metric: "tex
   let last: unknown, paid = false;
   for (const [i, id] of list.entries()) {
     const m = modelById(id), stop = new AbortController(), final = i === list.length - 1;
-    let model: LanguageModel, begun = false;
+    let model: LanguageModel;
     if (m?.provider === "cloudflare" && m.family === "text") {
       if (!env.cloudflare) throw new Problem(503, `${m.label} is not connected yet.`, "Choose another model.");
       try { await spend(who, paid ? null : metric, { metric: "neurons", amount: NEURONS[metric] }); } catch (e) { if (auto && !final && e instanceof Problem && e.extra?.limit === "site") continue; throw e; }
@@ -71,15 +71,16 @@ export async function withTextModel<T>(who: Payer, modelId: string, metric: "tex
     } else if (paid && m?.provider === "google") model = provider("google", mine ?? env.googleAi!)(id);
     else { const k = await keyFor(who, id, metric); model = provider(k.name, k.key)(id); }
     paid = true;
-    const timer = setTimeout(() => stop.abort(Object.assign(new Error(`${id} stayed silent`), { statusCode: 503 })), !auto ? 75_000 : final ? 35_000 : metric === "agent" && i === 0 ? 5_000 : metric === "agent" ? 15_000 : id === "gemma-4-26b" ? 25_000 : 8_000);
-    try { return await call({ model, id, signal: o.signal ? AbortSignal.any([o.signal, stop.signal]) : stop.signal, started: () => { begun = true; clearTimeout(timer); } }); }
+    const quiet = () => stop.abort(Object.assign(new Error(`${id} stayed silent`), { statusCode: 503 }));
+    let timer = setTimeout(quiet, !auto ? 75_000 : final ? 35_000 : metric === "agent" && i === 0 ? 5_000 : metric === "agent" ? 15_000 : id === "gemma-4-26b" ? 25_000 : 8_000);
+    try { return await call({ model, id, signal: o.signal ? AbortSignal.any([o.signal, stop.signal]) : stop.signal, alive: () => { clearTimeout(timer); timer = setTimeout(quiet, 12_000); } }); }
     catch (e) {
       last = stop.signal.aborted ? stop.signal.reason : e;
       if (o.signal?.aborted) throw e;
       const next = retryable(last) || (auto && statusOf(last) === 400);
       if (auto && next) resting.set(id, Date.now() + (modelById(id)?.provider === "google" ? 5 * 60_000 : 20_000));
-      // A text answer cannot change writer half way. An agent can, because the canvas keeps its progress.
-      if ((begun && metric === "text") || final || !next) break;
+      // Changing model half way is fine: a finished answer replaces what was shown, and the agent's canvas keeps its progress.
+      if (final || !next) break;
     } finally { clearTimeout(timer); }
   }
   throw explain(last, auto ? "The free AI service" : modelById(modelId)!.label);
@@ -93,10 +94,10 @@ export async function askText(who: Payer, a: Ask): Promise<{ text: string } & Us
   if (env.testAi) { await spend(who, "text"); return fake.text(a); }
   const images = await Promise.all((a.images ?? []).slice(0, 10).map((b) => sharp(b).rotate().resize(1536, 1536, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()));
   const messages: ModelMessage[] = [{ role: "user", content: [...images.map((image) => ({ type: "file" as const, data: new Uint8Array(image), mediaType: "image/jpeg" })), { type: "text" as const, text: a.prompt }] }];
-  return withTextModel(who, a.model, "text", async ({ model, id, signal, started }) => {
+  return withTextModel(who, a.model, "text", async ({ model, id, signal, alive }) => {
     let failed: unknown, text = "";
     const r = streamText({ model, messages, instructions: a.system || undefined, temperature: a.temperature, maxOutputTokens: a.maxTokens, maxRetries: 0, abortSignal: signal, providerOptions: quick(id), onError: ({ error }) => { failed = error; } });
-    for await (const part of r.textStream) { if (part) started(); text += part; await a.onDelta?.(part); }
+    for await (const part of r.textStream) { alive(); text += part; await a.onDelta?.(part); }
     if (failed) throw failed;
     if (!text.trim()) throw new Problem(422, "The model returned an empty answer.", "Change the prompt, or allow a longer answer.");
     return { text, tokens: (await r.usage).totalTokens, model: id };

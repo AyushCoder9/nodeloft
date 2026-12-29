@@ -70,7 +70,7 @@ export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void)
   const run = { run_workflow: tool({ description: "Run the finished workflow. Only works when there are no problems.", inputSchema: z.object({}), execute: async () => { const f = s.issues().filter((i) => i.level === "error"); if (f.length) return { problems: f.map((i) => i.message) }; ran = true; emit({ type: "run" }); return "Started. The person sees the results on the canvas."; } }) };
 
   const history: ModelMessage[] = req.history.slice(-8).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text || (m.ask ? `I asked: ${m.ask.question}` : "Done.") }));
-  await withTextModel(req.who, req.model ?? "auto", "agent", async ({ model, id, signal, started }) => {
+  await withTextModel(req.who, req.model ?? "auto", "agent", async ({ model, id, signal, alive }) => {
     let nudge = false;
     const agent = new ToolLoopAgent({ model, instructions: instructions(req.mode), tools: { ...read, ...(canEdit ? write : {}), ...(req.mode === "auto" ? run : {}) }, temperature: 0.2, maxOutputTokens: 8000, maxRetries: 0, providerOptions: quick(id), stopWhen: [isStepCount(14), () => asked],
       // Building starts with a tool, never with a promise to build. The last round must edit. Gemini cannot be forced with a tool this rich.
@@ -79,7 +79,7 @@ export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void)
     const r = await agent.stream({ messages: [...history, { role: "user", content: `${req.message}\n\n<canvas>\n${s.describe()}\n</canvas>` }], abortSignal: signal });
     for await (const p of r.stream) {
       if (p.type === "error") throw p.error;
-      if (p.type === "tool-call" || p.type === "text-delta") started();
+      if (!p.type.startsWith("start")) alive();
       if (p.type === "text-delta") emit({ type: "text", text: p.text });
     }
     await r.text;
