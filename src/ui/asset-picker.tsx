@@ -15,7 +15,6 @@ function Picker({ kind, onPick, onClose }: { kind: AssetItem["kind"]; onPick: (f
       <label className="relative mb-4 block"><Search className="absolute left-3 top-2.5 size-4 text-faint" /><input className="field pl-9" placeholder="Search by name" value={q} onChange={(e) => setQ(e.target.value)} autoFocus aria-label="Search files" /></label>
       {!list ? <Spinner /> : !list.length ? <p className="py-10 text-center text-dim">{q ? "Nothing matches." : `No ${kind} files yet. Upload one first.`}</p> : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{list.map((a) => <button key={a.id} className="card overflow-hidden text-left hover:border-brand" onClick={() => onPick(asFile(a))}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <span className="grid aspect-square place-items-center bg-raised">{a.kind === "image" ? <img src={fileUrl(a.id, true)} alt="" loading="lazy" className="size-full object-cover" /> : <span className="text-sm text-dim">{a.kind}</span>}</span><span className="block truncate px-2.5 py-2 text-xs">{a.name}</span></button>)}</div>)}
     </Dialog>
   );
@@ -27,7 +26,6 @@ export function FileField({ kind, value, onChange, disabled, compact }: { kind: 
   const take = async (file?: File) => { if (!file) return; setShare(0); try { onChange(await uploadFile(file, setShare)); } catch (e) { showError(e); } setShare(null); };
   if (value) return (
     <div className="group/file relative">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       {value.t === "image" ? <img src={fileUrl(value.asset, compact)} alt={value.name} draggable={false} className={`w-full rounded-lg bg-raised object-cover ${compact ? "h-44" : "max-h-80 object-contain"}`} /> : value.t === "video" ? <video src={fileUrl(value.asset)} controls preload="metadata" className="nodrag w-full rounded-lg bg-black" /> : <audio src={fileUrl(value.asset)} controls preload="metadata" className="nodrag w-full" />}
       <div className="mt-1.5 flex items-center gap-2 text-xs text-dim"><span className="min-w-0 flex-1 truncate">{value.name}</span>{!disabled && <button className="flex items-center gap-1 hover:text-fg" onClick={() => onChange(null)}><X className="size-3.5" />Remove</button>}</div>
     </div>

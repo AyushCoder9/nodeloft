@@ -20,7 +20,9 @@
     "eval:agent": "tsx scripts/eval-agent.ts",
     "models:check": "tsx scripts/check-models.ts",
     "templates:build": "tsx scripts/build-templates.ts",
-    "test:engine": "vitest run -c vitest.integration.config.ts"
+    "test:engine": "vitest run -c vitest.integration.config.ts",
+    "vercel-build": "tsx scripts/before-deploy.ts && next build",
+    "check": "npm run typecheck && npm run lint && npm test && npm run test:engine"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.129",
@@ -49,6 +51,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.19.5",

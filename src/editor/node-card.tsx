@@ -27,7 +27,7 @@ function Port({ node, port, side }: { node: GraphNode; port: PortDef; side: "in"
   const color = `var(--t-${port.type})`;
   return (
     <div className={`relative flex h-6 items-center text-xs text-dim transition-opacity ${side === "out" ? "justify-end text-right" : ""} ${fit === false ? "opacity-30" : ""}`}>
-      <Handle type={side === "in" ? "target" : "source"} position={side === "in" ? Position.Left : Position.Right} id={port.id} aria-label={`${port.label}, ${port.type}`} title={`${port.label}: ${port.type}${port.required ? ", needed" : ""}${port.multiple ? ", takes several" : ""}`}
+      <Handle type={side === "in" ? "target" : "source"} position={side === "in" ? Position.Left : Position.Right} id={port.id} role="img" aria-label={`${port.label}, ${port.type}`} title={`${port.label}: ${port.type}${port.required ? ", needed" : ""}${port.multiple ? ", takes several" : ""}`}
         className="port" style={{ [side === "in" ? "left" : "right"]: -14, width: 12, height: 12, background: wired ? color : "var(--surface)", border: `2px ${port.required || side === "out" || wired ? "solid" : "dashed"} ${color}`, boxShadow: fit ? `0 0 0 5px color-mix(in srgb, ${color} 30%, transparent)` : undefined }} />
       <span className="truncate">{port.label}{port.required && !wired && <span className="text-bad"> *</span>}</span>
     </div>

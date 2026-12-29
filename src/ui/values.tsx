@@ -15,7 +15,6 @@ function Media({ v, small, onOpen }: { v: Extract<Value, { asset: string }>; sma
   const src = fileUrl(v.asset, small && v.t === "image");
   if (v.t === "video") return <video src={src} controls preload="metadata" className="nodrag w-full rounded-lg bg-black" />;
   if (v.t === "audio") return <audio src={src} controls preload="metadata" className="nodrag w-full" />;
-  // eslint-disable-next-line @next/next/no-img-element -- files are private and already sized
   const img = <img src={src} alt="Result" loading="lazy" decoding="async" draggable={false} width={v.w} height={v.h} className={small ? "block w-full rounded-lg bg-raised object-cover" : "block h-auto w-full rounded-lg bg-raised object-cover"} style={small ? { height: "auto", aspectRatio: "var(--shape, auto)", maxHeight: "var(--tall, none)" } : undefined} />;
   return onOpen ? <button onClick={onOpen} className="group/img relative block w-full" aria-label="Open image">{img}<Maximize2 className="absolute right-2 top-2 size-6 rounded-md bg-black/60 p-1 text-white opacity-0 transition-opacity group-hover/img:opacity-100" /></button> : img;
 }

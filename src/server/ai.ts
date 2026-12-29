@@ -44,12 +44,12 @@ export function explain(e: unknown, label: string): Problem {
 const retryable = (e: unknown) => { const s = statusOf(e); return s === undefined ? !(e instanceof Problem) : s === 429 || s === 404 || s >= 500; };
 
 /** A language model ready to use, trying free models in order when the choice is automatic. */
-export async function withTextModel<T>(who: Payer, modelId: string, metric: Metric, use: (model: LanguageModel, id: string) => Promise<T>): Promise<T> {
+export async function withTextModel<T>(who: Payer, modelId: string, metric: Metric, call: (model: LanguageModel, id: string) => Promise<T>): Promise<T> {
   const list = modelId === "auto" ? AUTO_TEXT : [modelId];
   let last: unknown;
   for (const [i, id] of list.entries()) {
     const k = i === 0 || modelId !== "auto" ? await keyFor(who, id, metric) : { name: "google" as const, key: (await ownKey(who.id, "google")) ?? env.googleAi!, own: false };
-    try { return await use(provider(k.name, k.key)(id), id); } catch (e) { last = e; if (i === list.length - 1 || !retryable(e)) break; }
+    try { return await call(provider(k.name, k.key)(id), id); } catch (e) { last = e; if (i === list.length - 1 || !retryable(e)) break; }
   }
   throw explain(last, modelById(modelId === "auto" ? list.at(-1)! : modelId)!.label);
 }

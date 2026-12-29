@@ -17,6 +17,8 @@ async function build() {
     trustedOrigins: [env.url, ...(env.onVercel ? [`https://${process.env.VERCEL_URL}`] : ["http://localhost:3100", "http://127.0.0.1:3100"])],
     database: drizzleAdapter(db, { provider: "pg", schema }),
     socialProviders: { ...(env.github && { github: env.github }), ...(env.google && { google: env.google }) },
+    // Lets browser tests create full accounts. Never on in production.
+    emailAndPassword: { enabled: env.testAi },
     // The signed cookie answers "who is this?" without a database call for five minutes.
     session: { expiresIn: 60 * 60 * 24 * 60, cookieCache: { enabled: true, maxAge: 300 } },
     // The library allows three sign-ins per ten seconds, too few for a shared office or school network.
