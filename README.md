@@ -1,5 +1,7 @@
 # Nodeloft
 
+**[nodeloft.vercel.app](https://nodeloft.vercel.app)** · [How it's built](https://nodeloft.vercel.app/engineering) · [Docs](https://nodeloft.vercel.app/docs)
+
 **Describe it. Watch it get built.** Nodeloft turns a sentence into a working AI workflow for text, images and video, on a canvas you can see and change. Publish a workflow once and use it as an app, an API or a tool inside Claude.
 
 ## What is interesting here
@@ -7,7 +9,7 @@
 - **One definition per node.** Ports, settings form, validation, the agent's knowledge, docs and MCP schema all come from [`src/nodes/defs.ts`](src/nodes/defs.ts).
 - **A dependency-driven engine.** A node starts when its own inputs are ready, never when a whole level is. The scheduler is a [pure function](src/engine/schedule.ts), so the same code runs in unit tests and in a [durable workflow](src/server/engine/workflow.ts).
 - **Content-addressed results.** Work is keyed by settings and input content. Unchanged nodes are reused, and a fully known run never starts the engine.
-- **An agent that edits like a person.** It sends small typed edits through the same checker people use, repairs its own mistakes and shows a preview. See [`src/agent`](src/agent) and its [test set](scripts/eval-agent.ts).
+- **An agent that edits like a person.** It sends small typed edits through the same checker people use, repairs its own mistakes and shows a preview. See [`src/agent`](src/agent) and its [test set](scripts/eval-agent.ts): 27 of 30 requests gave the right workflow on free models, and the other 3 hit overloaded providers (30 December 2026).
 - **Tested where it matters.** Hundreds of random graphs, a real database and engine, and browser journeys including refresh in the middle of a run, offline edits and access between accounts.
 
 ## Run it

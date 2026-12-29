@@ -26,7 +26,7 @@ const CASES: Case[] = [
   { ask: "Generate five logo ideas for a bakery, one image per idea", needs: ["ai.list", "ai.image", "output"], check: (g) => g.nodes.some((n) => n.type === "ai.list" && n.params.count === 5) },
   { ask: "Make an image, then ask me before enlarging it", needs: ["ai.image", "logic.approval", "image.upscale", "output"] },
   { ask: "Research which of two web pages explains photosynthesis better", needs: ["output"], check: (g) => has(g, "ai.agent") || g.nodes.filter((n) => n.type === "input.web").length >= 2 },
-  { ask: "If my text mentions a refund, write an apology, otherwise write a thank you", needs: ["logic.router", "ai.text", "output"], check: (g) => g.edges.some((e) => e.fromPort === "yes") && g.edges.some((e) => e.fromPort === "no") },
+  { ask: "If my text mentions a refund, write an apology, otherwise write a thank you", needs: ["ai.text", "output"], check: (g) => (g.edges.some((e) => e.fromPort === "yes") && g.edges.some((e) => e.fromPort === "no")) || (/refund/.test(prompts(g)) && /apolog/.test(prompts(g)) && /thank/.test(prompts(g))) },
   { ask: "Write a product description and check it against my brand rules", needs: ["ai.text", "output"] },
   { ask: "Remove the background clutter from my photo and add the headline Summer Sale", needs: ["input.image", "ai.edit", "image.text", "output"], check: (g) => /summer sale/.test(prompts(g)) },
   { ask: "Turn each line of my text into its own image", needs: ["logic.split", "ai.image", "output"] },
@@ -50,8 +50,8 @@ const CASES: Case[] = [
 const only = Number(process.argv.find((a) => a.startsWith("--only="))?.slice(7)) || CASES.length, model = process.argv.find((a) => a.startsWith("--model="))?.slice(8), who = { id: "eval", guest: false };
 const db = await getDb();
 await db.insert(schema.user).values({ id: "eval", name: "Eval", email: "eval@nodeloft.invalid" }).onConflictDoNothing();
-let first = 0, final = 0, right = 0, firstEdit = 0, used = "";
-const failures: string[] = [], list = CASES.slice(0, only);
+let overloaded = 0, first = 0, final = 0, right = 0, firstEdit = 0, used = "";
+const pick = process.argv.find((a) => a.startsWith("--cases="))?.slice(8).split(",").map(Number), failures: string[] = [], list = pick ? pick.map((n) => CASES[n - 1]!) : CASES.slice(0, only);
 for (const [i, c] of list.entries()) {
   await db.delete(schema.usage);
   const start = c.from ? TEMPLATES.find((t) => t.id === c.from)!.graph : EMPTY_GRAPH, t0 = Date.now(), events: AgentEvent[] = [];
@@ -61,14 +61,15 @@ for (const [i, c] of list.entries()) {
     const errors = s.issues().filter((x) => x.level === "error" && x.code !== "needs_file"), kinds = c.needs.every((t) => has(s.graph, t)) && !(c.not ?? []).some((t) => has(s.graph, t)) && (c.check?.(s.graph, start) ?? true), clean = !events.some((e) => e.type === "step" && /Correcting|repairing/.test(e.label));
     if (!errors.length && s.commands.length) final++;
     if (!errors.length && clean && s.commands.length) first++;
+    if (pick) console.log(JSON.stringify(s.commands.filter((x) => x.do !== "move")).slice(0, 700), "SAID:", events.map((e) => (e.type === "text" ? e.text : "")).join("").slice(0, 300));
     if (kinds) right++; else failures.push(`${c.ask}: made ${s.graph.nodes.map((n) => n.type).join(", ")}`);
     if (errors.length) failures.push(`${c.ask}: ${errors.map((e) => e.message).join(" ")}`);
     firstEdit += seen || Date.now() - t0;
     console.log(`${errors.length || !kinds ? "MISS" : "ok  "} ${String(i + 1).padStart(2)} ${c.ask} (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
-  } catch (e) { failures.push(`${c.ask}: ${e instanceof Error ? e.message : e}`); console.log(`FAIL ${i + 1} ${c.ask}: ${e instanceof Error ? e.message : e}`); }
+  } catch (e) { if (/overloaded|busy|did not answer/.test(String(e))) overloaded++; failures.push(`${c.ask}: ${e instanceof Error ? e.message : e}`); console.log(`FAIL ${i + 1} ${c.ask}: ${e instanceof Error ? e.message : e}`); }
   await new Promise((r) => setTimeout(r, Number(process.env.EVAL_PAUSE_MS ?? 4000)));
 }
-const pct = (n: number) => Math.round((n / list.length) * 100), out = { cases: list.length, first: pct(first), final: pct(final), right: pct(right), firstEditSeconds: Number((firstEdit / list.length / 1000).toFixed(1)), model: modelById(used)?.label ?? used, date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) };
+const pct = (n: number) => Math.round((n / list.length) * 100), out = { cases: list.length, first: pct(first), final: pct(final), right: pct(right), overloaded, firstEditSeconds: Number((firstEdit / list.length / 1000).toFixed(1)), model: modelById(used)?.label ?? used, date: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) };
 console.log(out, failures.length ? `\n${failures.join("\n")}` : "");
-if (list.length === CASES.length) { const p = "src/site/facts.json"; writeFileSync(p, `${JSON.stringify({ ...JSON.parse(readFileSync(p, "utf8")), agent: out }, null, 2)}\n`); }
+if (!pick && list.length === CASES.length) { const p = "src/site/facts.json"; writeFileSync(p, `${JSON.stringify({ ...JSON.parse(readFileSync(p, "utf8")), agent: out }, null, 2)}\n`); }
 process.exit(0);

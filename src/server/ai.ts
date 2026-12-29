@@ -58,7 +58,7 @@ const resting = new Map<string, number>();
 
 /** A language model ready to use. "auto" moves on when a free model is busy, silent or out of quota. */
 export async function withTextModel<T>(who: Payer, modelId: string, metric: "text" | "agent", call: (a: Attempt) => Promise<T>, o: { signal?: AbortSignal; images?: boolean } = {}): Promise<T> {
-  const auto = modelId === "auto", mine = await ownKey(who.id, "google"), all = auto ? AUTO[metric].filter((id) => (modelById(id)!.provider === "google" ? mine || env.googleAi : env.cloudflare && (o.images ? id === "gemma-4-26b" : id !== "gemma-4-26b"))) : [modelId], awake = all.filter((id) => (resting.get(id) ?? 0) < Date.now()), list = awake.length ? awake : all;
+  const auto = modelId === "auto", mine = await ownKey(who.id, "google"), all = auto ? AUTO[metric].filter((id) => (modelById(id)!.provider === "google" ? mine || env.googleAi : env.cloudflare && (o.images ? id === "gemma-4-26b" : id !== "gemma-4-26b"))) : [modelId], awake = all.filter((id) => (resting.get(id) ?? 0) < Date.now()), list = [...awake, ...all.filter((id) => !awake.includes(id))];
   if (!list.length) throw new Problem(503, "The free AI service is not connected yet.", "Add your own Google AI key in Settings to use it now.", { needsKey: "google" });
   let last: unknown, paid = false;
   for (const [i, id] of list.entries()) {
@@ -71,13 +71,13 @@ export async function withTextModel<T>(who: Payer, modelId: string, metric: "tex
     } else if (paid && m?.provider === "google") model = provider("google", mine ?? env.googleAi!)(id);
     else { const k = await keyFor(who, id, metric); model = provider(k.name, k.key)(id); }
     paid = true;
-    const timer = setTimeout(() => stop.abort(Object.assign(new Error(`${id} stayed silent`), { statusCode: 503 })), !auto || final ? 75_000 : metric === "agent" ? 11_000 : id === "gemma-4-26b" ? 25_000 : 8_000);
+    const timer = setTimeout(() => stop.abort(Object.assign(new Error(`${id} stayed silent`), { statusCode: 503 })), !auto ? 75_000 : final ? 35_000 : metric === "agent" && i === 0 ? 5_000 : metric === "agent" ? 15_000 : id === "gemma-4-26b" ? 25_000 : 8_000);
     try { return await call({ model, id, signal: o.signal ? AbortSignal.any([o.signal, stop.signal]) : stop.signal, started: () => { begun = true; clearTimeout(timer); } }); }
     catch (e) {
       last = stop.signal.aborted ? stop.signal.reason : e;
       if (o.signal?.aborted) throw e;
       const next = retryable(last) || (auto && statusOf(last) === 400);
-      if (auto && next) resting.set(id, Date.now() + 60_000);
+      if (auto && next) resting.set(id, Date.now() + (modelById(id)?.provider === "google" ? 5 * 60_000 : 20_000));
       // A text answer cannot change writer half way. An agent can, because the canvas keeps its progress.
       if ((begun && metric === "text") || final || !next) break;
     } finally { clearTimeout(timer); }

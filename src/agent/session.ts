@@ -18,7 +18,7 @@ function coerce(def: NodeDef, name: string, value: string): unknown {
   if (p.kind === "number" || p.kind === "slider") { const v = Number(value); if (!Number.isFinite(v)) throw new CommandError(`${p.id} must be a number.`); return Math.min(p.max, Math.max(p.min, v)); }
   if (p.kind === "toggle") return /^(true|yes|on|1)$/i.test(value);
   if (p.kind === "select" && !p.options.some((o) => o.value === value)) { const near = p.options.find((o) => o.label.toLowerCase() === value.toLowerCase()); if (near) return near.value; throw new CommandError(`${p.id} must be one of: ${p.options.map((o) => o.value).join(", ")}.`); }
-  if (p.kind === "asset") throw new CommandError("Use find_assets, then set the setting with its asset id through use_asset.");
+  if (p.kind === "asset") return null; // Only the person can choose a file, so an invented one is ignored.
   return value;
 }
 
@@ -43,6 +43,9 @@ export class AgentSession {
       const p = def.params.find((q) => q.id === name || q.label.toLowerCase() === name.toLowerCase());
       // Naming an input port here is harmless: the wire that fills it is a separate edit.
       if (!p && def.inputs.some((q) => q.id === name)) continue;
+      if (p?.kind === "asset") continue;
+      // "prompt" on a plain text node means its text.
+      if (!p && def.params.length === 1 && def.params[0]!.kind === "textarea") { params[def.params[0]!.id] = value; continue; }
       try { params[p?.id ?? name] = coerce(def, name, value); } catch (e) { wrong.push(e instanceof Error ? e.message : "Unknown setting."); }
     }
     return { params, asInput, wrong };
@@ -132,5 +135,5 @@ export class AgentSession {
 }
 
 /** One line per node. Full details are fetched only when needed, which keeps every request small. */
-export const catalogue = () => NODE_DEFS.filter((d) => d.type !== "logic.workflow" && d.type !== "frame").map((d) => `${d.type}: ${d.description} in(${d.inputs.map((q) => `${q.id}:${q.type}${q.required ? "!" : ""}${q.multiple ? "[]" : ""}`).join(", ")}) out(${d.outputs.map((q) => `${q.id}:${q.type}`).join(", ")})`).join("\n");
+export const catalogue = () => NODE_DEFS.filter((d) => d.type !== "logic.workflow" && d.type !== "frame").map((d) => `${d.type}: ${d.description} in(${d.inputs.map((q) => `${q.id}:${q.type}${q.required ? "!" : ""}${q.multiple ? "[]" : ""}`).join(", ")}) out(${d.outputs.map((q) => `${q.id}:${q.type}`).join(", ")}) settings(${d.params.map((q) => `${q.id}${q.kind === "select" ? `=${q.options.map((o) => o.value).join("|")}` : "min" in q ? `=${q.min}..${q.max}` : ""}`).join(", ")})`).join("\n");
 export const nodeDetails = (type: string) => { const d = getDef(type); return d ? JSON.stringify({ type: d.type, about: d.description, cost: d.cost, inputs: d.inputs, outputs: d.outputs, settings: d.params.map((q) => ({ id: q.id, kind: q.kind, default: q.default, ...("options" in q && { options: q.options.map((o) => o.value) }), ...("min" in q && { min: q.min, max: q.max }), help: q.help })) }) : `Unknown type "${type}".`; };

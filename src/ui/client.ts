@@ -41,7 +41,13 @@ export async function uploadFile(file: File, onProgress?: (share: number) => voi
     const x = new XMLHttpRequest();
     x.open("PUT", up.url);
     for (const [k, v] of Object.entries(up.headers)) x.setRequestHeader(k, v);
-    x.upload.onprogress = (e) => e.lengthComputable && onProgress?.(e.loaded / e.total);
+    // A connection that goes quiet for 20 seconds is dropped and tried once more.
+    let quiet: ReturnType<typeof setTimeout>;
+    const alive = () => { clearTimeout(quiet); quiet = setTimeout(() => x.abort(), 20_000); };
+    alive();
+    x.upload.onprogress = (e) => { alive(); if (e.lengthComputable) onProgress?.(e.loaded / e.total); };
+    x.onloadend = () => clearTimeout(quiet);
+    x.onabort = () => no(new ApiError("The upload stopped responding.", 0, "Check your connection and try again."));
     x.onload = () => (x.status < 300 ? ok() : no(new ApiError("The upload was refused.", x.status, "Please try again.")));
     x.onerror = () => no(new ApiError("The upload was interrupted.", 0, "Check your connection and try again."));
     x.send(file);

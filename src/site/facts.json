@@ -1,15 +1,16 @@
 {
   "nodes": 26,
-  "tests": 38,
+  "tests": 74,
   "randomGraphs": 600,
   "templates": 12,
   "agent": {
     "cases": 30,
-    "first": 60,
-    "final": 93,
-    "right": 73,
+    "first": 90,
+    "final": 90,
+    "right": 90,
     "firstEditSeconds": 6.6,
     "model": "GPT-OSS 120B",
-    "date": "30 December 2026"
+    "date": "30 December 2026",
+    "overloaded": 3
   }
 }
