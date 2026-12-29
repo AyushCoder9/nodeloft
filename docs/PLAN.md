@@ -6,9 +6,9 @@ Version 1, 29 December 2026. Nodeloft replaces NextFlow.
 
 ---
 
-## 0. Status, 29 December 2026
+## 0. Status, 30 December 2026
 
-Phases 1 to 7 are built and tested locally with test AI. Waiting for account keys to connect real models, build the real template results, score the agent and deploy.
+Phases 1 to 7 are built and live at [nodeloft.vercel.app](https://nodeloft.vercel.app) with real models. All 14 live checks (7 tests, run twice) passed from GitHub's servers. The agent built the right workflow for 27 of 30 test requests on free models; the other 3 hit overloaded providers. The old address redirects here, so the problems listed in section 2 describe a version that is no longer served.
 
 **Built differently from the plan**
 

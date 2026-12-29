@@ -20,3 +20,4 @@ src/app/.well-known/
 /.data-e2e/
 /.workflow-data-e2e/
 /.data-live/
+/.workflow-vitest/
