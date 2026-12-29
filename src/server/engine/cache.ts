@@ -6,6 +6,7 @@ import { gatherInputs } from "@/engine/schedule";
 import type { NodeOutcome, PortValues, Value } from "@/engine/types";
 import { getDb, schema } from "../db";
 import { hashOf } from "../problem";
+import { isSample } from "../samples";
 
 const stable = (v: unknown): string => JSON.stringify(v, (_, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort(([a], [b]) => (a < b ? -1 : 1))) : x));
 const content = (v: Value) => (isMedia(v) ? `${v.t}:${v.hash}` : v.t === "text" ? `t:${v.text}` : `d:${stable(v.json)}`);
@@ -45,7 +46,7 @@ export async function settle(plan: PlanNode[], ownerId: string, known: Record<st
     for (const { node, key } of hits) {
       const o = byKey.get(key)!;
       if (node.type === "input.web" && Date.now() - (o.startedAt ?? 0) > 600_000) continue;
-      if (Object.values(o.outputs).flat().every((v) => !isMedia(v) || alive.has(v.asset))) ready[node.id] = { ...o, status: "cached", key };
+      if (Object.values(o.outputs).flat().every((v) => !isMedia(v) || isSample(v.asset) || alive.has(v.asset))) ready[node.id] = { ...o, status: "cached", key };
     }
   }
 }

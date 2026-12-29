@@ -16,9 +16,11 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node --import tsx scripts/migrate.ts",
-    "eval:agent": "node --import tsx scripts/eval-agent.ts",
-    "models:check": "node --import tsx scripts/check-models.ts"
+    "db:migrate": "tsx scripts/migrate.ts",
+    "eval:agent": "tsx scripts/eval-agent.ts",
+    "models:check": "tsx scripts/check-models.ts",
+    "templates:build": "tsx scripts/build-templates.ts",
+    "test:engine": "vitest run -c vitest.integration.config.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.129",

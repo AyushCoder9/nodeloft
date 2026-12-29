@@ -5,6 +5,7 @@ import { newId } from "@/lib/id";
 import { getDb, schema } from "./db";
 import { hashOf, Problem } from "./problem";
 import type { Payer } from "./limits";
+import { isSample, sampleBytes, sampleMime } from "./samples";
 import { storage } from "./storage";
 
 export const KINDS = {
@@ -100,8 +101,9 @@ export async function mayRead(id: string, userId?: string): Promise<AssetRow | n
 }
 
 /** The bytes behind a value, after checking that this person may use them. */
-export async function bytesOf(v: Value, userId: string): Promise<{ bytes: Buffer; row: AssetRow }> {
+export async function bytesOf(v: Value, userId: string): Promise<{ bytes: Buffer; row: Pick<AssetRow, "mime"> }> {
   if (!("asset" in v)) throw new Error("not a file");
+  if (isSample(v.asset)) return { bytes: await sampleBytes(v.asset), row: { mime: sampleMime(v.asset) } };
   const row = await mayRead(v.asset, userId);
   if (!row) throw new Problem(404, "A file used here no longer exists.", "Guest files are kept for 24 hours. Upload it again or run the node that made it.");
   return { bytes: await storage.get(row.fileKey), row };

@@ -1,0 +1,1297 @@
+{
+ "kind": "test",
+ "results": {
+  "ad-posters": {
+   "photo": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_mug.webp",
+       "hash": "tpl_mug.webp",
+       "w": 1024,
+       "h": 1024
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "brief": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "A handmade ceramic mug for slow mornings. Calm, warm, honest. For people who care about small rituals."
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "lines": {
+    "status": "done",
+    "outputs": {
+     "items": [
+      {
+       "t": "text",
+       "text": "[Test 1] Write short advert headlines for this pr"
+      },
+      {
+       "t": "text",
+       "text": "[Test 2] Write short advert headlines for this pr"
+      },
+      {
+       "t": "text",
+       "text": "[Test 3] Write short advert headlines for this pr"
+      }
+     ]
+    },
+    "ms": 355,
+    "startedAt": 1798564497894,
+    "model": "test",
+    "tokens": 131,
+    "key": "21ef5a5ed4a97a73718af350b20ba6a63ad0c35ce3e9c1c5bd005e9f9479641e"
+   },
+   "scene": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-scene-0.webp",
+       "hash": "01e674584ddcd684feef976c9b5cd9a9801f918a3a890ef01e814e816c2e21a1",
+       "w": 896,
+       "h": 1120
+      }
+     ]
+    },
+    "ms": 494,
+    "startedAt": 1798564497894,
+    "model": "test",
+    "key": "461eb23c0a7ac20f2828dbab5ba365eec49be9a961e35b9015434ccc48e75c85"
+   },
+   "poster": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-poster-0.webp",
+       "hash": "3527d06ff9546fb43a60e17c029df1c937baa180e967086c0b20eae34b6b231e",
+       "w": 896,
+       "h": 1120
+      },
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-poster-1.webp",
+       "hash": "2b610099080824f3ea416943573d329df267a0df252412977c836e5cb16b13ee",
+       "w": 896,
+       "h": 1120
+      },
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-poster-2.webp",
+       "hash": "d5a723c8fb5febffd14374fbed87d6fdcea9529618a315fb9507456ed824ce38",
+       "w": 896,
+       "h": 1120
+      }
+     ]
+    },
+    "ms": 1178,
+    "startedAt": 1798564498388,
+    "key": "3497013e4e3b82378694729ab1a67f741bf3a216794b702e2edfe2a8318728f0"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-poster-0.webp",
+       "hash": "3527d06ff9546fb43a60e17c029df1c937baa180e967086c0b20eae34b6b231e",
+       "w": 896,
+       "h": 1120
+      },
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-poster-1.webp",
+       "hash": "2b610099080824f3ea416943573d329df267a0df252412977c836e5cb16b13ee",
+       "w": 896,
+       "h": 1120
+      },
+      {
+       "t": "image",
+       "asset": "tpl_ad-posters-poster-2.webp",
+       "hash": "d5a723c8fb5febffd14374fbed87d6fdcea9529618a315fb9507456ed824ce38",
+       "w": 896,
+       "h": 1120
+      }
+     ],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "content-kit": {
+   "idea": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "Why small teams should write down their decisions"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "outline": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Create an outline for a short article: a working title and four sections, each with one li"
+      }
+     ]
+    },
+    "ms": 263,
+    "startedAt": 1798564499567,
+    "model": "test",
+    "tokens": 70,
+    "key": "29bb0189926595cffed6b1b2ddea29187bd2420000e9135b7210c556f92eda80"
+   },
+   "cover": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_content-kit-cover-0.webp",
+       "hash": "da3d2b6ed0af75120a4a2dae9422a453436cbe14d318f7bdd6ae0b211d529228",
+       "w": 1344,
+       "h": 768
+      }
+     ]
+    },
+    "ms": 421,
+    "startedAt": 1798564499567,
+    "model": "test",
+    "key": "a9364f9669fb5c5236286968bb2c888e048ad368b663c529260f273e451a312f"
+   },
+   "out3": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_content-kit-cover-0.webp",
+       "hash": "da3d2b6ed0af75120a4a2dae9422a453436cbe14d318f7bdd6ae0b211d529228",
+       "w": 1344,
+       "h": 768
+      }
+     ],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "article": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write the article from this outline. About 450 words, plain English, concrete examples, sh"
+      }
+     ]
+    },
+    "ms": 221,
+    "startedAt": 1798564499831,
+    "model": "test",
+    "tokens": 83,
+    "key": "07e196c5c9c806fdbafe4af74bc3e6c08b902ea483dbf17762efac76333370f0"
+   },
+   "out1": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write the article from this outline. About 450 words, plain English, concrete examples, sh"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "posts": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write three social posts that promote this article: one for LinkedIn (80 words), one for X"
+      }
+     ]
+    },
+    "ms": 251,
+    "startedAt": 1798564500052,
+    "model": "test",
+    "tokens": 93,
+    "key": "ed8b284baec70df76149a5f6ff9f859cf14905f3433c252d66904042c27042f3"
+   },
+   "out2": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write three social posts that promote this article: one for LinkedIn (80 words), one for X"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "captions": {
+   "photo": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_desk.webp",
+       "hash": "tpl_desk.webp",
+       "w": 1216,
+       "h": 816
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "langs": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "English\nSpanish\nHindi\nFrench\nJapanese"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "each": {
+    "status": "done",
+    "outputs": {
+     "items": [
+      {
+       "t": "text",
+       "text": "English"
+      },
+      {
+       "t": "text",
+       "text": "Spanish"
+      },
+      {
+       "t": "text",
+       "text": "Hindi"
+      },
+      {
+       "t": "text",
+       "text": "French"
+      },
+      {
+       "t": "text",
+       "text": "Japanese"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "look": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer, 1 images] Describe this photo in two sentences: subject, light and mood."
+      }
+     ]
+    },
+    "ms": 196,
+    "startedAt": 1798564500304,
+    "model": "test",
+    "tokens": 37,
+    "key": "5fc89974df5f75245a5536284ad40f5130708040be455de546723aece6efa85d"
+   },
+   "write": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] English <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] Spanish <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] Hindi <input> [Test answer, 1 images] Describe this photo in two sentences: subject, light"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] French <input> [Test answer, 1 images] Describe this photo in two sentences: subject, ligh"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] Japanese <input> [Test answer, 1 images] Describe this photo in two sentences: subject, li"
+      }
+     ]
+    },
+    "ms": 1103,
+    "startedAt": 1798564500500,
+    "model": "test",
+    "tokens": 271,
+    "key": "85ab78c516657ffd3fdb1032f4135e4f9da46f23bf176fdcb416b4e0da8d78c4"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] English <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] Spanish <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] Hindi <input> [Test answer, 1 images] Describe this photo in two sentences: subject, light"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] French <input> [Test answer, 1 images] Describe this photo in two sentences: subject, ligh"
+      },
+      {
+       "t": "text",
+       "text": "[Test answer] Japanese <input> [Test answer, 1 images] Describe this photo in two sentences: subject, li"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "storyboard": {
+   "script": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "A cyclist rides through a sleeping city before sunrise. She stops at a bakery as the lights come on, buys one loaf, and rides on as the sky turns gold."
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "shots": {
+    "status": "done",
+    "outputs": {
+     "items": [
+      {
+       "t": "text",
+       "text": "[Test 1] Break this script into shots. Describe e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 2] Break this script into shots. Describe e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 3] Break this script into shots. Describe e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 4] Break this script into shots. Describe e"
+      }
+     ]
+    },
+    "ms": 452,
+    "startedAt": 1798564501604,
+    "model": "test",
+    "tokens": 164,
+    "key": "c4e14bbb689b65584511b1e66e1dbdabfd1496869983c233138416f05d07535e"
+   },
+   "draw": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-0.webp",
+       "hash": "e7535cf146d5afd1780193ff01a72d4d4dd678e6d568457b2494fe7a1ad86ae2",
+       "w": 1344,
+       "h": 768
+      },
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-1.webp",
+       "hash": "057c9d61793ed1d623d8be7628922d6174ac85439ac00ab55baf1db4193906a1",
+       "w": 1344,
+       "h": 768
+      },
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-2.webp",
+       "hash": "f9eb35960409b8b232f772ec9a1b72ef8b565e6d7ec7f0fcb11a8687696c9e7e",
+       "w": 1344,
+       "h": 768
+      },
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-3.webp",
+       "hash": "737e93c637a1d3dbaf3cd8a41b888f941710bf7539844bdeafdc4dc9cfa204df",
+       "w": 1344,
+       "h": 768
+      }
+     ]
+    },
+    "ms": 1596,
+    "startedAt": 1798564502057,
+    "model": "test",
+    "key": "09c7c141761636908c5f61794e9b59829d707e38a504218d3adcedc5b6768b4e"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-0.webp",
+       "hash": "e7535cf146d5afd1780193ff01a72d4d4dd678e6d568457b2494fe7a1ad86ae2",
+       "w": 1344,
+       "h": 768
+      },
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-1.webp",
+       "hash": "057c9d61793ed1d623d8be7628922d6174ac85439ac00ab55baf1db4193906a1",
+       "w": 1344,
+       "h": 768
+      },
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-2.webp",
+       "hash": "f9eb35960409b8b232f772ec9a1b72ef8b565e6d7ec7f0fcb11a8687696c9e7e",
+       "w": 1344,
+       "h": 768
+      },
+      {
+       "t": "image",
+       "asset": "tpl_storyboard-draw-3.webp",
+       "hash": "737e93c637a1d3dbaf3cd8a41b888f941710bf7539844bdeafdc4dc9cfa204df",
+       "w": 1344,
+       "h": 768
+      }
+     ],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "video-chapters": {
+   "clip": {
+    "status": "done",
+    "outputs": {
+     "video": [
+      {
+       "t": "video",
+       "asset": "tpl_clip.mp4",
+       "hash": "tpl_clip.mp4",
+       "sec": 8
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "stills": {
+    "status": "done",
+    "outputs": {
+     "images": [
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-0.webp",
+       "hash": "9b76f6a8213ba2a6ade3bcfac36681ac5802c0f0e7018c49f1ea02d99ff82a5c",
+       "w": 1280,
+       "h": 720
+      },
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-1.webp",
+       "hash": "aa8178d5d07ff79af767dcebb17710fe1979d8beef03b26fb00f524aa0058408",
+       "w": 1280,
+       "h": 720
+      },
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-2.webp",
+       "hash": "6569789921ad5f8aa955b252c9d13faa3279910a0ad7fa743fe3414a11c45433",
+       "w": 1280,
+       "h": 720
+      },
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-3.webp",
+       "hash": "803222dfdc3bed4426ae6fe1f8f40806dd77cc322fe7906f675b27e69982a464",
+       "w": 1280,
+       "h": 720
+      }
+     ]
+    },
+    "ms": 173,
+    "startedAt": 1798564503654,
+    "key": "e74a45320df321f4302aaa542dacd7d28d7c5c3e5b970839e69e6f3af7f318f4"
+   },
+   "out1": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-0.webp",
+       "hash": "9b76f6a8213ba2a6ade3bcfac36681ac5802c0f0e7018c49f1ea02d99ff82a5c",
+       "w": 1280,
+       "h": 720
+      },
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-1.webp",
+       "hash": "aa8178d5d07ff79af767dcebb17710fe1979d8beef03b26fb00f524aa0058408",
+       "w": 1280,
+       "h": 720
+      },
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-2.webp",
+       "hash": "6569789921ad5f8aa955b252c9d13faa3279910a0ad7fa743fe3414a11c45433",
+       "w": 1280,
+       "h": 720
+      },
+      {
+       "t": "image",
+       "asset": "tpl_video-chapters-stills-3.webp",
+       "hash": "803222dfdc3bed4426ae6fe1f8f40806dd77cc322fe7906f675b27e69982a464",
+       "w": 1280,
+       "h": 720
+      }
+     ],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "read": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer, 4 images] These stills are in order from one video. Write a title, a two-sentence description, and o"
+      }
+     ]
+    },
+    "ms": 274,
+    "startedAt": 1798564503827,
+    "model": "test",
+    "tokens": 58,
+    "key": "78daff41075f047047297023b0c6a99947a9a530acce679f9b6633aa1df76431"
+   },
+   "out2": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer, 4 images] These stills are in order from one video. Write a title, a two-sentence description, and o"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "prompt-compare": {
+   "task": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "Explain compound interest to a 12-year-old in under 80 words."
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "a": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Explain compound interest to a 12-year-old in under 80 words."
+      }
+     ]
+    },
+    "ms": 162,
+    "startedAt": 1798564504102,
+    "model": "test",
+    "tokens": 34,
+    "key": "87c87a360f441d4f818afa12ff4354560ee1681f60b431590a5c3cdc5db818c1"
+   },
+   "b": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Explain compound interest to a 12-year-old in under 80 words."
+      }
+     ]
+    },
+    "ms": 165,
+    "startedAt": 1798564504102,
+    "model": "test",
+    "tokens": 34,
+    "key": "14b6f5d9845c4234d3da9e909ef386b2cfc1657b77455fac1007e59a92a1425c"
+   },
+   "c": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Explain compound interest to a 12-year-old in under 80 words."
+      }
+     ]
+    },
+    "ms": 164,
+    "startedAt": 1798564504264,
+    "model": "test",
+    "tokens": 34,
+    "key": "73e25d01df25fb13eaf025df88d92568974a916bc9cd5fd7641cb24be3922eaf"
+   },
+   "judge": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] These are three answers to the same task. Name the best one, explain why in two sentences,"
+      }
+     ]
+    },
+    "ms": 259,
+    "startedAt": 1798564504429,
+    "model": "test",
+    "tokens": 137,
+    "key": "6e0f3b3f777547c297ac71b19a5b9be1a0fc89d3e87fd19ee8560ad873697208"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] These are three answers to the same task. Name the best one, explain why in two sentences,"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "brand-kit": {
+   "about": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "A neighbourhood tool library where people borrow instead of buy"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "voice": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write a small brand guide: three voice rules with an example line each, and a palette of f"
+      }
+     ]
+    },
+    "ms": 272,
+    "startedAt": 1798564504689,
+    "model": "test",
+    "tokens": 81,
+    "key": "4c29f4a3b7b4ecea7f09e639fbe5f5981d44ddc697c54549866b69fab6f5383e"
+   },
+   "names": {
+    "status": "done",
+    "outputs": {
+     "items": [
+      {
+       "t": "text",
+       "text": "[Test 1] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 2] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 3] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 4] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 5] Suggest brand names. One or two words, e"
+      }
+     ]
+    },
+    "ms": 630,
+    "startedAt": 1798564504689,
+    "model": "test",
+    "tokens": 147,
+    "key": "398a4fb7bd57065aa9999d9c6a9cbc9158f8f62b5b39f667c2fa5e94b46e6eac"
+   },
+   "out2": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write a small brand guide: three voice rules with an example line each, and a palette of f"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "out1": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test 1] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 2] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 3] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 4] Suggest brand names. One or two words, e"
+      },
+      {
+       "t": "text",
+       "text": "[Test 5] Suggest brand names. One or two words, e"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "mood": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_brand-kit-mood-0.webp",
+       "hash": "43b11a4aeda2f5a08cabc86099dfe32a7754d63940e2c1e7b2e767b79593fc76",
+       "w": 1216,
+       "h": 816
+      }
+     ]
+    },
+    "ms": 430,
+    "startedAt": 1798564504961,
+    "model": "test",
+    "key": "5467e11b8d0293a7e660478c6d405d65209abe7c353dfa98a4d317a80d33f45f"
+   },
+   "out3": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_brand-kit-mood-0.webp",
+       "hash": "43b11a4aeda2f5a08cabc86099dfe32a7754d63940e2c1e7b2e767b79593fc76",
+       "w": 1216,
+       "h": 816
+      }
+     ],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "article-audio": {
+   "page": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "Loft - Wikipedia\n\nFrom Wikipedia, the free encyclopedia\n\nNear-roof part of a building\n- -\nFor other uses, see Loft (disambiguation) .\n\nThis article needs more citations . Please help improve this article by adding citations to reliable sources . Unsourced material may be challenged and removed .\nFind sources:   \"Loft\"   –   news   · newspapers   · books   · scholar   · JSTOR ( June 2010 ) ( Learn how and when to remove this message )\n\n- -\nA former warehouse for printing presses converted to a loft apartment on Chicago 's Near West Side\nA US-style loft; the additional story covers only a few rooms, leaving one or more sides open to the lower floor\nAlto de Santana , São Paulo, Brazil.\n\nA loft is a building's upper storey or elevated area in a room directly under the roof (American usage), or just an attic : a storage space under the roof usually accessed by a ladder (primarily British usage). A loft apartment refers to large adaptable open space, often converted for residential use (a converted loft ) from some other use, often light industrial.\n\nLoft and attic\n[ edit ]\n\nIn American usage, a loft is an upper room or storey in a building , directly under the roof , used for storage (as in most private houses). In this sense it is roughly synonymous with attic , the major difference being that an attic typically constitutes an entire floor of the building, while a loft covers only a few rooms, leaving one or more sides open to the lower floor.\n\nIn British usage, lofts are usually just a roof space accessed via a hatch and loft ladder, while attics tend to be rooms immediately under the roof accessed via a staircase. Lofts may have a specific purpose, e.g. an organ loft in a church , or to sleep in (sleeping loft). In barns a hayloft is often larger than the ground floor, since it would store a year's worth of hay.\n\nAn attic or loft can often be converted to form a functional living accommodation (see Loft conversions in the United Kingdom ).\n\nIn modern Norwegian and in English, \"loft\" is used for the upper room or the space just under the roof in larger buildings. The word originates from Old Norse lopt, loft which also could mean air or being elevated (as in the related word løfte , English \"to lift\"). [ 1 ] [ 2 ] In older Scandinavian usage, loft referred to a two-storey unheated building used for storage and bedroom, in contrast to dwelling buildings that were one-storey with a fireplace. [ 3 ] [ 4 ] [ 5 ]\n\nLoft apartment\n[ edit ]\n\nWarehouses converted into loft apartments in Hoxton , London , England\n\nLoft apartments are apartments that are generally built from former industrial buildings. When industrial developments are developed into condominiums instead of apartments, they may be called loft condominiums . The general term warehouse-to-loft conversions may sometimes be used for development of industrial buildings into apartments and condominiums. \"Loft-style\" may also refer simply to developments where a street-level business occupies the first floor while apartment \"lofts\" are placed above the first floor.- - [ citation needed   ]\n\nSometimes, loft apartments are one component of municipal urban renewal initiatives that also include renovation of industrial buildings into art galleries and studio space as well as promotion of a new part of the city as an \" arts district \".\n\nOriginally popular with artists , they are now highly sought after by other bohemians and hipsters, and the gentrification of the former manufacturing sectors of medium to large cities is now a familiar pattern. [ 6 ] One such sector is Manhattan 's Meatpacking District . The adoption of the Adaptive Reuse Ordinance (2001) in the City of Los Angeles (primarily the Arts District ) is another example of such legislation to encourage the conversion of no longer economically viable industrial and commercial buildings to residential loft communities.\n\nSuch is the demand for these spaces that real estate developers have taken to creating ready-made \"lofts\" in urban areas that are gentrifying or that seem primed to do so. While some of these units are created by developers during the renovation of old buildings, a number of them are included in the floor plans of brand new developments. Both types of pre-fab loft offer buyers or renters proximity to urban amenities afforded by traditional lofts, but without perceived safety risks of living in economically depressed formerly industrial areas.\n\nIndustrial/hard loft\n[ edit ]\n\nReal estate industry distinguishes between two kinds of lofts. \"Hard lofts\" are former industrial buildings converted to residential or live/work use. Many of these conversions retain open ceilings with exposed beams, electrical wiring, and HVAC ducts, instead of covering them with modern suspended ceilings or sheetrock ceilings.\n\nSoft loft\n[ edit ]\n\n\"Soft lofts\" are loft-style residential buildings built entirely anew. They are open-concept spaces with high ceilings, large windows, brickwork, and cement ceilings. Soft lofts can look more residential and have modern finishes, but lack the character and history of hard lofts. [ 7 ]\n\nOther lofts\n[ edit ]\n\nCommercial loft\n[ edit ]\n\nA commercial loft refers to upper storey space, usually in a commercial or industrial building with higher ceilings; a second storey area for storage or offices above may be added within the original space used by a previous business occupant, effectively becoming a mezzanine area within the commercial loft space. Such adaptation of loft space, can result in better operating efficiencies for ongoing light industrial, commercial and work/live use.\n\nLive/work loft\n[ edit ]\n\nA Live/work loft is a residential unit located in a commercially zoned building that has either been issued a certificate of residential occupancy or meets specific criteria making it eligible for the protection of loft laws, which vary state by state.\n\nFor example, in New York State a live/work loft must meet the following criteria:- - [ citation needed   ]\n\n- The building was formerly used for manufacturing or commercial purposes;\n\n- The building has at least three units that were occupied residentially for 12 consecutive months during the window period from January 1, 2008 – December 31, 2009\n\n- The unit occupies at least 400 square feet (37   m 2 ) with at least one window and can be accessed directly from a common area such as a hallway or the street; and\n\n- The unit has a certificate of occupancy (CO) or an application for Loft Law protection has been filed on or before March 14, 2014.\n\nLoft Law was designed to protect artists and other entrepreneurs that are remote workers . To qualify for the Loft Law protection, the unit must be primarily residential with the commercial purpose being clearly incidental to the residential use, utilising no more than 49% of the total space, with no more than 3 employees, and be carried on by the actual occupant of the unit.- - [ citation needed   ]\n\nHistorically, loft residents consisted of artists and other artisans taking advantage of cheap rents, large spaces and load-bearing floors. Loft residences were illegal and loft dwellers resided under commercial leases, forgoing basic residential rights such as domestic hot water and sanitation . To relieve their uncertain status, many state legislatures enacted loft laws.\n\nMould loft\n[ edit ]\n\nA long building at a shipyard with a considerable floor area on which the lines produced by a naval architect can be laid off in their full dimensions. After that the full-size drawings can be copied with the aid of wooden moulds to which, in turn, the steel frames or, in the case of wooden vessels, the hull moulds, are fashioned (see lofting ).\n\nRigging loft\n[ edit ]\n\nAn elevated area or gallery in a shipyard where workers stand while fitting rigging .\n\nParachute loft\n[ edit ]\n\nA large, open, high ceilinged space where parachute riggers re-pack parachutes into parachute containers.\n\nSail loft\n[ edit ]\n\nA large open space used by sailmakers to make sails . The floor has to be big enough to lay out the sail as the canvas is marked and cut ready for sewing.\n\nChurch architecture\n[ edit ]\n\nAn organ loft in Germany\nSome churches have a choir loft , where the singers stand or sit during services. Sometimes the church organ is located in an organ loft, which may or may not have space for musicians apart from the organist. Churches may also contain triforiums with projecting watching-lofts.\n\nLoft conversions\n[ edit ]\n\nIt is fairly common to convert all or part of a home into a loft to create an extra room in order to prevent needing to move to a new house. The most common additions are an extra bedroom or study. The attic area of a building tends to be unused, but when converted can add a large amount of floor space.\n\nPigeon loft\n[ edit ]\n\nPigeon loft\nHousing for domestic pigeons is often called a pigeon loft. [ 8 ] Pigeon lofts consist of a large cage or aviary and sometimes a nest box . They were a traditional amenity, now usually abandoned or repurposed, in the palaces of nobility and commercial buildings that predate telegraphy.\n\nSee also\n[ edit ]\n\n- Fly system\n\n- Loft bed\n\n- Mezzanine\n\n- Warehouse district\n\nReferences\n[ edit ]\n\n- ↑ De Caprona, Y. (2013). Norsk etymologisk ordbok: tematisk ordnet . Kagge.\n\n- ↑ \"Definition of LOFT\" . 23 August 2023.\n\n- ↑ Pulsiano, P., & Wolf, K. (Eds.). (2017). Routledge Revivals: Medieval Scandinavia (1993): An Encyclopedia (Vol. 1). Routledge.\n\n- ↑ - Roesdahl, Else (2018). \"Housing Culture: Scandinavian Perspectives\". Reflections: 50 Years of Medieval Archaeology, 1957–2007 . Routledge. pp.   271– 288. doi : 10.4324/9781315089034-14 . ISBN   978-1-315-08903-4 .\n\n- ↑ - \"loft – bygningstype\" , Store norske leksikon (in Norwegian Bokmål), 2021-06-24 , retrieved 2022-03-31 -\n\n- ↑ - Zukin, Sharon (1989). Loft living: culture and capital in urban change . Rutgers University Press. ISBN   0-8135-1389-8 .\n\n- ↑ - Filiatrault, Karyn (2013-07-13). \"Will It Be Hard or Soft When You're Buying A Loft in Toronto?\" . Toronto . Retrieved 2017-04-03 .\n\n- ↑ - Levi, Wendell (1977). The Pigeon . Sumter, S.C.: Levi Publishing Co, Inc. p.   507. ISBN   0-85390-013-2 .\n\nExternal links\n[ edit ]\n\n- Media related to Lofts - at Wikimedia Commons\n\n- The dictionary definition of loft at Wiktionary\n\n- Loft apartment interior design\n\n- - v\n- t\n- e\n\nRooms and spaces of a house\n\nShared rooms\n- Bonus room\n\n- Common room\n\n- Den\n\n- Dining room\n\n- Family room\n\n- Garret\n\n- Great room\n\n- Home cinema\n\n- Keeping room\n\n- Kitchen\n- dirty kitchen\n\n- kitchenette\n\n- Living room\n\n- Gynaeceum\n- harem\n\n- Andron\n- man cave\n\n- Quiet room\n\n- Recording studio\n\n- Recreation room\n- billiard room\n\n- Shrine\n\n- Study\n\n- Sunroom\n\nPrivate rooms\n- Bathroom\n- toilet\n\n- Bedroom\n- closet\n\n- Bedsit\n\n- Boudoir\n\n- Cabinet\n\n- Nursery\n\nSpaces\n- Atrium\n\n- Balcony\n- gallery\n\n- Breezeway\n\n- Cockloft\n\n- Conversation pit\n\n- Cubby-hole\n\n- Deck\n\n- Elevator\n- dumbwaiter\n\n- Entryway / Genkan\n\n- Fireplace\n- hearth\n\n- Foyer\n\n- Hall\n\n- Hallway\n\n- Inglenook\n\n- Lanai\n\n- Loft\n\n- Loggia\n- baldresca\n\n- Overhang\n\n- Patio\n\n- Porch\n- screened\n\n- sleeping\n\n- Ramp\n\n- Secret passage\n\n- Stairs / Staircase\n\n- Terrace\n\n- Veranda\n\n- Vestibule\n\nTechnical , utility\nand storage\n- Attic\n\n- Basement\n\n- Carport\n\n- Cloakroom\n\n- Closet\n\n- Crawl space\n\n- Electrical room\n\n- Equipment room\n\n- Fainting room\n\n- Furnace room   / Boiler room\n\n- Garage\n\n- Janitorial closet\n\n- Larder\n\n- Laundry room   / Utility room   / Storage room\n\n- Mechanical room / floor\n\n- Pantry\n\n- Root cellar\n\n- Semi-basement\n\n- Storm cellar   / Safe room\n\n- Studio\n\n- Wardrobe\n\n- Wine cellar\n\n- Wiring closet\n\n- Workshop\n\nGreat house areas\n- Antechamber\n\n- Ballroom\n\n- Kitchen-related\n- butler's pantry\n\n- buttery\n\n- saucery\n\n- scullery\n\n- spicery\n\n- still room\n\n- Conservatory / Orangery\n\n- Courtyard\n- peristyle\n\n- quadrangle\n\n- Drawing room\n\n- Great chamber\n\n- Great hall\n\n- Library\n\n- Long gallery\n\n- Lumber room\n\n- Parlour\n\n- Sauna\n\n- Servants' hall\n\n- Servants' quarters\n\n- Smoking room\n\n- Solar\n\n- State room\n\n- Swimming pool\n\n- Turret\n\n- Undercroft\n\nOther\n- Furniture\n\n- Hidden room\n\n- House\n- framing\n\n- house plan\n\n- styles\n\n- types\n\n- Multi-family residential\n\n- Secondary suite\n\n- Duplex\n\n- Terraced\n\n- Detached\n\n- Semi-detached\n\n- Townhouse\n\n- Studio apartment\n\nArchitectural\nelements\n- Arch\n- arcade\n\n- pointed\n\n- Balconet\n\n- Baluster\n\n- Belt course\n\n- Bressummer\n\n- Buttress\n\n- Ceiling\n\n- Chimney\n\n- Colonnade / Portico\n\n- Column\n\n- Cornice / Eaves\n\n- Dais\n\n- Dome\n\n- Door\n\n- Ell\n\n- Floor\n\n- Foundation\n\n- Gable\n\n- Gate\n- portal\n\n- Lighting\n\n- Molding\n\n- Ornament\n\n- Podium\n\n- Plumbing\n\n- Quoins\n\n- Roof\n- shingles\n\n- Roof lantern\n\n- Sill plate\n\n- Style\n- list\n\n- Skylight\n\n- Threshold\n\n- Transom\n\n- Tribune\n\n- Vault\n\n- Wall\n\n- Window\n\nRelated\n- Backyard\n\n- Driveway\n\n- Fence\n\n- Front yard\n\n- Garden\n- roof garden\n\n- Home\n\n- Home improvement\n\n- Home repair\n\n- Shed\n\n- Tree house\n\n-   Category\n\n- Commons\n\n- -\n- - - v\n- t\n- e\n\nRoofs\n\nShapes\n- Barrel roof\n\n- Board roof\n\n- Bochka roof\n\n- Bow roof\n\n- Butterfly roof\n\n- Clerestory\n\n- Conical roof\n\n- Dome\n\n- Flat roof\n\n- Gable roof\n\n- Gablet roof\n\n- Gambrel roof\n\n- Half-hipped roof\n\n- Hip roof\n\n- Onion dome\n\n- Mansard roof\n\n- Pavilion roof\n\n- Saddle roof\n\n- Sawtooth roof\n\n- Shed roof\n\n- Tented roof\n\nElements\n- Attic\n\n- Catslide\n\n- Chimney\n\n- Collar beam\n\n- Dormer\n\n- Eaves\n\n- Flashing\n\n- Gable\n\n- Green roof\n\n- Gutter\n\n- Joist\n\n- Lightning rod\n\n- Loft\n\n- Purlin\n\n- Rafter\n\n- Ridge vent\n\n- Roof garden\n\n- Roof ridge\n\n- Roof tiles\n\n- Roof truss\n\n- Roof window\n\n- Shingles\n\n- Skylight\n\n- Soffit\n\n- Solar panels\n\n- Spire\n\n- Weathervane\n\n- Wind brace\n\n- - -\nAuthority control databases\n\nNational - Lofts</span>\"}]]}'> United States\n- lofty</span>\"}]]}'> Czech Republic\n- Israel\n\nOther - Yale LUX\n\n-\n-\n\nRetrieved from \" https://en.wikipedia.org/w/index.php?title=Loft&oldid=1391621199 \"\n\nCategories : - Apartment types\n- Rooms\n\nHidden categories: - Articles with short description\n- Short description matches Wikidata\n- Articles needing additional references from June 2010\n- All articles needing additional references\n- CS1 Norwegian Bokmål-language sources (nb)\n- All articles with unsourced statements\n- Articles with unsourced statements from November 2011\n- Articles with unsourced statements from March 2023\n- Commons category link is locally defined"
+      }
+     ]
+    },
+    "ms": 495,
+    "startedAt": 1798564505391,
+    "key": "f889c6db788b5f73091c3138daac3f3dbd86971e3549736f917e24d9c3719f67"
+   },
+   "script": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Rewrite this page as a friendly spoken script of about 180 words. No headings, no lists, n"
+      }
+     ]
+    },
+    "ms": 262,
+    "startedAt": 1798564505886,
+    "model": "test",
+    "tokens": 3641,
+    "key": "9a37f0d35b1f96702f31afb9a9ee20d6a38e64af10180ff5259062b07aa5b934"
+   },
+   "out2": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Rewrite this page as a friendly spoken script of about 180 words. No headings, no lists, n"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "voice": {
+    "status": "done",
+    "outputs": {
+     "audio": [
+      {
+       "t": "audio",
+       "asset": "tpl_article-audio-voice-0.wav",
+       "hash": "5a6ba36a4991d4a5d803a252c6becbeabee368a2488ec57e83bfcd688e6f4cf5"
+      }
+     ]
+    },
+    "ms": 11,
+    "startedAt": 1798564506149,
+    "model": "test",
+    "key": "7fa445d74a8fd69e24567ca6e7b7347978f92c747807376247f2bddc628c1c6a"
+   },
+   "out1": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [],
+     "video": [],
+     "audio": [
+      {
+       "t": "audio",
+       "asset": "tpl_article-audio-voice-0.wav",
+       "hash": "5a6ba36a4991d4a5d803a252c6becbeabee368a2488ec57e83bfcd688e6f4cf5"
+      }
+     ]
+    },
+    "ms": 0
+   }
+  },
+  "meeting-notes": {
+   "rec": {
+    "status": "done",
+    "outputs": {
+     "audio": [
+      {
+       "t": "audio",
+       "asset": "tpl_talk.wav",
+       "hash": "tpl_talk.wav",
+       "sec": 20
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "words": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test transcript] Welcome everyone. Today we agreed to ship on Friday."
+      }
+     ]
+    },
+    "ms": 2,
+    "startedAt": 1798564506160,
+    "model": "test",
+    "key": "13c050d9fa908dac86ca1314a50b42a05caa0bf8020a40389601c47a4ffbd409"
+   },
+   "notes": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Summarise this meeting: decisions first, then open questions. Only include what was said."
+      }
+     ]
+    },
+    "ms": 205,
+    "startedAt": 1798564506162,
+    "model": "test",
+    "tokens": 71,
+    "key": "413e93901c47644548513d2b5972a2f5f034a2327594ae4869f6ad5d327a2170"
+   },
+   "out1": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Summarise this meeting: decisions first, then open questions. Only include what was said."
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   },
+   "todo": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] List every action as: person, task, date. Write \"not said\" where something is missing. <in"
+      }
+     ]
+    },
+    "ms": 231,
+    "startedAt": 1798564506162,
+    "model": "test",
+    "tokens": 70,
+    "key": "65159045650eb0d06a8f6960fd64ff783f1ad36abe2e77554ac278cb46aad28b"
+   },
+   "out2": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] List every action as: person, task, date. Write \"not said\" where something is missing. <in"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "research-brief": {
+   "ask": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "What are the main differences between SQLite and PostgreSQL for a small web app?"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "links": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "https://www.sqlite.org/whentouse.html\nhttps://en.wikipedia.org/wiki/PostgreSQL"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "agent": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test agent] What are the main differences between SQLite and PostgreSQL for a small web app?\n\n<input>\nhttps://www.sqlite.org/whentou"
+      }
+     ]
+    },
+    "ms": 2,
+    "startedAt": 1798564506395,
+    "model": "test",
+    "key": "c498a2eaef03b26b1352899fb6c32b693188fbd90423ec96f8591beddfdce8f1"
+   },
+   "brief": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Rewrite this as a one-page brief: the answer first, then up to five points, then sources."
+      }
+     ]
+    },
+    "ms": 242,
+    "startedAt": 1798564506397,
+    "model": "test",
+    "tokens": 91,
+    "key": "fd87d40fa9cbcd67293ee6d40c5591634d14e904e3a885ebc026a844164b6c21"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Rewrite this as a one-page brief: the answer first, then up to five points, then sources."
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "restyle-approve": {
+   "photo": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_desk.webp",
+       "hash": "tpl_desk.webp",
+       "w": 1216,
+       "h": 816
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "style": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "Repaint this scene as a gouache travel poster with flat shapes and warm evening colours"
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "edit": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_restyle-approve-edit-0.webp",
+       "hash": "2c70e19c1a35d3c5434c80c8b9c9c69fef21fdbc75f55c1c692c54cfa517c640",
+       "w": 1216,
+       "h": 816
+      }
+     ]
+    },
+    "ms": 445,
+    "startedAt": 1798564506640,
+    "model": "test",
+    "key": "a1cfb96f6df297af89ad688c0f8a0877dc3b92f71a5c9954fe936e3afff52ea3"
+   },
+   "ok": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_restyle-approve-edit-0.webp",
+       "hash": "2c70e19c1a35d3c5434c80c8b9c9c69fef21fdbc75f55c1c692c54cfa517c640",
+       "w": 1216,
+       "h": 816
+      }
+     ]
+    }
+   },
+   "big": {
+    "status": "done",
+    "outputs": {
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_restyle-approve-big-0.webp",
+       "hash": "fc022b7865473493f179d72707a6cfcae65de3e7a40760bfd047f7424b5c1005",
+       "w": 2432,
+       "h": 1632
+      }
+     ]
+    },
+    "ms": 376,
+    "startedAt": 1798564507085,
+    "key": "a37ee4a3526293632c6d3df29e3e86cc31a531fd4da956fe471b9e483d93017e"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [],
+     "image": [
+      {
+       "t": "image",
+       "asset": "tpl_restyle-approve-big-0.webp",
+       "hash": "fc022b7865473493f179d72707a6cfcae65de3e7a40760bfd047f7424b5c1005",
+       "w": 2432,
+       "h": 1632
+      }
+     ],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  },
+  "cover-letter": {
+   "cv": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "Sam Lee. Frontend developer, 3 years. React, TypeScript, accessibility. Led a design system used by 6 teams. Cut page load time by 40% at Fernway."
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "job": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "Product engineer at a small education company. You care about speed and accessibility, work directly with teachers, and enjoy owning features from idea to release."
+      }
+     ]
+    },
+    "ms": 0
+   },
+   "match": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] The first input is a CV, the second is a job post. List the three strongest honest matches"
+      }
+     ]
+    },
+    "ms": 274,
+    "startedAt": 1798564507462,
+    "model": "test",
+    "tokens": 154,
+    "key": "af5baf8e55089ef46c21015669d908b1a8ab18b33b1f84c18f606527ab3eddc0"
+   },
+   "letter": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write a cover letter of at most 220 words from these notes. Specific, warm, no clichés. Do"
+      }
+     ]
+    },
+    "ms": 260,
+    "startedAt": 1798564507737,
+    "model": "test",
+    "tokens": 85,
+    "key": "fb4be508e810cb570980061a1922fb7d6ec90014c0f83ae7dc9d484341e74a0d"
+   },
+   "out": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "[Test answer] Write a cover letter of at most 220 words from these notes. Specific, warm, no clichés. Do"
+      }
+     ],
+     "image": [],
+     "video": [],
+     "audio": []
+    },
+    "ms": 0
+   }
+  }
+ }
+}
