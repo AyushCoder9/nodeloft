@@ -12,7 +12,7 @@ export function useStart() {
     setBusy(true);
     try {
       await ensureSession();
-      const w = o.remix ? await api<{ id: string }>(`/api/apps/${o.remix}`, { body: { do: "remix" } }) : await api<{ id: string }>("/api/workflows", { body: { template: o.template, ...(o.prompt && { name: o.prompt.slice(0, 60) }) } });
+      const w = o.remix ? await api<{ id: string }>(`/api/apps/${o.remix}`, { body: { do: "remix" } }) : await api<{ id: string }>("/api/workflows", { body: { template: o.template, ...(o.prompt && { name: o.prompt.slice(0, 60) }) }, retry: true });
       if (o.prompt) try { sessionStorage.setItem(`prompt:${w.id}`, o.prompt); } catch { /* blocked */ }
       router.push(`/w/${w.id}`);
     } catch (e) { showError(e); setBusy(false); }

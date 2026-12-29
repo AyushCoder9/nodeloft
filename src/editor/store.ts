@@ -94,7 +94,7 @@ export const useEditor = create<EditorState>((set, get) => {
     let seen = 0;
     for (let tries = 0; tries < 8 && !stop.signal.aborted; tries++) {
       try {
-        const res = await fetch(`/api/runs/${id}/stream?from=${seen}`, { signal: stop.signal });
+        const res = await fetch(`/api/runs/${id}/stream?from=${seen}`, { signal: AbortSignal.any([stop.signal, AbortSignal.timeout(290_000)]) });
         if (!res.ok) throw new Error(String(res.status));
         for await (const e of readLines<RunEvent>(res)) { seen++; tries = 0; apply(e); if (e.type === "run" && e.status !== "waiting") return; }
         const now = await api<RunView>(`/api/runs/${id}`);

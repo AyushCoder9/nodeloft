@@ -30,6 +30,7 @@ export const POST = route(async ({ req, me }) => {
         if (e.type === "commands") reply.changed = (reply.changed ?? 0) + e.commands.filter((x) => x.do !== "move").length;
         try { c.enqueue(enc.encode(`${JSON.stringify(e)}\n`)); } catch { /* the person left */ }
       };
+      const beat = setInterval(() => { try { c.enqueue(enc.encode("\n")); } catch { clearInterval(beat); } }, 4000);
       try {
         const A = schema.asset;
         await (env.testAi ? runTestAgent : runAgent)({ who: { id: me.id, guest: me.guest, net: networkOf(req) }, message: b.message, mode: b.mode, graph: b.graph, results: w.results, selection: b.selection, history, model: b.model, signal: stop.signal,
@@ -39,6 +40,7 @@ export const POST = route(async ({ req, me }) => {
       } catch (e) {
         if (!stop.signal.aborted) { if (!(e instanceof Problem)) console.error("agent", e); emit(e instanceof Problem ? { type: "error", error: e.message, hint: e.hint, needsKey: e.extra?.needsKey as string | undefined } : { type: "error", error: "The agent stopped unexpectedly.", hint: "Please try again." }); }
       }
+      clearInterval(beat);
       try { c.close(); } catch { /* already closed */ }
     },
     cancel() { stop.abort(); },

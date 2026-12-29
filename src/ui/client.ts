@@ -19,8 +19,8 @@ export async function api<T = unknown>(url: string, o: { method?: string; body?:
 
 /** Makes sure there is a session, opening a guest one when needed. */
 export async function ensureSession(): Promise<void> {
-  const s = await fetch("/api/auth/get-session").then((r) => r.json()).catch(() => null);
-  if (!s?.user) await api("/api/auth/sign-in/anonymous", { body: {} });
+  const s = await api<{ user?: unknown } | null>("/api/auth/get-session").catch(() => null);
+  if (!s?.user) await api("/api/auth/sign-in/anonymous", { body: {}, retry: true });
 }
 
 export interface Toast { id: number; text: string; hint?: string; tone: "ok" | "bad" | "info"; action?: { label: string; run: () => void } }
@@ -63,12 +63,13 @@ export async function uploadFile(file: File, onProgress?: (share: number) => voi
 }
 export const fileUrl = (asset: string, small = false) => (asset.startsWith("tpl_") ? `/templates/files/${asset.slice(4)}` : `/f/${asset}${small ? "?s=t" : ""}`);
 
-/** Reads newline-separated JSON as it arrives. */
+/** Reads newline-separated JSON as it arrives. The server sends a blank line every few seconds, so silence means the connection is gone. */
 export async function* readLines<T>(res: Response): AsyncGenerator<T> {
   const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
   let buf = "";
   for (;;) {
-    const { done, value } = await reader.read();
+    let quiet: ReturnType<typeof setTimeout> | undefined;
+    const { done, value } = await Promise.race([reader.read(), new Promise<never>((_, no) => { quiet = setTimeout(() => no(new ApiError("The connection was lost.", 0, "Check your internet and try again.")), 15_000); })]).finally(() => clearTimeout(quiet)).catch((e) => { void reader.cancel().catch(() => {}); throw e instanceof TypeError ? new ApiError("The connection was lost.", 0, "Check your internet and try again.") : e; });
     buf += value ?? "";
     const lines = buf.split("\n");
     buf = done ? "" : lines.pop()!;
