@@ -23,6 +23,11 @@ describe("agent edits", () => {
     expect(s.graph.edges.map((e) => `${e.fromPort}>${e.toPort}`)).toEqual(["audio>audio", "text>context", "text>text"]);
   });
   it("still refuses a wire between types that cannot fit", () => { const s = session(), r = s.edit([{ do: "add", id: "i", type: "input.image" }, { do: "add", id: "sp", type: "ai.speech" }, { do: "connect", from: "i", to: "sp" }]); expect(r.problems).toHaveLength(1); expect(s.graph.edges).toHaveLength(0); });
+  it("never keeps a model that does not exist", () => {
+    const s = session(); s.edit([{ do: "add", id: "a", type: "ai.text", settings: [{ name: "prompt", value: "x" }, { name: "model", value: "gpt-4" }] }, { do: "add", id: "b", type: "ai.text", settings: [{ name: "prompt", value: "x" }, { name: "model", value: "Claude Opus 5.5" }] }]);
+    expect(s.graph.nodes.map((n) => n.params.model)).toEqual(["auto", "claude-opus-5-5"]);
+    expect(checkGraph({ nodes: [{ ...s.graph.nodes[0]!, params: { prompt: "x", model: "gpt-4" } }], edges: [] })[0]).toMatchObject({ code: "bad_param" });
+  });
   it("keeps numbers inside their limits", () => { const s = session(); s.edit([{ do: "add", id: "l", type: "ai.list", settings: [{ name: "count", value: "50" }, { name: "prompt", value: "x" }] }]); expect(s.graph.nodes[0]!.params.count).toBe(8); });
   it("never moves or changes what was already there", () => { const g = TEMPLATES[0]!.graph, s = new AgentSession(g, {}, []); s.edit([{ do: "add", id: "extra", type: "ai.text", settings: [{ name: "prompt", value: "x" }] }, { do: "connect", from: "brief", to: "extra" }]); expect(s.graph.nodes.slice(0, g.nodes.length)).toEqual(g.nodes); expect(s.newIds).toEqual(["extra"]); });
   it("describes the node list in under 8,000 characters", () => { expect(catalogue().length).toBeLessThan(8000); });

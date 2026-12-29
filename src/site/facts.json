@@ -1,6 +1,6 @@
 {
   "nodes": 26,
-  "tests": 74,
+  "tests": 75,
   "randomGraphs": 600,
   "templates": 12,
   "agent": {

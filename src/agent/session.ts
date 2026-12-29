@@ -1,3 +1,4 @@
+import { MODELS } from "@/ai/models";
 import { applyCommand, CommandError, type Command } from "@/engine/commands";
 import { checkGraph, type Issue, typesFit } from "@/engine/graph";
 import { tidy } from "@/engine/layout";
@@ -18,6 +19,8 @@ function coerce(def: NodeDef, name: string, value: string): unknown {
   if (p.kind === "number" || p.kind === "slider") { const v = Number(value); if (!Number.isFinite(v)) throw new CommandError(`${p.id} must be a number.`); return Math.min(p.max, Math.max(p.min, v)); }
   if (p.kind === "toggle") return /^(true|yes|on|1)$/i.test(value);
   if (p.kind === "select" && !p.options.some((o) => o.value === value)) { const near = p.options.find((o) => o.label.toLowerCase() === value.toLowerCase()); if (near) return near.value; throw new CommandError(`${p.id} must be one of: ${p.options.map((o) => o.value).join(", ")}.`); }
+  // Models like to name models they remember. Only real ones count; anything else becomes the default.
+  if (p.kind === "model") return MODELS.find((m) => m.family === p.family && (m.id === value || m.label.toLowerCase() === value.toLowerCase()))?.id ?? p.default;
   if (p.kind === "asset") return null; // Only the person can choose a file, so an invented one is ignored.
   return value;
 }

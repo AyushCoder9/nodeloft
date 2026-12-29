@@ -1,3 +1,4 @@
+import { MODELS } from "@/ai/models";
 import { getDef, portsOf, type SubflowRef } from "@/nodes/defs";
 import type { Graph, GraphEdge, GraphNode, PortDef, PortType } from "./types";
 
@@ -109,6 +110,7 @@ export function checkGraph(graph: Graph, only?: Set<string>): Issue[] {
     for (const q of def.params) {
       const v = n.params[q.id];
       if (q.kind === "select" && v != null && !q.options.some((o) => o.value === v)) issues.push({ level: "error", code: "bad_param", node: n.id, port: q.id, message: `"${name}": ${q.label} cannot be "${String(v)}". Use one of: ${q.options.map((o) => o.value).join(", ")}.` });
+      if (q.kind === "model" && v != null && v !== "auto" && !MODELS.some((m) => m.id === v && m.family === q.family)) issues.push({ level: "error", code: "bad_param", node: n.id, port: q.id, message: `"${name}": the model "${String(v)}" is not available. Choose another one.` });
       if ((q.kind === "number" || q.kind === "slider") && v != null && (typeof v !== "number" || !Number.isFinite(v) || v < q.min || v > q.max)) issues.push({ level: "error", code: "bad_param", node: n.id, port: q.id, message: `"${name}": ${q.label} must be a number from ${q.min} to ${q.max}.` });
     }
     if (n.type.startsWith("input.") && def.params[0]?.kind === "asset" && !n.params.asset) issues.push({ level: "error", code: "needs_file", node: n.id, port: "asset", message: `"${name}" has no file yet. Upload one or pick it from your assets.` });
