@@ -2,7 +2,7 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { applyAll, applyPatch, diffGraphs, type Command } from "@/engine/commands";
 import { buildPlan, checkGraph, expandSubflows, GraphError, topoOrder, wireProblem } from "@/engine/graph";
-import { tidy } from "@/engine/layout";
+import { heightOf, tidy } from "@/engine/layout";
 import { runStatus, schedule } from "@/engine/schedule";
 import type { Graph, NodeOutcome, Value } from "@/engine/types";
 import { EMPTY_GRAPH } from "@/engine/types";
@@ -94,7 +94,7 @@ describe("random graphs", () => {
     const g = toGraph(n, pairs), at = new Map(tidy(g).map((m) => [m.id, m]));
     for (const e of g.edges) expect(at.get(e.from)!.x).toBeLessThan(at.get(e.to)!.x);
     const spots = [...at.values()];
-    for (const a of spots) for (const b of spots) if (a !== b && a.x === b.x) expect(Math.abs(a.y - b.y)).toBeGreaterThanOrEqual(230);
+    for (const a of spots) for (const b of spots) if (a !== b && a.x === b.x) expect(Math.abs(a.y - b.y)).toBeGreaterThanOrEqual(heightOf("ai.text"));
     expect(topoOrder(g.nodes, g.edges)).not.toBeNull();
   }), { numRuns: 100 }));
 });

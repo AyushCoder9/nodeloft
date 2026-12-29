@@ -1,8 +1,15 @@
+import { getDef } from "@/nodes/defs";
 import { downstreamOf, topoOrder } from "./graph";
 import type { Graph } from "./types";
 
 const COL = 380, GAP = 40;
-export const heightOf = (type: string) => (type === "note" ? 140 : type.startsWith("ai.image") || type.startsWith("image.") || type === "ai.edit" || type === "input.image" ? 330 : 230);
+/** The tallest a card gets once it shows a result, so results never push nodes into each other. */
+export function heightOf(type: string): number {
+  const def = getDef(type);
+  if (!def || def.decorative) return 140;
+  const typed = /^(input\.(text|web)|ai\.(text|list|image|edit|video|agent)|logic\.(template|approval)|image\.text)$/.test(type) ? 82 : 0, shows = type === "input.text" || type.startsWith("logic.") ? 0 : type.startsWith("input.") && type !== "input.web" ? 210 : 186;
+  return 44 + 26 + typed + shows + 14 + Math.max(def.inputs.length, type === "output" ? 0 : def.outputs.length) * 24;
+}
 
 /** Tidy left-to-right layout. Only moves the given nodes when `only` is set. */
 export function tidy(graph: Graph, only?: Set<string>, origin = { x: 0, y: 0 }): { id: string; x: number; y: number }[] {

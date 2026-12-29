@@ -92,6 +92,8 @@ export async function withInputs(app: AppRow, who: Payer, inputs: Record<string,
     if (!q) throw new Problem(422, `There is no input called "${name}".`, `Available: ${io.inputs.map((x) => x.label).join(", ")}.`);
     if (q.type === "text") { if (typeof value !== "string") throw new Problem(422, `"${q.label}" must be text.`); set.set(q.id, { text: value.slice(0, 20_000) }); continue; }
     let v: Value | undefined;
+    // The file saved with the app may always be used again.
+    if ((value as { asset?: string } | null)?.asset && (value as { asset: string }).asset === (q.node.params.asset as { asset?: string } | null)?.asset) continue;
     if (typeof value === "string" && /^https?:\/\//.test(value)) { await checkRoom(who, 1); const f = await fetchPublic(value, { maxBytes: 20_000_000, timeout: 20_000 }); v = await saveResult(who, f.body, f.type.split(";")[0]!, { name: q.label }).catch(() => undefined); }
     else { const ref = typeof value === "string" ? value : (value as { asset?: string } | null)?.asset; if (ref) { const row = await mayRead(ref, who.id); if (row) v = toValue(row); } }
     if (!v || v.t !== q.type) throw new Problem(422, `"${q.label}" needs ${q.type === "image" ? "an image" : `a file (${q.type})`}.`);
@@ -111,3 +113,10 @@ export async function galleryApps(limit = 60) {
     .where(and(eq(A.visibility, "gallery"), eq(A.live, true), eq(A.hidden, false))).orderBy(desc(sql`${A.remixes} * 3 + ${A.runs}`), desc(A.updatedAt)).limit(limit);
 }
 export { getDef };
+
+export async function listWorkflows(owner: string, limit = 200) {
+  const db = await getDb();
+  return (await db.select({ id: W.id, name: W.name, updatedAt: W.updatedAt, graph: W.graph, results: W.results, app: A.slug, live: A.live }).from(W).leftJoin(A, eq(A.workflowId, W.id)).where(eq(W.ownerId, owner)).orderBy(desc(W.updatedAt)).limit(limit))
+    // Cards only need pictures, so long text results stay on the server.
+    .map(({ live, updatedAt, results, graph, ...w }) => ({ ...w, updatedAt: updatedAt.toISOString(), app: live ? w.app : null, graph: { nodes: graph.nodes.map((n) => ({ ...n, params: n.params.asset ? { asset: n.params.asset } : n.type === "logic.workflow" ? n.params : {} })), edges: graph.edges }, results: Object.fromEntries(Object.entries(results).filter(([, r]) => Object.values(r.outputs).flat().some((v) => v.t === "image")).map(([k, r]) => [k, { status: r.status, outputs: { image: [Object.values(r.outputs).flat().find((v) => v.t === "image")!] } }])) }));
+}

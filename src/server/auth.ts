@@ -4,6 +4,7 @@ import { nextCookies } from "better-auth/next-js";
 import { anonymous } from "better-auth/plugins";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { getDb, schema } from "./db";
 import { env } from "./env";
@@ -18,6 +19,8 @@ async function build() {
     socialProviders: { ...(env.github && { github: env.github }), ...(env.google && { google: env.google }) },
     // The signed cookie answers "who is this?" without a database call for five minutes.
     session: { expiresIn: 60 * 60 * 24 * 60, cookieCache: { enabled: true, maxAge: 300 } },
+    // The library allows three sign-ins per ten seconds, too few for a shared office or school network.
+    rateLimit: { enabled: true, window: 60, max: 120, customRules: { "/sign-in/anonymous": { window: 60, max: 30 }, "/sign-in/social": { window: 60, max: 30 }, "/get-session": false } },
     account: { accountLinking: { enabled: true, trustedProviders: ["github", "google"] } },
     advanced: { ipAddress: { ipAddressHeaders: ["x-forwarded-for"] } },
     plugins: [
@@ -48,3 +51,10 @@ export const getMe = cache(async (): Promise<Me | null> => {
   const u = s.user as typeof s.user & { isAnonymous?: boolean | null };
   return { id: u.id, name: u.name, email: u.email, image: u.image, guest: Boolean(u.isAnonymous) };
 });
+
+/** For pages: the signed-in person, or a trip to the sign-in page and back. */
+export async function needMe(): Promise<Me> {
+  const me = await getMe();
+  if (!me) redirect(`/login?next=${encodeURIComponent((await headers()).get("x-path") ?? "/home")}`);
+  return me;
+}

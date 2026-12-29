@@ -17,3 +17,5 @@ src/app/.well-known/
 /playwright-report/
 /secrets/
 /.swc
+/.data-e2e/
+/.workflow-data-e2e/

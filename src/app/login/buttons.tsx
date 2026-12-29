@@ -1,0 +1,13 @@
+"use client";
+import { useState } from "react";
+import { api, ensureSession, showError } from "@/ui/client";
+import { Spinner } from "@/ui/parts";
+export function LoginButtons({ github, google, guest, next }: { github: boolean; google: boolean; guest: boolean; next: string }) {
+  const [busy, setBusy] = useState(""), go = async (id: string, f: () => Promise<string>) => { setBusy(id); try { location.assign(await f()); } catch (e) { showError(e); setBusy(""); } }, social = (provider: string) => () => api<{ url: string }>("/api/auth/sign-in/social", { body: { provider, callbackURL: next, errorCallbackURL: "/login?error=1" } }).then((r) => r.url);
+  return <div className="space-y-2.5">
+    {google && <button className="btn h-11 w-full" disabled={Boolean(busy)} onClick={() => void go("google", social("google"))}>{busy === "google" ? <Spinner /> : <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-2 3.3-4.8 3.3-8.1z" /><path fill="#34A853" d="M12 23c3 0 5.500-1 7.300-2.600l-3.600-2.800c-1 .7-2.200 1.100-3.700 1.100-2.900 0-5.300-1.900-6.200-4.500H2.200v2.800A11 11 0 0 0 12 23z" /><path fill="#FBBC05" d="M5.800 14.100a6.600 6.600 0 0 1 0-4.200V7.100H2.200a11 11 0 0 0 0 9.900z" /><path fill="#EA4335" d="M12 5.400c1.600 0 3.100.6 4.200 1.600l3.200-3.200A11 11 0 0 0 2.200 7.100l3.600 2.800C6.700 7.300 9.100 5.400 12 5.400z" /></svg>}Continue with Google</button>}
+    {github && <button className="btn h-11 w-full" disabled={Boolean(busy)} onClick={() => void go("github", social("github"))}>{busy === "github" ? <Spinner /> : <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.500 11.500 0 0 0-3.600 22.400c.6.1.8-.2.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.900 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z" /></svg>}Continue with GitHub</button>}
+    {guest && <button className={`btn h-11 w-full ${github || google ? "" : "btn-main"}`} disabled={Boolean(busy)} onClick={() => void go("guest", async () => { await ensureSession(); return next; })}>{busy === "guest" && <Spinner />}Continue as guest</button>}
+    {!github && !google && <p className="pt-2 text-sm text-faint">Google and GitHub sign-in are not connected yet.</p>}
+  </div>;
+}

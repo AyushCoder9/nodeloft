@@ -1,0 +1,10 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { ImageResponse } from "next/og";
+export const alt = "Nodeloft: describe it, watch it get built", size = { width: 1200, height: 630 }, contentType = "image/png";
+export default async function Image() {
+  const font = await readFile(path.join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf")), card = (l: number, t: number, s: string) => <div style={{ position: "absolute", left: l, top: t, width: 210, height: 84, borderRadius: 18, border: "2px solid #3a3a3a", background: "#161616", display: "flex", alignItems: "center", paddingLeft: 24, fontSize: 25, color: "#d4d4d4" }}>{s}</div>;
+  return new ImageResponse(<div style={{ width: "100%", height: "100%", display: "flex", background: "#0a0a0a", color: "#fff", fontFamily: "Geist", position: "relative" }}>
+    <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute" }}><path d="M880 152C940 152 900 262 960 262M880 372C940 372 900 262 960 262" stroke="#4A7BFF" strokeWidth="5" fill="none" /><path d="M1065 304C1065 400 1065 400 1065 440" stroke="#A855F7" strokeWidth="5" fill="none" /></svg>{card(670, 110, "Photo")}{card(670, 330, "Brief")}{card(960, 220, "Write copy")}{card(960, 440, "Posters")}
+    <div style={{ display: "flex", flexDirection: "column", padding: "70px 80px", width: 700, justifyContent: "space-between" }}><div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 40, letterSpacing: "-0.045em" }}><svg width="56" height="56" viewBox="0 0 64 64" fill="none"><path d="M16 51V20M48 44V13" stroke="#fff" strokeWidth="10" strokeLinecap="round" /><path d="M16 20C40 20 24 44 48 44" stroke="#6f6bff" strokeWidth="10" strokeLinecap="round" /></svg>nodeloft</div><div style={{ display: "flex", flexDirection: "column", fontSize: 78, lineHeight: 1.05, letterSpacing: "-0.04em" }}><span>Describe it.</span><span>Watch it</span><span>get built.</span></div></div></div>, { ...size, fonts: [{ name: "Geist", data: font, weight: 600 }] });
+}
