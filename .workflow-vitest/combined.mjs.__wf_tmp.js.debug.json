@@ -1,0 +1,11 @@
+{
+  "workflowFiles": [
+    "/Users/ayushkumarsingh/Projects/Side-Projects/nodeloft/src/server/engine/workflow.ts"
+  ],
+  "serdeOnlyFiles": [
+    "/Users/ayushkumarsingh/Projects/Side-Projects/nodeloft/node_modules/@ai-sdk/anthropic/dist/index.js",
+    "/Users/ayushkumarsingh/Projects/Side-Projects/nodeloft/node_modules/@ai-sdk/google/dist/index.js",
+    "/Users/ayushkumarsingh/Projects/Side-Projects/nodeloft/node_modules/@ai-sdk/openai/dist/index.js",
+    "/Users/ayushkumarsingh/Projects/Side-Projects/nodeloft/node_modules/@workflow/core/dist/runtime/run.js"
+  ]
+}

@@ -27,7 +27,12 @@ export const storage = {
   isLocal: !r2,
   async put(key: string, bytes: Uint8Array, mime: string) {
     needStore();
-    if (r2) { await ok(await r2.client.fetch(`${r2.base}/${key}`, { method: "PUT", body: bytes as BodyInit, headers: { "content-type": mime, "cache-control": "private, max-age=31536000, immutable" } }), "put"); return; }
+    if (r2) {
+      // A signed address and plain bytes: going through a Request object would stream the body without a length, which R2 refuses.
+      const headers = { "content-type": mime, "cache-control": "private, max-age=31536000, immutable" };
+      await ok(await fetch(await sign(key, "PUT", 300, headers), { method: "PUT", headers, body: new Uint8Array(bytes), cache: "no-store" }), "put");
+      return;
+    }
     await mkdir(path.dirname(local(key)), { recursive: true });
     await writeFile(local(key), bytes);
   },

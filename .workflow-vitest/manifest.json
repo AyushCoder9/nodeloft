@@ -1,0 +1,213 @@
+{
+  "version": "1.0.0",
+  "steps": {
+    "node_modules/@ai-sdk/anthropic/dist/index.js": {
+      "AnthropicLanguageModel#doStream": {
+        "stepId": "step//@ai-sdk/anthropic@4.0.129//AnthropicLanguageModel#doStream"
+      }
+    },
+    "node_modules/@workflow/core/dist/runtime/run.js": {
+      "Run#cancel": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#cancel"
+      },
+      "Run#completedAt": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#completedAt"
+      },
+      "Run#createdAt": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#createdAt"
+      },
+      "Run#delete": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#delete"
+      },
+      "Run#exists": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#exists"
+      },
+      "Run#getReadable": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#getReadable"
+      },
+      "Run#getWritable": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#getWritable"
+      },
+      "Run#readReturnValue": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#readReturnValue"
+      },
+      "Run#startedAt": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#startedAt"
+      },
+      "Run#status": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#status"
+      },
+      "Run#wakeUp": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#wakeUp"
+      },
+      "Run#workflowName": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run#workflowName"
+      },
+      "Run.readFinishedRunIds": {
+        "stepId": "step//@workflow/core/runtime/run@5.13.2//Run.readFinishedRunIds"
+      }
+    },
+    "node_modules/@workflow/core/dist/runtime/start.js": {
+      "start": {
+        "stepId": "step//@workflow/core/runtime/start@5.13.2//start"
+      }
+    },
+    "node_modules/workflow/dist/internal/builtins.js": {
+      "__builtin_response_array_buffer": {
+        "stepId": "__builtin_response_array_buffer"
+      },
+      "__builtin_response_json": {
+        "stepId": "__builtin_response_json"
+      },
+      "__builtin_response_text": {
+        "stepId": "__builtin_response_text"
+      },
+      "__builtin_set_attributes": {
+        "stepId": "__builtin_set_attributes"
+      }
+    },
+    "node_modules/workflow/dist/stdlib.js": {
+      "fetch": {
+        "stepId": "step//./node_modules/workflow/dist/stdlib//fetch"
+      }
+    },
+    "src/server/engine/steps.ts": {
+      "announce": {
+        "stepId": "step//./src/server/engine/steps//announce"
+      },
+      "finishRun": {
+        "stepId": "step//./src/server/engine/steps//finishRun"
+      },
+      "runNode": {
+        "stepId": "step//./src/server/engine/steps//runNode"
+      }
+    }
+  },
+  "workflows": {
+    "src/server/engine/workflow.ts": {
+      "runGraph": {
+        "workflowId": "workflow//./src/server/engine/workflow//runGraph",
+        "graph": {
+          "nodes": [
+            {
+              "id": "start",
+              "type": "workflowStart",
+              "data": {
+                "label": "Start: runGraph",
+                "nodeKind": "workflow_start"
+              }
+            },
+            {
+              "id": "node_0",
+              "type": "step",
+              "data": {
+                "label": "finishRun",
+                "nodeKind": "step",
+                "stepId": "step//./src/server/engine/steps//finishRun"
+              }
+            },
+            {
+              "id": "end",
+              "type": "workflowEnd",
+              "data": {
+                "label": "Return",
+                "nodeKind": "workflow_end"
+              }
+            }
+          ],
+          "edges": [
+            {
+              "id": "e_start_node_0",
+              "source": "start",
+              "target": "node_0",
+              "type": "default"
+            },
+            {
+              "id": "e_node_0_end",
+              "source": "node_0",
+              "target": "end",
+              "type": "default"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "classes": {
+    "node_modules/@ai-sdk/anthropic/dist/index.js": {
+      "AnthropicLanguageModel": {
+        "classId": "class//@ai-sdk/anthropic@4.0.129//AnthropicLanguageModel"
+      }
+    },
+    "node_modules/@ai-sdk/google/dist/index.js": {
+      "DecisionGoogleModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//DecisionGoogleModel"
+      },
+      "GoogleEmbeddingModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleEmbeddingModel"
+      },
+      "GoogleImageModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleImageModel"
+      },
+      "GoogleInteractionsLanguageModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleInteractionsLanguageModel"
+      },
+      "GoogleLanguageModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleLanguageModel"
+      },
+      "GoogleSpeechModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleSpeechModel"
+      },
+      "GoogleSpeechTranslationModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleSpeechTranslationModel"
+      },
+      "GoogleTranscriptionModel": {
+        "classId": "class//@ai-sdk/google@4.0.149//GoogleTranscriptionModel"
+      }
+    },
+    "node_modules/@ai-sdk/openai/dist/index.js": {
+      "DecisionOpenAIModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//DecisionOpenAIModel"
+      },
+      "OpenAIChatLanguageModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAIChatLanguageModel"
+      },
+      "OpenAICompletionLanguageModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAICompletionLanguageModel"
+      },
+      "OpenAIEmbeddingModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAIEmbeddingModel"
+      },
+      "OpenAIImageModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAIImageModel"
+      },
+      "OpenAIResponsesLanguageModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAIResponsesLanguageModel"
+      },
+      "OpenAISpeechModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAISpeechModel"
+      },
+      "OpenAISpeechTranslationModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAISpeechTranslationModel"
+      },
+      "OpenAITranscriptionModel": {
+        "classId": "class//@ai-sdk/openai@4.0.145//OpenAITranscriptionModel"
+      }
+    },
+    "node_modules/@ai-sdk/provider-utils/dist/experimental-decision/index.js": {
+      "DecisionLanguageModel": {
+        "classId": "class//@ai-sdk/provider-utils/experimental-decision@5.0.99//DecisionLanguageModel"
+      }
+    },
+    "node_modules/@ai-sdk/provider-utils/dist/experimental-extraction/index.js": {
+      "ExtractionLanguageModel": {
+        "classId": "class//@ai-sdk/provider-utils/experimental-extraction@5.0.99//ExtractionLanguageModel"
+      }
+    },
+    "node_modules/@workflow/core/dist/runtime/run.js": {
+      "Run": {
+        "classId": "class//@workflow/core/runtime/run@5.13.2//Run"
+      }
+    }
+  }
+}
