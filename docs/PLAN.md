@@ -6,6 +6,21 @@ Version 1, 29 December 2026. Nodeloft replaces NextFlow.
 
 ---
 
+## 0. Status, 29 December 2026
+
+Phases 1 to 7 are built and tested locally with test AI. Waiting for account keys to connect real models, build the real template results, score the agent and deploy.
+
+**Built differently from the plan**
+
+| Plan | Built | Why |
+|---|---|---|
+| Enhancer uses an AI upscaler in the browser | Enlarges and sharpens on the server, up to 4096 px | Dependable everywhere and free. It does not invent detail, and the page does not claim that it does |
+| Agent runs as a durable workflow | A live request of up to 5 minutes, with the conversation saved | Agent turns are short. A lost connection loses one reply, never the canvas |
+| MCP sign-in with OAuth | A Nodeloft key in the request header | Works in Claude Code and most MCP apps. The Claude website needs OAuth, which can be added later |
+| Agent test set of 50 | 30 cases, 10 of them changes to existing workflows | Fits the free quota in one go |
+
+---
+
 ## 1. Decisions
 
 | Topic | Decision | Who decided |
