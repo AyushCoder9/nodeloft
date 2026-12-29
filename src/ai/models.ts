@@ -12,10 +12,13 @@ export interface Model {
 }
 
 export const MODELS: Model[] = [
-  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", family: "text", provider: "google", access: "free", note: "Best free all-rounder" },
-  { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen", family: "text", provider: "google", access: "free", note: "Newest free model" },
-  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", family: "text", provider: "google", access: "free", note: "Reliable" },
-  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite", family: "text", provider: "google", access: "free", note: "Fastest" },
+  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite", family: "text", provider: "google", access: "free", note: "Fastest free model" },
+  { id: "gemini-helium", label: "Gemini Helium", family: "text", provider: "google", access: "free", note: "Stronger, a little slower" },
+  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash", family: "text", provider: "google", access: "free", note: "Often busy" },
+  { id: "gemini-4-hydrogen", label: "Gemini 4 Hydrogen", family: "text", provider: "google", access: "free", note: "Strong, can take a while" },
+  { id: "gemini-3.8-flash", label: "Gemini 3.8 Flash", family: "text", provider: "google", access: "free", note: "Strong, often busy" },
+  { id: "gpt-oss-120b", label: "GPT-OSS 120B", family: "text", provider: "cloudflare", access: "free", note: "Open model, text only" },
+  { id: "gemma-4-26b", label: "Gemma 4 26B", family: "text", provider: "cloudflare", access: "free", note: "Open model, understands images" },
   { id: "claude-opus-5-5", label: "Claude Opus 5.5", family: "text", provider: "anthropic", access: "key", note: "Strongest reasoning" },
   { id: "claude-sonnet-5-5", label: "Claude Sonnet 5.5", family: "text", provider: "anthropic", access: "key", note: "Balanced" },
   { id: "claude-haiku-5-5", label: "Claude Haiku 5.5", family: "text", provider: "anthropic", access: "key", note: "Fast" },
@@ -27,10 +30,13 @@ export const MODELS: Model[] = [
   { id: "gemini-omni-1.2-flash", label: "Gemini Omni 1.2 Flash", family: "video", provider: "google", access: "key", note: "About $0.07 per second at 720p" },
 ];
 
-/** "auto" tries these in order and moves on when one is busy or out of free quota. */
-export const AUTO_TEXT = ["gemini-3.8-flash", "gemini-4-hydrogen", "gemini-3.6-flash", "gemini-3.5-flash-lite"];
+/**
+ * "auto" tries these in order. A model that stays silent too long is dropped for the next one,
+ * because free models are often overloaded. Two companies are in the list, so one can be down. Order comes from measured response times.
+ */
+export const AUTO = { text: ["gemini-3.5-flash-lite", "gpt-oss-120b", "gemma-4-26b", "gemini-helium", "gemini-3.6-flash", "gemini-4-hydrogen"], agent: ["gemini-helium", "gpt-oss-120b", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-4-hydrogen"] };
 export const SPEECH_MODEL = "gemini-3.8-flash-lite-tts";
-export const CF_MODEL = { "flux-2-klein": "@cf/black-forest-labs/flux-2-klein-4b", "flux-1-schnell": "@cf/black-forest-labs/flux-1-schnell", whisper: "@cf/openai/whisper-large-v3-turbo" } as const;
+export const CF_MODEL = { "flux-2-klein": "@cf/black-forest-labs/flux-2-klein-4b", "flux-1-schnell": "@cf/black-forest-labs/flux-1-schnell", "gpt-oss-120b": "@cf/openai/gpt-oss-120b", "gemma-4-26b": "@cf/google/gemma-4-26b-a4b-it", whisper: "@cf/openai/whisper-large-v3-turbo" } as const;
 export const modelById = (id: string) => MODELS.find((m) => m.id === id);
 export const modelLabel = (id: string) => (id === "auto" ? "Automatic" : (modelById(id)?.label ?? id));
 export const KEY_LABEL = { google: "Google AI", anthropic: "Anthropic", openai: "OpenAI" } as const;

@@ -3,7 +3,7 @@ import { createGoogle } from "@ai-sdk/google";
 import { createOpenAI } from "@ai-sdk/openai";
 import { experimental_generateVideo as generateVideo, generateImage, generateSpeech, streamText, type LanguageModel, type ModelMessage } from "ai";
 import sharp from "sharp";
-import { AUTO_TEXT, CF_MODEL, KEY_LABEL, modelById, SPEECH_MODEL } from "@/ai/models";
+import { AUTO, CF_MODEL, KEY_LABEL, modelById, SPEECH_MODEL } from "@/ai/models";
 import { env } from "./env";
 import { Problem } from "./problem";
 import { ownKey, type Provider } from "./keys";
@@ -38,21 +38,54 @@ export function explain(e: unknown, label: string): Problem {
   if (s === 401 || s === 403) return new Problem(401, `${label} did not accept the key.`, "Check your key in Settings.");
   if (s === 404) return new Problem(404, `${label} is no longer offered by its provider.`, "Choose another model.");
   if (s === 429) return new Problem(429, `${label} is busy or its free quota is used up.`, "Wait a minute and run again, or add your own key in Settings.");
+  if (s === 503) return new Problem(503, `${label} is overloaded right now.`, "Wait a minute and run again. Finished parts are kept.");
   if (s === 400) return new Problem(400, `${label} refused this request${detail ? `: ${detail}` : "."}`, "Shorten or change the prompt.");
   return new Problem(502, `${label} did not answer.`, "Run the node again.");
 }
 const retryable = (e: unknown) => { const s = statusOf(e); return s === undefined ? !(e instanceof Problem) : s === 429 || s === 404 || s >= 500; };
 
-/** A language model ready to use, trying free models in order when the choice is automatic. */
-export async function withTextModel<T>(who: Payer, modelId: string, metric: Metric, call: (model: LanguageModel, id: string) => Promise<T>): Promise<T> {
-  const list = modelId === "auto" ? AUTO_TEXT : [modelId];
-  let last: unknown;
+/** Call `started` when the first words arrive. Until then a slow model may be replaced. */
+export interface Attempt { model: LanguageModel; id: string; signal: AbortSignal; started: () => void }
+/** Cloudflare wants text in every message, while the SDK leaves it empty after a tool call. */
+const plainMessages: typeof fetch = (url, init) => {
+  if (typeof init?.body !== "string") return fetch(url, init);
+  const body = JSON.parse(init.body) as { messages?: { content?: unknown }[]; reasoning_effort?: string };
+  for (const m of body.messages ?? []) m.content ??= "";
+  body.reasoning_effort = "low";
+  return fetch(url, { ...init, body: JSON.stringify(body) });
+};
+const resting = new Map<string, number>();
+
+/** A language model ready to use. "auto" moves on when a free model is busy, silent or out of quota. */
+export async function withTextModel<T>(who: Payer, modelId: string, metric: "text" | "agent", call: (a: Attempt) => Promise<T>, o: { signal?: AbortSignal; images?: boolean } = {}): Promise<T> {
+  const auto = modelId === "auto", mine = await ownKey(who.id, "google"), all = auto ? AUTO[metric].filter((id) => (modelById(id)!.provider === "google" ? mine || env.googleAi : env.cloudflare && (o.images ? id === "gemma-4-26b" : id !== "gemma-4-26b"))) : [modelId], awake = all.filter((id) => (resting.get(id) ?? 0) < Date.now()), list = awake.length ? awake : all;
+  if (!list.length) throw new Problem(503, "The free AI service is not connected yet.", "Add your own Google AI key in Settings to use it now.", { needsKey: "google" });
+  let last: unknown, paid = false;
   for (const [i, id] of list.entries()) {
-    const k = i === 0 || modelId !== "auto" ? await keyFor(who, id, metric) : { name: "google" as const, key: (await ownKey(who.id, "google")) ?? env.googleAi!, own: false };
-    try { return await call(provider(k.name, k.key)(id), id); } catch (e) { last = e; if (i === list.length - 1 || !retryable(e)) break; }
+    const m = modelById(id), stop = new AbortController(), final = i === list.length - 1;
+    let model: LanguageModel, begun = false;
+    if (m?.provider === "cloudflare" && m.family === "text") {
+      if (!env.cloudflare) throw new Problem(503, `${m.label} is not connected yet.`, "Choose another model.");
+      try { await spend(who, paid ? null : metric, { metric: "neurons", amount: NEURONS[metric] }); } catch (e) { if (auto && !final && e instanceof Problem && e.extra?.limit === "site") continue; throw e; }
+      model = createOpenAI({ apiKey: env.cloudflare.token, baseURL: `https://api.cloudflare.com/client/v4/accounts/${env.cloudflare.account}/ai/v1`, fetch: plainMessages }).chat(CF_MODEL[id as "gpt-oss-120b" | "gemma-4-26b"]);
+    } else if (paid && m?.provider === "google") model = provider("google", mine ?? env.googleAi!)(id);
+    else { const k = await keyFor(who, id, metric); model = provider(k.name, k.key)(id); }
+    paid = true;
+    const timer = setTimeout(() => stop.abort(Object.assign(new Error(`${id} stayed silent`), { statusCode: 503 })), !auto || final ? 75_000 : metric === "agent" ? 11_000 : id === "gemma-4-26b" ? 25_000 : 8_000);
+    try { return await call({ model, id, signal: o.signal ? AbortSignal.any([o.signal, stop.signal]) : stop.signal, started: () => { begun = true; clearTimeout(timer); } }); }
+    catch (e) {
+      last = stop.signal.aborted ? stop.signal.reason : e;
+      if (o.signal?.aborted) throw e;
+      const next = retryable(last) || (auto && statusOf(last) === 400);
+      if (auto && next) resting.set(id, Date.now() + 60_000);
+      // A text answer cannot change writer half way. An agent can, because the canvas keeps its progress.
+      if ((begun && metric === "text") || final || !next) break;
+    } finally { clearTimeout(timer); }
   }
-  throw explain(last, modelById(modelId === "auto" ? list.at(-1)! : modelId)!.label);
+  throw explain(last, auto ? "The free AI service" : modelById(modelId)!.label);
 }
+/** Short thinking: these tasks need little of it, and it is most of the waiting time. */
+export const quick = (id: string) => (id.startsWith("gemini") ? { google: { thinkingConfig: { thinkingLevel: "low" as const } } } : undefined);
 
 export interface Ask { model: string; prompt: string; system?: string; images?: Buffer[]; temperature?: number; maxTokens?: number; onDelta?: (t: string) => void | Promise<void>; signal?: AbortSignal }
 
@@ -60,14 +93,14 @@ export async function askText(who: Payer, a: Ask): Promise<{ text: string } & Us
   if (env.testAi) { await spend(who, "text"); return fake.text(a); }
   const images = await Promise.all((a.images ?? []).slice(0, 10).map((b) => sharp(b).rotate().resize(1536, 1536, { fit: "inside", withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()));
   const messages: ModelMessage[] = [{ role: "user", content: [...images.map((image) => ({ type: "file" as const, data: new Uint8Array(image), mediaType: "image/jpeg" })), { type: "text" as const, text: a.prompt }] }];
-  return withTextModel(who, a.model, "text", async (model, id) => {
+  return withTextModel(who, a.model, "text", async ({ model, id, signal, started }) => {
     let failed: unknown, text = "";
-    const r = streamText({ model, messages, instructions: a.system || undefined, temperature: a.temperature, maxOutputTokens: a.maxTokens, maxRetries: 1, abortSignal: a.signal, onError: ({ error }) => { failed = error; } });
-    for await (const part of r.textStream) { text += part; await a.onDelta?.(part); }
+    const r = streamText({ model, messages, instructions: a.system || undefined, temperature: a.temperature, maxOutputTokens: a.maxTokens, maxRetries: 0, abortSignal: signal, providerOptions: quick(id), onError: ({ error }) => { failed = error; } });
+    for await (const part of r.textStream) { if (part) started(); text += part; await a.onDelta?.(part); }
     if (failed) throw failed;
     if (!text.trim()) throw new Problem(422, "The model returned an empty answer.", "Change the prompt, or allow a longer answer.");
     return { text, tokens: (await r.usage).totalTokens, model: id };
-  });
+  }, { signal: a.signal, images: images.length > 0 });
 }
 
 const SIZE: Record<string, [number, number]> = { "1:1": [1024, 1024], "4:5": [896, 1120], "9:16": [768, 1344], "3:2": [1216, 816], "16:9": [1344, 768] };

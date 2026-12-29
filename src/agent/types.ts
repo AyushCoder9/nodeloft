@@ -5,7 +5,7 @@ export type AgentMode = "ask" | "plan" | "auto";
 /** What the browser receives while the agent works. */
 export type AgentEvent =
   | { type: "text"; text: string }
-  | { type: "step"; label: string }
+  | { type: "step"; label: string; problems?: string[] }
   | { type: "commands"; commands: Command[] }
   | { type: "ask"; question: string; options: string[] }
   | { type: "run"; targets?: string[] }

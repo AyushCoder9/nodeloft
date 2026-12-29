@@ -1,7 +1,7 @@
 import { isStepCount, tool, ToolLoopAgent, type ModelMessage } from "ai";
 import { z } from "zod";
 import type { Graph, NodeOutcome } from "@/engine/types";
-import { withTextModel } from "@/server/ai";
+import { quick, withTextModel } from "@/server/ai";
 import type { AssetRow } from "@/server/assets";
 import type { Payer } from "@/server/limits";
 import { findTemplates, TEMPLATES } from "@/templates";
@@ -22,8 +22,9 @@ How to work
 4. End every new workflow with an "output" node wired to each final result.
 5. Mark the nodes a person will change (their text, photo or file) with asInput: true.
 6. Give each node a short title that says what it does, such as "Write captions".
-7. Write complete, specific prompts in the prompt settings. Do not leave placeholders.
-8. A node after a list (ai.list, logic.split) runs once per item. Use that instead of copying nodes.
+7. Changing a number, shape, style or wording means setting it on the existing node (do: "set"), not adding nodes. Write complete, specific prompts in the prompt settings. Do not leave placeholders.
+8. For several similar results, use ONE list node (ai.list, logic.split) followed by ONE node, which then runs once per item. Never add the same node several times. A node after a list must not get the list through an input marked [], which takes all items at once.
+   Example, five logos: ai.list (count 5, prompt "logo ideas") items > ai.image prompt > output image.
 9. Several wires may go into inputs marked [].
 10. Prefer free nodes. Only use ai.video when the person asks for video, and say that it needs their own Google key.
 11. Change only what was asked. Never remove the person's nodes unless they asked.
@@ -62,26 +63,35 @@ export async function runAgent(req: AgentRequest, emit: (e: AgentEvent) => void)
   const write = {
     find_templates: tool({ description: "Find ready-made workflows for a goal.", inputSchema: z.object({ goal: z.string() }), execute: async ({ goal }) => findTemplates(goal, 4).map((t) => ({ id: t.id, name: t.name, nodes: t.graph.nodes.map((n) => `${n.id}:${n.type}`).join(", ") })) }),
     use_template: tool({ description: "Place a template on the canvas. Adapt it afterwards with edit_graph.", inputSchema: z.object({ id: z.string() }), execute: async ({ id }) => { emit({ type: "step", label: "Starting from a template" }); if (!s.useTemplate(id)) return "Unknown template."; show(); return { canvas: s.describe(), ...feedback() }; } }),
-    edit_graph: tool({ description: "Change the canvas with a list of edits, applied in order.", inputSchema: z.object({ edits: z.array(editSchema).min(1).max(60) }), execute: async ({ edits }) => { const r = s.edit(edits as Edit[]); emit({ type: "step", label: r.problems.length ? "Correcting an edit" : `${r.applied} ${r.applied === 1 ? "change" : "changes"}` }); show(); const f = feedback(); return { applied: r.applied, ...f, problems: [...r.problems, ...f.problems] }; } }),
+    edit_graph: tool({ description: "Change the canvas with a list of edits, applied in order.", inputSchema: z.object({ edits: z.array(editSchema).min(1).max(60) }), execute: async ({ edits }) => { const r = s.edit(edits as Edit[]); emit({ type: "step", label: r.problems.length ? "Correcting an edit" : `${r.applied} ${r.applied === 1 ? "change" : "changes"}`, problems: r.problems }); show(); const f = feedback(); return { applied: r.applied, ...f, problems: [...r.problems, ...f.problems] }; } }),
     use_asset: tool({ description: "Put one of the person's files into an input node.", inputSchema: z.object({ node: z.string(), asset: z.string() }), execute: async ({ node, asset }) => { const a = (await req.assets("")).find((x) => x.id === asset); if (!a) return "That file was not found."; s.apply({ do: "set", id: node, params: { asset: { t: a.kind, asset: a.id, hash: a.hash, w: a.width ?? undefined, h: a.height ?? undefined, name: a.name } } }); show(); return "Done."; } }),
   };
   const run = { run_workflow: tool({ description: "Run the finished workflow. Only works when there are no problems.", inputSchema: z.object({}), execute: async () => { const f = s.issues().filter((i) => i.level === "error"); if (f.length) return { problems: f.map((i) => i.message) }; ran = true; emit({ type: "run" }); return "Started. The person sees the results on the canvas."; } }) };
 
   const history: ModelMessage[] = req.history.slice(-8).map((m) => ({ role: m.role === "user" ? "user" : "assistant", content: m.text || (m.ask ? `I asked: ${m.ask.question}` : "Done.") }));
-  await withTextModel(req.who, req.model ?? "auto", "agent", async (model, id) => {
-    const agent = new ToolLoopAgent({ model, instructions: instructions(req.mode), tools: { ...read, ...(canEdit ? write : {}), ...(req.mode === "auto" ? run : {}) }, temperature: 0.2, maxOutputTokens: 8000, stopWhen: [isStepCount(14), () => asked] });
-    const r = await agent.stream({ messages: [...history, { role: "user", content: `${req.message}\n\n<canvas>\n${s.describe()}\n</canvas>` }], abortSignal: req.signal });
-    for await (const d of r.textStream) emit({ type: "text", text: d });
+  await withTextModel(req.who, req.model ?? "auto", "agent", async ({ model, id, signal, started }) => {
+    let nudge = false;
+    const agent = new ToolLoopAgent({ model, instructions: instructions(req.mode), tools: { ...read, ...(canEdit ? write : {}), ...(req.mode === "auto" ? run : {}) }, temperature: 0.2, maxOutputTokens: 8000, maxRetries: 0, providerOptions: quick(id), stopWhen: [isStepCount(14), () => asked],
+      // Building starts with a tool, never with a promise to build. The last round must edit. Gemini cannot be forced with a tool this rich.
+      prepareStep: ({ stepNumber }) => (canEdit && stepNumber === 0 && !id.startsWith("gemini") ? { toolChoice: nudge ? { type: "tool" as const, toolName: "edit_graph" } : "required" as const } : {}) });
+
+    const r = await agent.stream({ messages: [...history, { role: "user", content: `${req.message}\n\n<canvas>\n${s.describe()}\n</canvas>` }], abortSignal: signal });
+    for await (const p of r.stream) {
+      if (p.type === "error") throw p.error;
+      if (p.type === "tool-call" || p.type === "text-delta") started();
+      if (p.type === "text-delta") emit({ type: "text", text: p.text });
+    }
     await r.text;
-    // One last repair round if the model stopped with problems left.
-    const left = feedback().problems;
-    if (canEdit && !asked && !ran && left.length && s.commands.length) {
+    // One last round if the model stopped with problems left, or talked about an empty canvas without building.
+    const left = feedback().problems, idle = !s.commands.length && (!s.graph.nodes.length || !/\?\s*$/.test(req.message));
+    if (canEdit && !asked && !ran && (idle || (left.length && s.commands.length))) {
+      nudge = true;
       emit({ type: "step", label: "Checking and repairing" });
-      const fix = await agent.generate({ messages: [{ role: "user", content: `These problems are left on the canvas. Fix them with edit_graph and reply with "Fixed."\n${left.join("\n")}\n\n<canvas>\n${s.describe()}\n</canvas>` }], abortSignal: req.signal });
+      const fix = await agent.generate({ messages: [{ role: "user", content: `${idle ? `Nothing was changed yet. Make this change now with edit_graph: ${req.message}` : `These problems are left on the canvas. Fix them with edit_graph and reply with "Fixed."\n${left.join("\n")}`}\n\n<canvas>\n${s.describe()}\n</canvas>` }], abortSignal: signal });
       void fix.text;
     }
     show();
     emit({ type: "done", issues: s.issues(), model: id });
-  });
+  }, { signal: req.signal });
   return s;
 }

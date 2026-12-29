@@ -19,3 +19,4 @@ src/app/.well-known/
 /.swc
 /.data-e2e/
 /.workflow-data-e2e/
+/.data-live/

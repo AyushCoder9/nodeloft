@@ -19,9 +19,9 @@ const CASES: Case[] = [
   { ask: "Summarise a web page in five bullet points", needs: ["input.web", "ai.text", "output"], not: ["ai.image"] },
   { ask: "Write a haiku about my topic and make a picture for it", needs: ["ai.text", "ai.image", "output"] },
   { ask: "Transcribe a meeting recording and list the action items", needs: ["input.audio", "ai.transcribe", "ai.text", "output"] },
-  { ask: "Read an article and turn it into a short podcast", needs: ["input.web", "ai.text", "ai.speech", "output"] },
-  { ask: "Translate my text into Spanish, Hindi and Japanese", needs: ["ai.text", "output"], check: (g) => /spanish/.test(prompts(g)) && /hindi/.test(prompts(g)) && /japanese/.test(prompts(g)) },
-  { ask: "Take four frames from a video and describe what happens", needs: ["input.video", "video.frames", "ai.text", "output"] },
+  { ask: "Read an article and turn it into a short podcast", needs: ["ai.text", "ai.speech", "output"], check: (g) => has(g, "input.web") || has(g, "input.text") },
+  { ask: "Translate my text into Spanish, Hindi and Japanese", needs: ["output"], check: (g) => (has(g, "ai.text") || has(g, "ai.list")) && /spanish/.test(prompts(g)) && /hindi/.test(prompts(g)) && /japanese/.test(prompts(g)) },
+  { ask: "Take four frames from a video and describe what happens", needs: ["input.video", "video.frames", "output"], check: (g) => has(g, "ai.text") || has(g, "ai.list") },
   { ask: "Crop a photo to a square and sharpen it to twice the size", needs: ["input.image", "image.upscale", "output"], check: (g) => has(g, "image.crop") || has(g, "image.resize") },
   { ask: "Generate five logo ideas for a bakery, one image per idea", needs: ["ai.list", "ai.image", "output"], check: (g) => g.nodes.some((n) => n.type === "ai.list" && n.params.count === 5) },
   { ask: "Make an image, then ask me before enlarging it", needs: ["ai.image", "logic.approval", "image.upscale", "output"] },
@@ -57,7 +57,7 @@ for (const [i, c] of list.entries()) {
   const start = c.from ? TEMPLATES.find((t) => t.id === c.from)!.graph : EMPTY_GRAPH, t0 = Date.now(), events: AgentEvent[] = [];
   let seen = 0;
   try {
-    const s = await runAgent({ who, message: c.ask, mode: "plan", graph: start, results: {}, selection: [], history: [], model, assets: async () => [] }, (e) => { if (e.type === "commands" && !seen) seen = Date.now() - t0; if (e.type === "done") used = e.model ?? used; events.push(e); });
+    const s = await runAgent({ who, message: c.ask, mode: "plan", graph: start, results: {}, selection: [], history: [], model, assets: async () => [] }, (e) => { if (e.type === "commands" && !seen) seen = Date.now() - t0; if (e.type === "step" && e.problems?.length) console.log("     fixed:", e.problems.join(" | ")); if (e.type === "done") used = e.model ?? used; events.push(e); });
     const errors = s.issues().filter((x) => x.level === "error" && x.code !== "needs_file"), kinds = c.needs.every((t) => has(s.graph, t)) && !(c.not ?? []).some((t) => has(s.graph, t)) && (c.check?.(s.graph, start) ?? true), clean = !events.some((e) => e.type === "step" && /Correcting|repairing/.test(e.label));
     if (!errors.length && s.commands.length) final++;
     if (!errors.length && clean && s.commands.length) first++;

@@ -90,7 +90,7 @@ export async function withInputs(app: AppRow, who: Payer, inputs: Record<string,
   for (const [name, value] of Object.entries(inputs)) {
     const q = byName.get(name) ?? byName.get(name.toLowerCase());
     if (!q) throw new Problem(422, `There is no input called "${name}".`, `Available: ${io.inputs.map((x) => x.label).join(", ")}.`);
-    if (q.type === "text") { if (typeof value !== "string") throw new Problem(422, `"${q.label}" must be text.`); set.set(q.id, { text: value.slice(0, 20_000) }); continue; }
+    if (q.type === "text") { if (typeof value !== "string") throw new Problem(422, `"${q.label}" must be text.`); set.set(q.id, { [q.node.type === "input.web" ? "url" : "text"]: value.trim().slice(0, 20_000) }); continue; }
     let v: Value | undefined;
     // The file saved with the app may always be used again.
     if ((value as { asset?: string } | null)?.asset && (value as { asset: string }).asset === (q.node.params.asset as { asset?: string } | null)?.asset) continue;

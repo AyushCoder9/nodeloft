@@ -1,4 +1,3 @@
-import path from "node:path";
 import sharp, { type OverlayOptions } from "sharp";
 import type { PlanNode } from "@/engine/graph";
 import type { PortValues, Value } from "@/engine/types";
@@ -10,6 +9,7 @@ import { readPage } from "@/server/net";
 import { toText } from "../defs";
 import { runAgentNode } from "./agent-node";
 import { extractFrames } from "./frames";
+import { lettering } from "./lettering";
 
 export interface RunContext {
   who: Payer;
@@ -34,11 +34,6 @@ const save = (c: RunContext, bytes: Buffer, mime: string, info: { prompt?: strin
 const seedOf = (c: RunContext) => (c.node.roll ? c.node.roll * 97 + c.item : c.item ? c.item : undefined);
 const withContext = (c: RunContext, prompt: string) => { const ctx = c.inputs.context?.map(toText).filter(Boolean) ?? []; return ctx.length ? `${prompt}\n\n${ctx.map((t, i) => `<input${ctx.length > 1 ? ` number="${i + 1}"` : ""}>\n${t}\n</input>`).join("\n\n")}` : prompt; };
 
-const FONT = path.join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Bold.ttf");
-const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-async function drawn(s: string, color: string, width: number, size: number) {
-  return sharp({ text: { text: `<span foreground="${color}">${xml(s)}</span>`, font: `Geist ${Math.round(size)}`, fontfile: FONT, width: Math.round(width), rgba: true, wrap: "word-char", dpi: 72 } }).png().toBuffer({ resolveWithObject: true });
-}
 
 export const RUNNERS: Record<string, Runner> = {
   "input.web": async (c) => ({ outputs: { text: [text(await readPage(need(c, "url", "web address")))] } }),
@@ -108,15 +103,15 @@ export const RUNNERS: Record<string, Runner> = {
     const base = await sharp(await picture(c)).rotate().toBuffer({ resolveWithObject: true }), { width: w, height: h } = base.info, head = arg(c, "text").trim(), sub = arg(c, "subtext").trim();
     if (!head && !sub) throw new Problem(422, "This node received no text.");
     const color = arg(c, "color") === "black" ? "#0a0a0a" : "#ffffff", px = (Math.min(w, h) * num(c, "size", 8)) / 100, pad = Math.round(Math.min(w, h) * 0.07), gap = Math.round(px * 0.35);
-    const parts = await Promise.all([head && drawn(head.slice(0, 200), color, w - pad * 2, px), sub && drawn(sub.slice(0, 300), color, w - pad * 2, px * 0.45)].filter((x) => !!x));
-    const total = parts.reduce((s, q) => s + q.info.height, 0) + gap * (parts.length - 1), where = arg(c, "position");
+    const parts = await Promise.all([head && lettering(head.slice(0, 200), color, px, w - pad * 2), sub && lettering(sub.slice(0, 300), color, px * 0.45, w - pad * 2)].filter((x) => !!x));
+    const total = parts.reduce((s, q) => s + q.height, 0) + gap * (parts.length - 1), where = arg(c, "position");
     let top = where === "top" ? pad : where === "center" ? Math.round((h - total) / 2) : h - pad - total;
     const layers: OverlayOptions[] = [], dark = color === "#ffffff" ? "0,0,0" : "255,255,255";
     if (c.node.params.shade !== false) {
       const [y1, y2] = where === "top" ? [1, 0] : [0, 1], stops = where === "center" ? `<stop offset="0" stop-color="rgb(${dark})" stop-opacity="0"/><stop offset=".5" stop-color="rgb(${dark})" stop-opacity=".6"/><stop offset="1" stop-color="rgb(${dark})" stop-opacity="0"/>` : `<stop offset=".35" stop-color="rgb(${dark})" stop-opacity="0"/><stop offset="1" stop-color="rgb(${dark})" stop-opacity=".72"/>`;
       layers.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" x2="0" y1="${y1}" y2="${y2}">${stops}</linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`) });
     }
-    for (const q of parts) { const room = Math.max(0, h - q.info.height); layers.push({ input: q.data, left: pad, top: Math.max(0, Math.min(room, top)) }); top += q.info.height + gap; }
+    for (const q of parts) { const room = Math.max(0, h - q.height); layers.push({ input: q.svg, left: pad, top: Math.max(0, Math.min(room, top)) }); top += q.height + gap; }
     return { outputs: { image: [await save(c, await sharp(base.data).composite(layers).webp({ quality: 92 }).toBuffer(), "image/webp", { prompt: head })] } };
   },
   "video.frames": async (c) => {

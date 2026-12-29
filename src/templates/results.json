@@ -1,5 +1,5 @@
 {
- "kind": "test",
+ "kind": "live",
  "results": {
   "ad-posters": {
    "photo": {
@@ -35,22 +35,22 @@
      "items": [
       {
        "t": "text",
-       "text": "[Test 1] Write short advert headlines for this pr"
+       "text": "Savor your slow mornings"
       },
       {
        "t": "text",
-       "text": "[Test 2] Write short advert headlines for this pr"
+       "text": "Handmade warmth for rituals"
       },
       {
        "t": "text",
-       "text": "[Test 3] Write short advert headlines for this pr"
+       "text": "CRAFTED FOR CALM MOMENTS"
       }
      ]
     },
-    "ms": 327,
-    "startedAt": 1798565849327,
-    "model": "test",
-    "tokens": 131,
+    "ms": 1405,
+    "startedAt": 1798571253525,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 112,
     "key": "21ef5a5ed4a97a73718af350b20ba6a63ad0c35ce3e9c1c5bd005e9f9479641e"
    },
    "scene": {
@@ -60,15 +60,15 @@
       {
        "t": "image",
        "asset": "tpl_ad-posters-scene-0.webp",
-       "hash": "01e674584ddcd684feef976c9b5cd9a9801f918a3a890ef01e814e816c2e21a1",
+       "hash": "e64849274cab43942b6b6d717bfdc873d8cfe8fe80595a9735b0924022b202e9",
        "w": 896,
        "h": 1120
       }
      ]
     },
-    "ms": 487,
-    "startedAt": 1798565849326,
-    "model": "test",
+    "ms": 4572,
+    "startedAt": 1798571253525,
+    "model": "flux-2-klein",
     "key": "461eb23c0a7ac20f2828dbab5ba365eec49be9a961e35b9015434ccc48e75c85"
    },
    "poster": {
@@ -78,29 +78,29 @@
       {
        "t": "image",
        "asset": "tpl_ad-posters-poster-0.webp",
-       "hash": "3527d06ff9546fb43a60e17c029df1c937baa180e967086c0b20eae34b6b231e",
+       "hash": "b2067c6d62950dfc6fcf6dda3fed9343acf78674615a712e70da3297910850e1",
        "w": 896,
        "h": 1120
       },
       {
        "t": "image",
        "asset": "tpl_ad-posters-poster-1.webp",
-       "hash": "2b610099080824f3ea416943573d329df267a0df252412977c836e5cb16b13ee",
+       "hash": "4c0bf9955c20ccb24298a6cc6ced73ac8a56ee553a6f60f4a566cbb08ab5bbfc",
        "w": 896,
        "h": 1120
       },
       {
        "t": "image",
        "asset": "tpl_ad-posters-poster-2.webp",
-       "hash": "d5a723c8fb5febffd14374fbed87d6fdcea9529618a315fb9507456ed824ce38",
+       "hash": "94f03240b8945bb7fe3911d51a85440e59eeee7c8572a7aec1d1c94563588355",
        "w": 896,
        "h": 1120
       }
      ]
     },
-    "ms": 1189,
-    "startedAt": 1798565849813,
-    "key": "3497013e4e3b82378694729ab1a67f741bf3a216794b702e2edfe2a8318728f0"
+    "ms": 719,
+    "startedAt": 1798571258097,
+    "key": "b6ac4e2c65ce3c485b907b44512b22ce9a3aff1c3a3dd090f5156386a96c2f01"
    },
    "out": {
     "status": "done",
@@ -110,21 +110,21 @@
       {
        "t": "image",
        "asset": "tpl_ad-posters-poster-0.webp",
-       "hash": "3527d06ff9546fb43a60e17c029df1c937baa180e967086c0b20eae34b6b231e",
+       "hash": "b2067c6d62950dfc6fcf6dda3fed9343acf78674615a712e70da3297910850e1",
        "w": 896,
        "h": 1120
       },
       {
        "t": "image",
        "asset": "tpl_ad-posters-poster-1.webp",
-       "hash": "2b610099080824f3ea416943573d329df267a0df252412977c836e5cb16b13ee",
+       "hash": "4c0bf9955c20ccb24298a6cc6ced73ac8a56ee553a6f60f4a566cbb08ab5bbfc",
        "w": 896,
        "h": 1120
       },
       {
        "t": "image",
        "asset": "tpl_ad-posters-poster-2.webp",
-       "hash": "d5a723c8fb5febffd14374fbed87d6fdcea9529618a315fb9507456ed824ce38",
+       "hash": "94f03240b8945bb7fe3911d51a85440e59eeee7c8572a7aec1d1c94563588355",
        "w": 896,
        "h": 1120
       }
@@ -154,14 +154,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Create an outline for a short article: a working title and four sections, each with one li"
+       "text": "**Working Title:** \nWhy Small Teams Need to Write Down Their Decisions (Before It’s Too Late)\n\n**Section 1: The Illusion of Alignment**\n*Point:* Small teams often mistake nodding in a meeting for true, lasting agreement, leading to confusion later.\n\n**Section 2: Combating \"Memory Drift\"**\n*Point:* Without written records, details of *why* and *how* a choice was made distort over time as projects evolve.\n\n**Section 3: Onboarding Without the Bottleneck**\n*Point:* A searchable decision log helps new hires get up to speed instantly without endlessly interrupting founders or leads.\n\n**Section 4: Building a Culture of Accountability**\n*Point:* Writing things down forces clarity of thought and ensures everyone owns the outcomes of their choices."
       }
      ]
     },
-    "ms": 247,
-    "startedAt": 1798565851003,
-    "model": "test",
-    "tokens": 70,
+    "ms": 1653,
+    "startedAt": 1798571258818,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 208,
     "key": "29bb0189926595cffed6b1b2ddea29187bd2420000e9135b7210c556f92eda80"
    },
    "cover": {
@@ -171,15 +171,15 @@
       {
        "t": "image",
        "asset": "tpl_content-kit-cover-0.webp",
-       "hash": "da3d2b6ed0af75120a4a2dae9422a453436cbe14d318f7bdd6ae0b211d529228",
+       "hash": "c42a59fa860e6c686ab3fe4e245cf06b53fbe3f587515b6ada2577547fcc0700",
        "w": 1344,
        "h": 768
       }
      ]
     },
-    "ms": 440,
-    "startedAt": 1798565851003,
-    "model": "test",
+    "ms": 2751,
+    "startedAt": 1798571258818,
+    "model": "flux-2-klein",
     "key": "a9364f9669fb5c5236286968bb2c888e048ad368b663c529260f273e451a312f"
    },
    "out3": {
@@ -190,7 +190,7 @@
       {
        "t": "image",
        "asset": "tpl_content-kit-cover-0.webp",
-       "hash": "da3d2b6ed0af75120a4a2dae9422a453436cbe14d318f7bdd6ae0b211d529228",
+       "hash": "c42a59fa860e6c686ab3fe4e245cf06b53fbe3f587515b6ada2577547fcc0700",
        "w": 1344,
        "h": 768
       }
@@ -206,15 +206,15 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write the article from this outline. About 450 words, plain English, concrete examples, sh"
+       "text": "**Why Small Teams Need to Write Down Their Decisions (Before It’s Too Late)**\n\nWhen your team is small, it feels like everyone is on the same page. You share a room, or a constant stream of Slack messages, and big choices happen fast. \n\nYet, moving fast often creates hidden problems. Here is why your small team needs to start writing down its decisions today.\n\n### The Illusion of Alignment\n\nPicture this: You pitch a new pricing model in a team meeting. Heads nod. People say, “Sounds good.” You leave the room feeling aligned. \n\nTwo weeks later, you realize half the team thought the new pricing was only for *new* customers, while the other half thought it applied to everyone. \n\nSmall teams often mistake nodding in a meeting for true agreement. Everyone hears what they want to hear. Without a written record, you only discover these gaps when work breaks down.\n\n### Combating \"Memory Drift\"\n\nHuman memory is surprisingly fragile. As projects evolve, the details of *why* and *how* a choice was made begin to distort. \n\nSix months from now, someone will ask, \"Why did we use this software instead of that one?\" If it wasn't written down, nobody will remember the exact trade-offs. You might waste days re-litigating a debate you already finished last quarter. \n\nA simple decision log stops this \"memory drift.\" It preserves the context so you can keep moving forward.\n\n### Onboarding Without the Bottleneck\n\nEventually, your small team will grow. You will hire new people who need to know the history of your product.\n\nIf all your past decisions live inside the founders' heads, new hires have to constantly interrupt leadership with questions. *Why did we build this feature? Why did we drop that vendor?* \n\nA searchable decision log acts as an instant encyclopedia. New team members can read through past choices and understand the logic in minutes, not months. \n\n### Building a Culture of Accountability\n\nWriting things down forces clarity of thought. It is easy to hand-wave a bad idea in a spoken conversation. It is much harder when you have to type out the rationale, the expected results, and who is responsible.\n\nWhen you put decisions in writing, fuzzy thinking gets exposed before it hurts the project. It ensures that everyone clearly understands who owns the outcome. \n\nYou don't need a heavy corporate process for this. Just a simple shared document or a dedicated channel where you record *what* was decided, *why* you chose it, and *who* agreed. \n\nStop relying on memory and nodding heads. Write it down, and save your team future headaches."
       }
      ]
     },
-    "ms": 211,
-    "startedAt": 1798565851250,
-    "model": "test",
-    "tokens": 83,
-    "key": "07e196c5c9c806fdbafe4af74bc3e6c08b902ea483dbf17762efac76333370f0"
+    "ms": 7428,
+    "startedAt": 1798571260472,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 754,
+    "key": "2ebf7cb74cdfb370489c929c56c001fb7c3377696fb5b4c3ebdc184ec22126fa"
    },
    "out1": {
     "status": "done",
@@ -222,7 +222,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write the article from this outline. About 450 words, plain English, concrete examples, sh"
+       "text": "**Why Small Teams Need to Write Down Their Decisions (Before It’s Too Late)**\n\nWhen your team is small, it feels like everyone is on the same page. You share a room, or a constant stream of Slack messages, and big choices happen fast. \n\nYet, moving fast often creates hidden problems. Here is why your small team needs to start writing down its decisions today.\n\n### The Illusion of Alignment\n\nPicture this: You pitch a new pricing model in a team meeting. Heads nod. People say, “Sounds good.” You leave the room feeling aligned. \n\nTwo weeks later, you realize half the team thought the new pricing was only for *new* customers, while the other half thought it applied to everyone. \n\nSmall teams often mistake nodding in a meeting for true agreement. Everyone hears what they want to hear. Without a written record, you only discover these gaps when work breaks down.\n\n### Combating \"Memory Drift\"\n\nHuman memory is surprisingly fragile. As projects evolve, the details of *why* and *how* a choice was made begin to distort. \n\nSix months from now, someone will ask, \"Why did we use this software instead of that one?\" If it wasn't written down, nobody will remember the exact trade-offs. You might waste days re-litigating a debate you already finished last quarter. \n\nA simple decision log stops this \"memory drift.\" It preserves the context so you can keep moving forward.\n\n### Onboarding Without the Bottleneck\n\nEventually, your small team will grow. You will hire new people who need to know the history of your product.\n\nIf all your past decisions live inside the founders' heads, new hires have to constantly interrupt leadership with questions. *Why did we build this feature? Why did we drop that vendor?* \n\nA searchable decision log acts as an instant encyclopedia. New team members can read through past choices and understand the logic in minutes, not months. \n\n### Building a Culture of Accountability\n\nWriting things down forces clarity of thought. It is easy to hand-wave a bad idea in a spoken conversation. It is much harder when you have to type out the rationale, the expected results, and who is responsible.\n\nWhen you put decisions in writing, fuzzy thinking gets exposed before it hurts the project. It ensures that everyone clearly understands who owns the outcome. \n\nYou don't need a heavy corporate process for this. Just a simple shared document or a dedicated channel where you record *what* was decided, *why* you chose it, and *who* agreed. \n\nStop relying on memory and nodding heads. Write it down, and save your team future headaches."
       }
      ],
      "image": [],
@@ -237,15 +237,15 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write three social posts that promote this article: one for LinkedIn (80 words), one for X"
+       "text": "Here are three social posts tailored for each platform:\n\n**LinkedIn**\nWhen your team is small, it feels like everyone is automatically on the same page. You chat, you nod, and you move fast. But moving fast without a record creates the \"illusion of alignment\"—where half the team thinks one thing, and the other half thinks another. \n\nBefore memory drift sets in and you find yourself re-litigating old debates, start logging your choices. It doesn't require heavy corporate bureaucracy—just a simple shared doc. \n\nRead our latest on why small teams need written decision logs: [Link]\n\n**X (Twitter)**\nSmall team illusion: \"We talked about it, so we agree.\" 🗣️❌\n\nNodding in a meeting doesn't mean everyone heard the same thing. Without a written decision log, you’ll waste months re-litigating old debates and onboarding bottlenecks. \n\nWhy every small team needs to start writing it down: [Link]\n\n**Community Question (Slack/Discord/Reddit)**\n\"For those on small teams: How do you track major decisions without creating heavy bureaucracy? Do you use a simple shared doc, a dedicated Slack channel, or something else? (Asking because we just published an article on how 'memory drift' and the illusion of alignment sneak up on growing teams—curious what actually works in practice!)\""
       }
      ]
     },
-    "ms": 233,
-    "startedAt": 1798565851461,
-    "model": "test",
-    "tokens": 93,
-    "key": "ed8b284baec70df76149a5f6ff9f859cf14905f3433c252d66904042c27042f3"
+    "ms": 7004,
+    "startedAt": 1798571267900,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 884,
+    "key": "1eca834e485d9b9e37c460fe66631b5b3ea8f435a1e3f53fbd0169e50f2afc4d"
    },
    "out2": {
     "status": "done",
@@ -253,7 +253,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write three social posts that promote this article: one for LinkedIn (80 words), one for X"
+       "text": "Here are three social posts tailored for each platform:\n\n**LinkedIn**\nWhen your team is small, it feels like everyone is automatically on the same page. You chat, you nod, and you move fast. But moving fast without a record creates the \"illusion of alignment\"—where half the team thinks one thing, and the other half thinks another. \n\nBefore memory drift sets in and you find yourself re-litigating old debates, start logging your choices. It doesn't require heavy corporate bureaucracy—just a simple shared doc. \n\nRead our latest on why small teams need written decision logs: [Link]\n\n**X (Twitter)**\nSmall team illusion: \"We talked about it, so we agree.\" 🗣️❌\n\nNodding in a meeting doesn't mean everyone heard the same thing. Without a written decision log, you’ll waste months re-litigating old debates and onboarding bottlenecks. \n\nWhy every small team needs to start writing it down: [Link]\n\n**Community Question (Slack/Discord/Reddit)**\n\"For those on small teams: How do you track major decisions without creating heavy bureaucracy? Do you use a simple shared doc, a dedicated Slack channel, or something else? (Asking because we just published an article on how 'memory drift' and the illusion of alignment sneak up on growing teams—curious what actually works in practice!)\""
       }
      ],
      "image": [],
@@ -325,14 +325,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer, 1 images] Describe this photo in two sentences: subject, light and mood."
+       "text": "A open laptop, small potted succulent, and a closed book rest neatly on a wooden desk beside a large window. Warm, golden sunlight filters through the glass, casting long shadows and creating a peaceful, cozy mood for work or reading."
       }
      ]
     },
-    "ms": 186,
-    "startedAt": 1798565851697,
-    "model": "test",
-    "tokens": 37,
+    "ms": 8678,
+    "startedAt": 1798570795128,
+    "model": "gemini-3.6-flash",
+    "tokens": 1141,
     "key": "5fc89974df5f75245a5536284ad40f5130708040be455de546723aece6efa85d"
    },
    "write": {
@@ -341,31 +341,31 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] English <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+       "text": "Sunlit desk vibes: laptop, a tiny succulent, and a closed book—perfectly cozy for work or a good read."
       },
       {
        "t": "text",
-       "text": "[Test answer] Spanish <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+       "text": "Trabajo y lectura bajo la luz dorada del sol 🌞📚💻 #MomentoAcogedor #InspiraciónDiaria"
       },
       {
        "t": "text",
-       "text": "[Test answer] Hindi <input> [Test answer, 1 images] Describe this photo in two sentences: subject, light"
+       "text": "सूरज की कोमल किरणों में लिपटा, किताब और लैपटॉप के साथ एक शांत कोज़ी कोना। 🌞📚💻"
       },
       {
        "t": "text",
-       "text": "[Test answer] French <input> [Test answer, 1 images] Describe this photo in two sentences: subject, ligh"
+       "text": "Un coin cosy où le soleil doré danse sur l'ordinateur, le livre fermé et le petit succulent. 🌞📚🌿 #MomentZen #TravailÀLaMaison"
       },
       {
        "t": "text",
-       "text": "[Test answer] Japanese <input> [Test answer, 1 images] Describe this photo in two sentences: subject, li"
+       "text": "窓辺のひととき、光が差し込むデスクでコーヒーと本に寄り添う。🌿💻📖 #カフェタイム #おうち時間"
       }
      ]
     },
-    "ms": 1046,
-    "startedAt": 1798565851884,
-    "model": "test",
-    "tokens": 271,
-    "key": "85ab78c516657ffd3fdb1032f4135e4f9da46f23bf176fdcb416b4e0da8d78c4"
+    "ms": 6453,
+    "startedAt": 1798570803806,
+    "model": "gpt-oss-120b",
+    "tokens": 983,
+    "key": "28b081a77b3207ac422798d257551dfb0a6a8f950fc2f65a1ebb55bfefac1e67"
    },
    "out": {
     "status": "done",
@@ -373,23 +373,23 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] English <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+       "text": "Sunlit desk vibes: laptop, a tiny succulent, and a closed book—perfectly cozy for work or a good read."
       },
       {
        "t": "text",
-       "text": "[Test answer] Spanish <input> [Test answer, 1 images] Describe this photo in two sentences: subject, lig"
+       "text": "Trabajo y lectura bajo la luz dorada del sol 🌞📚💻 #MomentoAcogedor #InspiraciónDiaria"
       },
       {
        "t": "text",
-       "text": "[Test answer] Hindi <input> [Test answer, 1 images] Describe this photo in two sentences: subject, light"
+       "text": "सूरज की कोमल किरणों में लिपटा, किताब और लैपटॉप के साथ एक शांत कोज़ी कोना। 🌞📚💻"
       },
       {
        "t": "text",
-       "text": "[Test answer] French <input> [Test answer, 1 images] Describe this photo in two sentences: subject, ligh"
+       "text": "Un coin cosy où le soleil doré danse sur l'ordinateur, le livre fermé et le petit succulent. 🌞📚🌿 #MomentZen #TravailÀLaMaison"
       },
       {
        "t": "text",
-       "text": "[Test answer] Japanese <input> [Test answer, 1 images] Describe this photo in two sentences: subject, li"
+       "text": "窓辺のひととき、光が差し込むデスクでコーヒーと本に寄り添う。🌿💻📖 #カフェタイム #おうち時間"
       }
      ],
      "image": [],
@@ -418,26 +418,26 @@
      "items": [
       {
        "t": "text",
-       "text": "[Test 1] Break this script into shots. Describe e"
+       "text": "Shot 1: Wide framing. The cyclist, wearing a dark teal windbreaker and black leggings, pedals swiftly down a deserted, dark city street. The light is cool, pre-dawn blue with distant streetlamps glowing."
       },
       {
        "t": "text",
-       "text": "[Test 2] Break this script into shots. Describe e"
+       "text": "Shot 2: Medium tracking framing. The cyclist, wearing a dark teal windbreaker and black leggings, coasts to a halt in front of a closed bakery. The light is dim, with warm interior lights suddenly flickering on."
       },
       {
        "t": "text",
-       "text": "[Test 3] Break this script into shots. Describe e"
+       "text": "Shot 3: Close-up framing. The cyclist, wearing a dark teal windbreaker and black leggings, exchanges coins for a single warm loaf of bread across the bakery counter. The light is a cozy, golden glow spilling from the shop interior."
       },
       {
        "t": "text",
-       "text": "[Test 4] Break this script into shots. Describe e"
+       "text": "Shot 4: Wide framing. The cyclist, wearing a dark teal windbreaker and black leggings, rides away into the distance with the loaf secured in her basket. The light is bright, warm golden hour sunlight breaking over the horizon."
       }
      ]
     },
-    "ms": 428,
-    "startedAt": 1798565852933,
-    "model": "test",
-    "tokens": 164,
+    "ms": 8125,
+    "startedAt": 1798571274908,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 321,
     "key": "c4e14bbb689b65584511b1e66e1dbdabfd1496869983c233138416f05d07535e"
    },
    "draw": {
@@ -447,37 +447,37 @@
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-0.webp",
-       "hash": "e7535cf146d5afd1780193ff01a72d4d4dd678e6d568457b2494fe7a1ad86ae2",
+       "hash": "302b114286d78219fb0629a67b5a4bf7e36a39deecf19f8277ef8b1363aefd3a",
        "w": 1344,
        "h": 768
       },
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-1.webp",
-       "hash": "057c9d61793ed1d623d8be7628922d6174ac85439ac00ab55baf1db4193906a1",
+       "hash": "4ea71ae9f68ef12fd00d76021ea24ffd01fd07684e045fcf6df964de20c4f7dc",
        "w": 1344,
        "h": 768
       },
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-2.webp",
-       "hash": "f9eb35960409b8b232f772ec9a1b72ef8b565e6d7ec7f0fcb11a8687696c9e7e",
+       "hash": "a730cc657a0e5e07d8d72f872ac8080b33457b1899b53db39ae427660d1fcfbb",
        "w": 1344,
        "h": 768
       },
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-3.webp",
-       "hash": "737e93c637a1d3dbaf3cd8a41b888f941710bf7539844bdeafdc4dc9cfa204df",
+       "hash": "c9e6840f62d114b2b6402ff9ccb47a4a3d54108e314086417da762a69dc9553b",
        "w": 1344,
        "h": 768
       }
      ]
     },
-    "ms": 1740,
-    "startedAt": 1798565853361,
-    "model": "test",
-    "key": "09c7c141761636908c5f61794e9b59829d707e38a504218d3adcedc5b6768b4e"
+    "ms": 22435,
+    "startedAt": 1798571283033,
+    "model": "flux-2-klein",
+    "key": "838cb96c20684eba701cf506fac250c1fa6074ddd32ec769114d66786c873714"
    },
    "out": {
     "status": "done",
@@ -487,28 +487,28 @@
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-0.webp",
-       "hash": "e7535cf146d5afd1780193ff01a72d4d4dd678e6d568457b2494fe7a1ad86ae2",
+       "hash": "302b114286d78219fb0629a67b5a4bf7e36a39deecf19f8277ef8b1363aefd3a",
        "w": 1344,
        "h": 768
       },
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-1.webp",
-       "hash": "057c9d61793ed1d623d8be7628922d6174ac85439ac00ab55baf1db4193906a1",
+       "hash": "4ea71ae9f68ef12fd00d76021ea24ffd01fd07684e045fcf6df964de20c4f7dc",
        "w": 1344,
        "h": 768
       },
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-2.webp",
-       "hash": "f9eb35960409b8b232f772ec9a1b72ef8b565e6d7ec7f0fcb11a8687696c9e7e",
+       "hash": "a730cc657a0e5e07d8d72f872ac8080b33457b1899b53db39ae427660d1fcfbb",
        "w": 1344,
        "h": 768
       },
       {
        "t": "image",
        "asset": "tpl_storyboard-draw-3.webp",
-       "hash": "737e93c637a1d3dbaf3cd8a41b888f941710bf7539844bdeafdc4dc9cfa204df",
+       "hash": "c9e6840f62d114b2b6402ff9ccb47a4a3d54108e314086417da762a69dc9553b",
        "w": 1344,
        "h": 768
       }
@@ -541,35 +541,35 @@
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-0.webp",
-       "hash": "9b76f6a8213ba2a6ade3bcfac36681ac5802c0f0e7018c49f1ea02d99ff82a5c",
+       "hash": "5a7c99078de27751b8ab883425c6c4aa191976446430fa054a864b92e2992a4e",
        "w": 1280,
        "h": 720
       },
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-1.webp",
-       "hash": "aa8178d5d07ff79af767dcebb17710fe1979d8beef03b26fb00f524aa0058408",
+       "hash": "3add001234c05822a0d1d42a90fa8d63131179d92ae45d7707780cb6293cbcc1",
        "w": 1280,
        "h": 720
       },
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-2.webp",
-       "hash": "6569789921ad5f8aa955b252c9d13faa3279910a0ad7fa743fe3414a11c45433",
+       "hash": "2be816400fc4f63e144286db40454d38d920759cc4fb8008081b596658d3cd16",
        "w": 1280,
        "h": 720
       },
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-3.webp",
-       "hash": "803222dfdc3bed4426ae6fe1f8f40806dd77cc322fe7906f675b27e69982a464",
+       "hash": "979e6fb3cc5a474064e41feb1836073b8e9066ce0f2cf1d03a9dd3cf32db7260",
        "w": 1280,
        "h": 720
       }
      ]
     },
-    "ms": 223,
-    "startedAt": 1798565855102,
+    "ms": 299,
+    "startedAt": 1798571305469,
     "key": "e74a45320df321f4302aaa542dacd7d28d7c5c3e5b970839e69e6f3af7f318f4"
    },
    "out1": {
@@ -580,28 +580,28 @@
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-0.webp",
-       "hash": "9b76f6a8213ba2a6ade3bcfac36681ac5802c0f0e7018c49f1ea02d99ff82a5c",
+       "hash": "5a7c99078de27751b8ab883425c6c4aa191976446430fa054a864b92e2992a4e",
        "w": 1280,
        "h": 720
       },
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-1.webp",
-       "hash": "aa8178d5d07ff79af767dcebb17710fe1979d8beef03b26fb00f524aa0058408",
+       "hash": "3add001234c05822a0d1d42a90fa8d63131179d92ae45d7707780cb6293cbcc1",
        "w": 1280,
        "h": 720
       },
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-2.webp",
-       "hash": "6569789921ad5f8aa955b252c9d13faa3279910a0ad7fa743fe3414a11c45433",
+       "hash": "2be816400fc4f63e144286db40454d38d920759cc4fb8008081b596658d3cd16",
        "w": 1280,
        "h": 720
       },
       {
        "t": "image",
        "asset": "tpl_video-chapters-stills-3.webp",
-       "hash": "803222dfdc3bed4426ae6fe1f8f40806dd77cc322fe7906f675b27e69982a464",
+       "hash": "979e6fb3cc5a474064e41feb1836073b8e9066ce0f2cf1d03a9dd3cf32db7260",
        "w": 1280,
        "h": 720
       }
@@ -617,15 +617,15 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer, 4 images] These stills are in order from one video. Write a title, a two-sentence description, and o"
+       "text": "**Title:** Coercive Setup with a Laptop and Plant\n\n**Description:** This sequence captures a neatly arranged desk featuring a modern laptop and a small potted plant near a window. The camera slowly pans to the right, gradually shifting focus and framing the peaceful workspace setup.\n\n* **0:00:** The video begins with a wide shot of an open laptop sitting on a wooden desk next to a potted plant and a notebook.\n* **0:01:** The camera begins a slow, smooth pan to the right, bringing the potted plant more into the foreground.\n* **0:02:** The panning continues, slightly adjusting the perspective of the laptop and decreasing the visibility of the notebook on the right.\n* **0:03:** The final frame settles on a closer view of the plant while the laptop screen fades slightly out of the primary focus."
       }
      ]
     },
-    "ms": 262,
-    "startedAt": 1798565855325,
-    "model": "test",
-    "tokens": 58,
-    "key": "78daff41075f047047297023b0c6a99947a9a530acce679f9b6633aa1df76431"
+    "ms": 5693,
+    "startedAt": 1798571305768,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 4604,
+    "key": "3fd8eb407a6933490a4d6c7e8a5e0c0a26dc3aa6af128fae3eacb50360476b6e"
    },
    "out2": {
     "status": "done",
@@ -633,7 +633,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer, 4 images] These stills are in order from one video. Write a title, a two-sentence description, and o"
+       "text": "**Title:** Coercive Setup with a Laptop and Plant\n\n**Description:** This sequence captures a neatly arranged desk featuring a modern laptop and a small potted plant near a window. The camera slowly pans to the right, gradually shifting focus and framing the peaceful workspace setup.\n\n* **0:00:** The video begins with a wide shot of an open laptop sitting on a wooden desk next to a potted plant and a notebook.\n* **0:01:** The camera begins a slow, smooth pan to the right, bringing the potted plant more into the foreground.\n* **0:02:** The panning continues, slightly adjusting the perspective of the laptop and decreasing the visibility of the notebook on the right.\n* **0:03:** The final frame settles on a closer view of the plant while the laptop screen fades slightly out of the primary focus."
       }
      ],
      "image": [],
@@ -656,37 +656,37 @@
     },
     "ms": 0
    },
-   "a": {
-    "status": "done",
-    "outputs": {
-     "text": [
-      {
-       "t": "text",
-       "text": "[Test answer] Explain compound interest to a 12-year-old in under 80 words."
-      }
-     ]
-    },
-    "ms": 157,
-    "startedAt": 1798565855588,
-    "model": "test",
-    "tokens": 34,
-    "key": "87c87a360f441d4f818afa12ff4354560ee1681f60b431590a5c3cdc5db818c1"
-   },
    "b": {
     "status": "done",
     "outputs": {
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Explain compound interest to a 12-year-old in under 80 words."
+       "text": "Imagine you put $10 in a piggy bank that *grows* a little every year. If the bank adds 10 % interest, at the end of the first year you get $1 extra, so you have $11. The next year the 10 % is calculated on the **whole $11**, not just the original $10, so you earn $1.10 and end with $12.10. Each year the interest is paid on the total you already have, so the money grows faster and faster."
       }
      ]
     },
-    "ms": 161,
-    "startedAt": 1798565855588,
-    "model": "test",
-    "tokens": 34,
+    "ms": 2562,
+    "startedAt": 1798570842268,
+    "model": "gpt-oss-120b",
+    "tokens": 221,
     "key": "14b6f5d9845c4234d3da9e909ef386b2cfc1657b77455fac1007e59a92a1425c"
+   },
+   "a": {
+    "status": "done",
+    "outputs": {
+     "text": [
+      {
+       "t": "text",
+       "text": "When you plant a money‑seed, it grows a little each year.  \nSay you put $100 in a jar that adds **5% interest** every year.  \nYear 1: you earn $5, so now you have $105.  \nYear 2: you earn 5% of **$105**, not just the original $100—so you get $5.25, total $110.25.  \n\nEach year the interest is calculated on the whole amount you already have, so the money “snowballs” and grows faster over time. This growing‑on‑itself effect is called **compound interest**."
+      }
+     ]
+    },
+    "ms": 2788,
+    "startedAt": 1798570842268,
+    "model": "gpt-oss-120b",
+    "tokens": 239,
+    "key": "87c87a360f441d4f818afa12ff4354560ee1681f60b431590a5c3cdc5db818c1"
    },
    "c": {
     "status": "done",
@@ -694,14 +694,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Explain compound interest to a 12-year-old in under 80 words."
+       "text": "Imagine you plant a magic bean that not only grows into a tree, but every year the tree sprouts **new beans** that can also grow trees.  \n\nIf you start with $100 and the bank pays 5% interest, after one year you get $5 extra (the first “bean”). Next year you earn interest on the **whole $105**, so you get $5.25 more. The interest itself makes more interest—just like the new beans growing their own trees. That’s compound interest!"
       }
      ]
     },
-    "ms": 157,
-    "startedAt": 1798565855746,
-    "model": "test",
-    "tokens": 34,
+    "ms": 1806,
+    "startedAt": 1798570844830,
+    "model": "gpt-oss-120b",
+    "tokens": 204,
     "key": "73e25d01df25fb13eaf025df88d92568974a916bc9cd5fd7641cb24be3922eaf"
    },
    "judge": {
@@ -710,15 +710,15 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] These are three answers to the same task. Name the best one, explain why in two sentences,"
+       "text": "**Best answer:** **Input 1**\n\n**Why it’s best (in two sentences):**  \nIt uses a clear, concrete monetary example ($100 at 5 % interest) and walks through each year step‑by‑step, explicitly showing how the interest is calculated on the growing balance. The language is concise, the key term “compound interest” is highlighted, and the “snowball” metaphor reinforces the idea without adding unnecessary fluff.\n\n---\n\n### Improved version\n\nWhen you invest money, the interest you earn each year is added to the principal, so the next year you earn interest on a larger amount.  \n\n*Example:* Put **$100** in a bank that pays **5 % interest per year**.  \n\n- **Year 1:** 5 % of $100 = $5 → balance = **$105**.  \n- **Year 2:** 5 % of $105 = $5.25 → balance = **$110.25**.  \n- **Year 3:** 5 % of $110.25 = $5.51 → balance ≈ **$115.76**.\n\nEach year the interest is calculated on the **total you already have**, not just the original $100, so the amount grows faster and faster. This “interest on interest” effect is called **compound interest**."
       }
      ]
     },
-    "ms": 251,
-    "startedAt": 1798565855903,
-    "model": "test",
-    "tokens": 137,
-    "key": "6e0f3b3f777547c297ac71b19a5b9be1a0fc89d3e87fd19ee8560ad873697208"
+    "ms": 7722,
+    "startedAt": 1798570846636,
+    "model": "gpt-oss-120b",
+    "tokens": 765,
+    "key": "80e627895e9a0d13c2e65278e6b91545bcdc0773a564ea7d4263716b8aea53f3"
    },
    "out": {
     "status": "done",
@@ -726,7 +726,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] These are three answers to the same task. Name the best one, explain why in two sentences,"
+       "text": "**Best answer:** **Input 1**\n\n**Why it’s best (in two sentences):**  \nIt uses a clear, concrete monetary example ($100 at 5 % interest) and walks through each year step‑by‑step, explicitly showing how the interest is calculated on the growing balance. The language is concise, the key term “compound interest” is highlighted, and the “snowball” metaphor reinforces the idea without adding unnecessary fluff.\n\n---\n\n### Improved version\n\nWhen you invest money, the interest you earn each year is added to the principal, so the next year you earn interest on a larger amount.  \n\n*Example:* Put **$100** in a bank that pays **5 % interest per year**.  \n\n- **Year 1:** 5 % of $100 = $5 → balance = **$105**.  \n- **Year 2:** 5 % of $105 = $5.25 → balance = **$110.25**.  \n- **Year 3:** 5 % of $110.25 = $5.51 → balance ≈ **$115.76**.\n\nEach year the interest is calculated on the **total you already have**, not just the original $100, so the amount grows faster and faster. This “interest on interest” effect is called **compound interest**."
       }
      ],
      "image": [],
@@ -755,14 +755,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write a small brand guide: three voice rules with an example line each, and a palette of f"
+       "text": "**Brand Guide – “Neighbourhood Tool Library”**  \n\n---\n\n## 1. Voice Rules  \n\n| # | Rule | Why It Matters | Example Line |\n|---|------|----------------|--------------|\n| **1** | **Friendly & Community‑Focused** – Speak like a neighbor you trust, not a corporate rep. Use “we” and “you” to create a sense of shared ownership. | Builds the feeling that the library belongs to the neighborhood and encourages people to join the collective. | “Hey there, need a power drill for the weekend? Let’s get you set up—no purchase needed!” |\n| **2** | **Clear & Action‑Oriented** – Keep sentences short, use simple verbs, and tell the next step right away. | Makes it easy for busy residents to understand how to borrow, return, or volunteer. | “Pick your tool, scan your card, and walk out—your project starts now.” |\n| **3** | **Sustainable & Empowering** – Highlight the environmental and personal benefits of borrowing over buying. Use optimistic language that celebrates resourcefulness. | Reinforces the mission of waste reduction and empowers people to feel good about re‑using. | “Every tool you borrow saves a tree, a landfill space, and your wallet.” |\n\n---\n\n## 2. Colour Palette  \n\n| Colour | Hex | Usage | Rationale |\n|--------|-----|-------|-----------|\n| **Primary – Tool Blue** | `#2A6EBB` | Logo, headers, primary buttons, and navigation elements. | Conveys reliability, trust, and a nod to the classic “toolbox” metal. |\n| **Secondary – Growth Green** | `#4CAF50` | Call‑to‑action badges, success messages, hover states. | Symbolises sustainability, community growth, and the “green” benefits of sharing. |\n| **Accent – Warm Orange** | `#F68B33` | Highlights, icons for borrowing/returning, promotional ribbons. | Adds energy and friendliness, drawing attention without overwhelming. |\n| **Background – Soft Slate** | `#F5F7FA` | Page backgrounds, card surfaces, form fields. | Provides a clean, neutral canvas that lets the primary colors pop and keeps the interface readable. |\n\n---\n\n### Quick Reference\n\n- **Tone:** Friendly, clear, sustainable.  \n- **Typography (not requested but handy):** Use a rounded sans‑serif for headings (e.g., **Montserrat**) and a clean sans‑serif for body copy (e.g., **Roboto**).  \n- **Logo Placement:** Keep the logo on a **Tool Blue** background with white or Soft Slate spacing around it.  \n\nWith these guidelines, every touchpoint—from signage to social posts—will feel unmistakably “Neighbourhood Tool Library.” Happy borrowing!"
       }
      ]
     },
-    "ms": 261,
-    "startedAt": 1798565856156,
-    "model": "test",
-    "tokens": 81,
+    "ms": 9156,
+    "startedAt": 1798570854360,
+    "model": "gpt-oss-120b",
+    "tokens": 713,
     "key": "4c29f4a3b7b4ecea7f09e639fbe5f5981d44ddc697c54549866b69fab6f5383e"
    },
    "names": {
@@ -771,30 +771,30 @@
      "items": [
       {
        "t": "text",
-       "text": "[Test 1] Suggest brand names. One or two words, e"
+       "text": "ToolShare: Community saves money together locally"
       },
       {
        "t": "text",
-       "text": "[Test 2] Suggest brand names. One or two words, e"
+       "text": "BorrowBox: Reduce waste, increase sharing daily"
       },
       {
        "t": "text",
-       "text": "[Test 3] Suggest brand names. One or two words, e"
+       "text": "NeighbourTools: Build trust, cut expenses collectively"
       },
       {
        "t": "text",
-       "text": "[Test 4] Suggest brand names. One or two words, e"
+       "text": "ShareShelf: Empower locals, lessen consumption significantly"
       },
       {
        "t": "text",
-       "text": "[Test 5] Suggest brand names. One or two words, e"
+       "text": "CommunityKit: Access tools, foster collaboration daily"
       }
      ]
     },
-    "ms": 599,
-    "startedAt": 1798565856156,
-    "model": "test",
-    "tokens": 147,
+    "ms": 12564,
+    "startedAt": 1798570854360,
+    "model": "gpt-oss-120b",
+    "tokens": 579,
     "key": "398a4fb7bd57065aa9999d9c6a9cbc9158f8f62b5b39f667c2fa5e94b46e6eac"
    },
    "out2": {
@@ -803,7 +803,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write a small brand guide: three voice rules with an example line each, and a palette of f"
+       "text": "**Brand Guide – “Neighbourhood Tool Library”**  \n\n---\n\n## 1. Voice Rules  \n\n| # | Rule | Why It Matters | Example Line |\n|---|------|----------------|--------------|\n| **1** | **Friendly & Community‑Focused** – Speak like a neighbor you trust, not a corporate rep. Use “we” and “you” to create a sense of shared ownership. | Builds the feeling that the library belongs to the neighborhood and encourages people to join the collective. | “Hey there, need a power drill for the weekend? Let’s get you set up—no purchase needed!” |\n| **2** | **Clear & Action‑Oriented** – Keep sentences short, use simple verbs, and tell the next step right away. | Makes it easy for busy residents to understand how to borrow, return, or volunteer. | “Pick your tool, scan your card, and walk out—your project starts now.” |\n| **3** | **Sustainable & Empowering** – Highlight the environmental and personal benefits of borrowing over buying. Use optimistic language that celebrates resourcefulness. | Reinforces the mission of waste reduction and empowers people to feel good about re‑using. | “Every tool you borrow saves a tree, a landfill space, and your wallet.” |\n\n---\n\n## 2. Colour Palette  \n\n| Colour | Hex | Usage | Rationale |\n|--------|-----|-------|-----------|\n| **Primary – Tool Blue** | `#2A6EBB` | Logo, headers, primary buttons, and navigation elements. | Conveys reliability, trust, and a nod to the classic “toolbox” metal. |\n| **Secondary – Growth Green** | `#4CAF50` | Call‑to‑action badges, success messages, hover states. | Symbolises sustainability, community growth, and the “green” benefits of sharing. |\n| **Accent – Warm Orange** | `#F68B33` | Highlights, icons for borrowing/returning, promotional ribbons. | Adds energy and friendliness, drawing attention without overwhelming. |\n| **Background – Soft Slate** | `#F5F7FA` | Page backgrounds, card surfaces, form fields. | Provides a clean, neutral canvas that lets the primary colors pop and keeps the interface readable. |\n\n---\n\n### Quick Reference\n\n- **Tone:** Friendly, clear, sustainable.  \n- **Typography (not requested but handy):** Use a rounded sans‑serif for headings (e.g., **Montserrat**) and a clean sans‑serif for body copy (e.g., **Roboto**).  \n- **Logo Placement:** Keep the logo on a **Tool Blue** background with white or Soft Slate spacing around it.  \n\nWith these guidelines, every touchpoint—from signage to social posts—will feel unmistakably “Neighbourhood Tool Library.” Happy borrowing!"
       }
      ],
      "image": [],
@@ -818,23 +818,23 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test 1] Suggest brand names. One or two words, e"
+       "text": "ToolShare: Community saves money together locally"
       },
       {
        "t": "text",
-       "text": "[Test 2] Suggest brand names. One or two words, e"
+       "text": "BorrowBox: Reduce waste, increase sharing daily"
       },
       {
        "t": "text",
-       "text": "[Test 3] Suggest brand names. One or two words, e"
+       "text": "NeighbourTools: Build trust, cut expenses collectively"
       },
       {
        "t": "text",
-       "text": "[Test 4] Suggest brand names. One or two words, e"
+       "text": "ShareShelf: Empower locals, lessen consumption significantly"
       },
       {
        "t": "text",
-       "text": "[Test 5] Suggest brand names. One or two words, e"
+       "text": "CommunityKit: Access tools, foster collaboration daily"
       }
      ],
      "image": [],
@@ -850,15 +850,15 @@
       {
        "t": "image",
        "asset": "tpl_brand-kit-mood-0.webp",
-       "hash": "43b11a4aeda2f5a08cabc86099dfe32a7754d63940e2c1e7b2e767b79593fc76",
+       "hash": "92c6be5a8770926a65b6e80ade5a2b938faa150aa1a467ac6271169799d8f267",
        "w": 1216,
        "h": 816
       }
      ]
     },
-    "ms": 444,
-    "startedAt": 1798565856417,
-    "model": "test",
+    "ms": 4784,
+    "startedAt": 1798570863517,
+    "model": "flux-2-klein",
     "key": "5467e11b8d0293a7e660478c6d405d65209abe7c353dfa98a4d317a80d33f45f"
    },
    "out3": {
@@ -869,7 +869,7 @@
       {
        "t": "image",
        "asset": "tpl_brand-kit-mood-0.webp",
-       "hash": "43b11a4aeda2f5a08cabc86099dfe32a7754d63940e2c1e7b2e767b79593fc76",
+       "hash": "92c6be5a8770926a65b6e80ade5a2b938faa150aa1a467ac6271169799d8f267",
        "w": 1216,
        "h": 816
       }
@@ -891,8 +891,8 @@
       }
      ]
     },
-    "ms": 496,
-    "startedAt": 1798565856861,
+    "ms": 463,
+    "startedAt": 1798570868302,
     "key": "f889c6db788b5f73091c3138daac3f3dbd86971e3549736f917e24d9c3719f67"
    },
    "script": {
@@ -901,14 +901,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Rewrite this page as a friendly spoken script of about 180 words. No headings, no lists, n"
+       "text": "Have you ever wondered what exactly a loft is? Well, the word basically refers to an upper storey or elevated space right under a roof. Depending on where you are in the world, the definition shifts a bit. In America, it often means a partial upper floor that opens down to the rooms below, whereas in Britain, it is typically a storage space accessed by a ladder through a roof hatch, much like an attic. \n\nBeyond houses, the term is famous in real estate for loft apartments. These are big, open-plan homes usually converted from old industrial buildings or warehouses. Artists originally loved them for their cheap rent and large spaces, and today they are super popular in urban areas. You will even find real estate developers building brand new \"soft lofts\" that mimic that historic industrial vibe with high ceilings and large windows. \n\nOf course, lofts pop up in all sorts of other places too, from church choir and organ lofts to shipyard rigging spaces, and even homes for pigeons!"
       }
      ]
     },
-    "ms": 249,
-    "startedAt": 1798565857357,
-    "model": "test",
-    "tokens": 3641,
+    "ms": 2333,
+    "startedAt": 1798570868765,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 3865,
     "key": "9a37f0d35b1f96702f31afb9a9ee20d6a38e64af10180ff5259062b07aa5b934"
    },
    "out2": {
@@ -917,7 +917,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Rewrite this page as a friendly spoken script of about 180 words. No headings, no lists, n"
+       "text": "Have you ever wondered what exactly a loft is? Well, the word basically refers to an upper storey or elevated space right under a roof. Depending on where you are in the world, the definition shifts a bit. In America, it often means a partial upper floor that opens down to the rooms below, whereas in Britain, it is typically a storage space accessed by a ladder through a roof hatch, much like an attic. \n\nBeyond houses, the term is famous in real estate for loft apartments. These are big, open-plan homes usually converted from old industrial buildings or warehouses. Artists originally loved them for their cheap rent and large spaces, and today they are super popular in urban areas. You will even find real estate developers building brand new \"soft lofts\" that mimic that historic industrial vibe with high ceilings and large windows. \n\nOf course, lofts pop up in all sorts of other places too, from church choir and organ lofts to shipyard rigging spaces, and even homes for pigeons!"
       }
      ],
      "image": [],
@@ -933,14 +933,14 @@
       {
        "t": "audio",
        "asset": "tpl_article-audio-voice-0.wav",
-       "hash": "5a6ba36a4991d4a5d803a252c6becbeabee368a2488ec57e83bfcd688e6f4cf5"
+       "hash": "eb165f9ba75202e73bcf3504bfbdff9f519a6f87269cfd1e2cacf7c4e802a331"
       }
      ]
     },
-    "ms": 16,
-    "startedAt": 1798565857607,
-    "model": "test",
-    "key": "7fa445d74a8fd69e24567ca6e7b7347978f92c747807376247f2bddc628c1c6a"
+    "ms": 23163,
+    "startedAt": 1798570871098,
+    "model": "gemini-3.8-flash-lite-tts",
+    "key": "995b23959f4dfb0c9341e3b21d9fa17389928feed0376f324f39afad5675dd5a"
    },
    "out1": {
     "status": "done",
@@ -952,7 +952,7 @@
       {
        "t": "audio",
        "asset": "tpl_article-audio-voice-0.wav",
-       "hash": "5a6ba36a4991d4a5d803a252c6becbeabee368a2488ec57e83bfcd688e6f4cf5"
+       "hash": "eb165f9ba75202e73bcf3504bfbdff9f519a6f87269cfd1e2cacf7c4e802a331"
       }
      ]
     },
@@ -980,38 +980,38 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test transcript] Welcome everyone. Today we agreed to ship on Friday."
+       "text": "Okay, quick recap. We agreed to launch the new checkout on Friday the 16th. Priya will finish the payment tests by Wednesday. Tom writes the help page by Thursday. We still don't know who answers support questions over the weekend, so let's settle that tomorrow. That's everything. Thank you all."
       }
      ]
     },
-    "ms": 3,
-    "startedAt": 1798565857623,
-    "model": "test",
+    "ms": 3243,
+    "startedAt": 1798570894261,
+    "model": "whisper-large-v3-turbo",
     "key": "13c050d9fa908dac86ca1314a50b42a05caa0bf8020a40389601c47a4ffbd409"
    },
-   "notes": {
+   "todo": {
     "status": "done",
     "outputs": {
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Summarise this meeting: decisions first, then open questions. Only include what was said."
+       "text": "Here is the list of actions based on the conversation:\n\n* **Person:** Priya, **Task:** Finish the payment tests, **Date:** Wednesday\n* **Person:** Tom, **Task:** Write the help page, **Date:** Thursday\n* **Person:** not said, **Task:** Launch the new checkout, **Date:** Friday the 16th\n* **Person:** not said, **Task:** Answer support questions over the weekend, **Date:** tomorrow"
       }
      ]
     },
-    "ms": 197,
-    "startedAt": 1798565857626,
-    "model": "test",
-    "tokens": 71,
-    "key": "413e93901c47644548513d2b5972a2f5f034a2327594ae4869f6ad5d327a2170"
+    "ms": 2046,
+    "startedAt": 1798570897504,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 195,
+    "key": "1d8724b02579b067e4776eac61f8a976fab0e7399caba9a510ad92fe658a9a78"
    },
-   "out1": {
+   "out2": {
     "status": "done",
     "outputs": {
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Summarise this meeting: decisions first, then open questions. Only include what was said."
+       "text": "Here is the list of actions based on the conversation:\n\n* **Person:** Priya, **Task:** Finish the payment tests, **Date:** Wednesday\n* **Person:** Tom, **Task:** Write the help page, **Date:** Thursday\n* **Person:** not said, **Task:** Launch the new checkout, **Date:** Friday the 16th\n* **Person:** not said, **Task:** Answer support questions over the weekend, **Date:** tomorrow"
       }
      ],
      "image": [],
@@ -1020,29 +1020,29 @@
     },
     "ms": 0
    },
-   "todo": {
+   "notes": {
     "status": "done",
     "outputs": {
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] List every action as: person, task, date. Write \"not said\" where something is missing. <in"
+       "text": "**Decisions:**\n* Launch the new checkout on Friday the 16th.\n* Priya will finish the payment tests by Wednesday.\n* Tom will write the help page by Thursday.\n\n**Open Questions:**\n* Who will answer support questions over the weekend?"
       }
      ]
     },
-    "ms": 223,
-    "startedAt": 1798565857626,
-    "model": "test",
-    "tokens": 70,
-    "key": "65159045650eb0d06a8f6960fd64ff783f1ad36abe2e77554ac278cb46aad28b"
+    "ms": 2627,
+    "startedAt": 1798570897504,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 152,
+    "key": "b55ae4a3710c251d11ccda5a0e9420840fae4ee933316826490470456c9a77fe"
    },
-   "out2": {
+   "out1": {
     "status": "done",
     "outputs": {
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] List every action as: person, task, date. Write \"not said\" where something is missing. <in"
+       "text": "**Decisions:**\n* Launch the new checkout on Friday the 16th.\n* Priya will finish the payment tests by Wednesday.\n* Tom will write the help page by Thursday.\n\n**Open Questions:**\n* Who will answer support questions over the weekend?"
       }
      ],
      "image": [],
@@ -1083,13 +1083,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test agent] What are the main differences between SQLite and PostgreSQL for a small web app?\n\n<input>\nhttps://www.sqlite.org/whentou"
+       "text": "**SQLite vs PostgreSQL – what matters for a small web app**\n\n| Aspect | SQLite (from *When to Use SQLite*) | PostgreSQL (from its Wikipedia entry) |\n|--------|------------------------------------|---------------------------------------|\n| **Architecture** | Embedded, file‑based engine. The whole database lives in a single portable file that the application opens directly (no separate server process). | Classic client‑server RDBMS. A dedicated server process owns the data files; applications talk to it over a network protocol (e.g. libpq). |\n| **Setup & Administration** | Zero‑configuration: just copy the `sqlite3` binary or include the library. No daemon, no users, no backups (the file can be copied). | Requires installation of the server, creation of clusters, user/role management, routine maintenance (vacuum, reindex, backups, monitoring). |\n| **Concurrency model** | Unlimited concurrent **readers**, but only **one writer** at a time (writes are serialized). Works well when write traffic is low‑moderate. | Full MVCC: many concurrent readers **and** writers. Transaction isolation levels (Read‑Committed, Repeatable‑Read, Serializable) are supported. |\n| **Scalability / Traffic** | Good for low‑to‑moderate traffic sites. The SQLite docs cite < 100 K HTTP requests/day (and it can handle many more if the workload is read‑heavy). | Designed for high‑traffic, write‑intensive sites. Supports thousands of concurrent connections, horizontal read scaling via built‑in streaming replication, and partitioning extensions. |\n| **Data size limits** | Single file limited to ~281 TB (theoretical) and also limited by the underlying filesystem. | No practical per‑database size limit; can span multiple tablespaces, disks, and use partitioning. |\n| **Feature set** | Core SQL‑92 features, simple indexes, triggers, views. No stored procedures, no advanced types, no built‑in full‑text search, no logical replication, no extensions beyond what the core provides. | Rich feature set: complex queries, window functions, CTEs, full‑text search, JSON/JSONB, GIS (PostGIS), stored procedures (PL/pgSQL, PL/Python, …), materialized views, logical/physical replication, table inheritance, extensions ecosystem. |\n| **Reliability / ACID** | ACID‑compliant with atomic commits, but durability can be tuned (e.g., `PRAGMA journal_mode`). Writes are fully serialized, which can become a bottleneck under heavy load. | Full ACID guarantees with write‑ahead logging (WAL). Crash‑recovery, point‑in‑time recovery, synchronous vs. asynchronous replication, configurable durability per‑transaction. |\n| **Backup & Recovery** | Simple file copy (or the SQLite backup API). No point‑in‑time recovery; you must copy the whole file while the DB is quiescent or use the backup API. | pg_basebackup, pg_dump/pg_restore, PITR, streaming replication, logical replication, hot standby – many mature backup strategies. |\n| **Deployment model** | Ideal when the database lives on the same machine as the web‑app (e.g., a single‑process Flask/Django app, a container, or a low‑cost VPS). Works well for embedded devices, desktop tools, or as a local cache. | Preferred when the DB is on a separate host or cluster, when you need to serve many web‑servers, or when you expect growth beyond a single machine. |\n| **Performance** | Very fast for read‑heavy workloads because there is no IPC overhead; the whole DB is in a single file and often fits in OS cache. | Slightly slower per‑query due to client‑server round‑trip, but scales better under concurrent writes and large datasets; recent versions have async I/O and parallel query support. |\n| **Extensibility** | Minimal – you can compile extensions but the ecosystem is small. | Huge extension ecosystem (PostGIS, TimescaleDB, pg_partman, pgcrypto, etc.) and support for custom data types, operators, index methods. |\n| **License** | Public‑domain (very permissive). | PostgreSQL License (permissive open‑source, OSI‑approved). Both are free to use commercially. |\n| **Typical “small web app” use‑cases** | • Prototyping / early development <br>• Low‑traffic blogs, personal sites, internal tools <br>• Apps that need an easy, self‑contained data file (e.g., a single‑user SaaS demo) | • Apps that anticipate growth, multi‑user write load, or need advanced features (full‑text search, GIS, complex transactions) <br>• Services that require high availability, replication, or compliance with strict ACID guarantees |\n\n### TL;DR for a small web app\n\n- **Choose SQLite** if you expect modest traffic (< 100 K requests/day), the app runs on a single server or container, you want zero‑admin setup, and you don’t need complex concurrency, replication, or advanced data types.\n\n- **Choose PostgreSQL** if you anticipate higher write concurrency, need robust ACID guarantees, want built‑in replication/high‑availability, plan to use advanced features (JSONB, full‑text search, GIS, stored procedures), or expect the app to grow beyond a single‑machine deployment.\n\n---\n\n**Sources**\n\n1. SQLite “Appropriate Uses For SQLite” – situations where SQLite works well and where a client/server RDBMS may work better. (https://www.sqlite.org/whentouse.html)  \n2. Wikipedia article “PostgreSQL” – description of architecture, features, MVCC, replication, scalability, licensing, etc. (https://en.wikipedia.org/wiki/PostgreSQL)"
       }
      ]
     },
-    "ms": 2,
-    "startedAt": 1798565857851,
-    "model": "test",
+    "ms": 18803,
+    "startedAt": 1798570900134,
+    "model": "gpt-oss-120b",
+    "tokens": 11421,
     "key": "c498a2eaef03b26b1352899fb6c32b693188fbd90423ec96f8591beddfdce8f1"
    },
    "brief": {
@@ -1098,15 +1099,15 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Rewrite this as a one-page brief: the answer first, then up to five points, then sources."
+       "text": "**Answer**\nFor a small web app, choose SQLite if you have low traffic (<100K requests/day), want zero-administration, and run on a single machine. Choose PostgreSQL if you expect high write concurrency, require advanced features (like JSONB or GIS), or plan to scale beyond a single server.\n\n**Points**\n1. **Architecture & Setup:** SQLite is an embedded, file-based engine with zero configuration and no separate server process; PostgreSQL is a classic client-server RDBMS requiring dedicated server installation and routine maintenance.\n2. **Concurrency & Traffic:** SQLite allows unlimited readers but serializes writes (best for <100K HTTP requests/day), whereas PostgreSQL uses full MVCC to support high-traffic, write-intensive sites with many concurrent readers and writers.\n3. **Features & Extensibility:** SQLite offers core SQL-92 features without advanced types or built-in full-text search, while PostgreSQL provides a rich feature set (JSONB, GIS, window functions, stored procedures) and a massive extension ecosystem.\n4. **Reliability & Backups:** SQLite achieves ACID compliance via atomic commits and simple file-copy backups, while PostgreSQL offers full ACID guarantees with write-ahead logging (WAL), crash recovery, and robust backup strategies like point-in-time recovery.\n5. **Deployment:** SQLite is ideal when the database lives on the same machine as the web app (like a single container or VPS), whereas PostgreSQL is preferred for separate database hosts, multi-server architectures, or high-availability needs.\n\n**Sources**\n1. SQLite “Appropriate Uses For SQLite” (https://www.sqlite.org/whentouse.html)\n2. Wikipedia article “PostgreSQL” (https://en.wikipedia.org/wiki/PostgreSQL)"
       }
      ]
     },
-    "ms": 234,
-    "startedAt": 1798565857854,
-    "model": "test",
-    "tokens": 91,
-    "key": "fd87d40fa9cbcd67293ee6d40c5591634d14e904e3a885ebc026a844164b6c21"
+    "ms": 4528,
+    "startedAt": 1798570918937,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 1664,
+    "key": "85fad49ef9b8ac4ee39b127b7fd10aac749f4a48ce4ef6b938696e044f78e4e5"
    },
    "out": {
     "status": "done",
@@ -1114,7 +1115,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Rewrite this as a one-page brief: the answer first, then up to five points, then sources."
+       "text": "**Answer**\nFor a small web app, choose SQLite if you have low traffic (<100K requests/day), want zero-administration, and run on a single machine. Choose PostgreSQL if you expect high write concurrency, require advanced features (like JSONB or GIS), or plan to scale beyond a single server.\n\n**Points**\n1. **Architecture & Setup:** SQLite is an embedded, file-based engine with zero configuration and no separate server process; PostgreSQL is a classic client-server RDBMS requiring dedicated server installation and routine maintenance.\n2. **Concurrency & Traffic:** SQLite allows unlimited readers but serializes writes (best for <100K HTTP requests/day), whereas PostgreSQL uses full MVCC to support high-traffic, write-intensive sites with many concurrent readers and writers.\n3. **Features & Extensibility:** SQLite offers core SQL-92 features without advanced types or built-in full-text search, while PostgreSQL provides a rich feature set (JSONB, GIS, window functions, stored procedures) and a massive extension ecosystem.\n4. **Reliability & Backups:** SQLite achieves ACID compliance via atomic commits and simple file-copy backups, while PostgreSQL offers full ACID guarantees with write-ahead logging (WAL), crash recovery, and robust backup strategies like point-in-time recovery.\n5. **Deployment:** SQLite is ideal when the database lives on the same machine as the web app (like a single container or VPS), whereas PostgreSQL is preferred for separate database hosts, multi-server architectures, or high-availability needs.\n\n**Sources**\n1. SQLite “Appropriate Uses For SQLite” (https://www.sqlite.org/whentouse.html)\n2. Wikipedia article “PostgreSQL” (https://en.wikipedia.org/wiki/PostgreSQL)"
       }
      ],
      "image": [],
@@ -1159,15 +1160,15 @@
       {
        "t": "image",
        "asset": "tpl_restyle-approve-edit-0.webp",
-       "hash": "2c70e19c1a35d3c5434c80c8b9c9c69fef21fdbc75f55c1c692c54cfa517c640",
+       "hash": "7ab5868eff8d418a3cb3ed224c179668ede04fd88e1597cf706956bce42f6b2c",
        "w": 1216,
        "h": 816
       }
      ]
     },
-    "ms": 414,
-    "startedAt": 1798565858091,
-    "model": "test",
+    "ms": 4460,
+    "startedAt": 1798570923469,
+    "model": "flux-2-klein",
     "key": "a1cfb96f6df297af89ad688c0f8a0877dc3b92f71a5c9954fe936e3afff52ea3"
    },
    "ok": {
@@ -1177,7 +1178,7 @@
       {
        "t": "image",
        "asset": "tpl_restyle-approve-edit-0.webp",
-       "hash": "2c70e19c1a35d3c5434c80c8b9c9c69fef21fdbc75f55c1c692c54cfa517c640",
+       "hash": "7ab5868eff8d418a3cb3ed224c179668ede04fd88e1597cf706956bce42f6b2c",
        "w": 1216,
        "h": 816
       }
@@ -1191,15 +1192,15 @@
       {
        "t": "image",
        "asset": "tpl_restyle-approve-big-0.webp",
-       "hash": "fc022b7865473493f179d72707a6cfcae65de3e7a40760bfd047f7424b5c1005",
+       "hash": "089de32421ede07c08a4ad311e5b0627f61a8df195c036aeeb90647a0e35f665",
        "w": 2432,
        "h": 1632
       }
      ]
     },
-    "ms": 410,
-    "startedAt": 1798565858505,
-    "key": "a37ee4a3526293632c6d3df29e3e86cc31a531fd4da956fe471b9e483d93017e"
+    "ms": 505,
+    "startedAt": 1798570927929,
+    "key": "22736be3ec4231c959b1f3456981a9009c217925272a36060aec2eae89595231"
    },
    "out": {
     "status": "done",
@@ -1209,7 +1210,7 @@
       {
        "t": "image",
        "asset": "tpl_restyle-approve-big-0.webp",
-       "hash": "fc022b7865473493f179d72707a6cfcae65de3e7a40760bfd047f7424b5c1005",
+       "hash": "089de32421ede07c08a4ad311e5b0627f61a8df195c036aeeb90647a0e35f665",
        "w": 2432,
        "h": 1632
       }
@@ -1251,14 +1252,14 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] The first input is a CV, the second is a job post. List the three strongest honest matches"
+       "text": "### Three Strongest Honest Matches\n\n1. **Accessibility Alignment**\n   * **Evidence:** Sam’s CV explicitly highlights expertise in \"accessibility.\"\n   * **Connection:** The job post states, \"You care about speed and accessibility,\" making this a direct skill and value overlap.\n\n2. **Performance and Speed**\n   * **Evidence:** Sam \"cut page load time by 40% at Fernway.\"\n   * **Connection:** The role specifically asks for someone who \"care[s] about speed,\" and Sam has quantifiable proof of delivering high-performance frontends.\n\n3. **Ownership and End-to-End Delivery**\n   * **Evidence:** Sam \"led a design system used by 6 teams,\" demonstrating initiative, leadership, and the ability to drive a project from conception to broad adoption.\n   * **Connection:** The job requires someone who enjoys \"owning features from idea to release.\"\n\n---\n\n### One Gap to Address\n\n* **Domain Experience (Education/Teachers):** \n  * **The Gap:** The job is at an \"education company\" and requires working \"directly with teachers.\" Sam's CV shows strong technical frontend and design system experience, but mentions no prior background in EdTech or direct collaboration with educators. \n  * **How to address:** In an interview, Sam should emphasize transferable communication skills (e.g., how leading a design system across 6 teams involved gathering requirements from diverse stakeholders) and express a genuine passion for the education space."
       }
      ]
     },
-    "ms": 260,
-    "startedAt": 1798565858915,
-    "model": "test",
-    "tokens": 154,
+    "ms": 4110,
+    "startedAt": 1798570928434,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 436,
     "key": "af5baf8e55089ef46c21015669d908b1a8ab18b33b1f84c18f606527ab3eddc0"
    },
    "letter": {
@@ -1267,15 +1268,15 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write a cover letter of at most 220 words from these notes. Specific, warm, no clichés. Do"
+       "text": "Dear Hiring Team,\n\nWhen I read that your team cares deeply about speed and accessibility, I knew I had to apply. Those are the exact pillars that guide my frontend work. \n\nAt Fernway, I focused heavily on high-performance user experiences, cutting page load time by 40%. I know how much every millisecond matters, and I take pride in delivering snappy, responsive interfaces. \n\nBeyond raw performance, accessibility is central to my development practice. I believe building inclusive products is just as important as writing clean code. I also genuinely enjoy owning features from conception to release. Recently, I led the creation of a design system used across six teams, driving it from initial idea to broad adoption and cross-functional alignment. \n\nI am excited about the opportunity to bring this mix of performance optimization, accessibility focus, and end-to-end ownership to your engineering team. Thank you for your time and consideration.\n\nBest,\n\nSam"
       }
      ]
     },
-    "ms": 249,
-    "startedAt": 1798565859175,
-    "model": "test",
-    "tokens": 85,
-    "key": "fb4be508e810cb570980061a1922fb7d6ec90014c0f83ae7dc9d484341e74a0d"
+    "ms": 5078,
+    "startedAt": 1798570932544,
+    "model": "gemini-3.5-flash-lite",
+    "tokens": 1181,
+    "key": "a807ca37850560eda066cf02a982379d65e6eb5c9cf4b3a5e99ea0b300629afe"
    },
    "out": {
     "status": "done",
@@ -1283,7 +1284,7 @@
      "text": [
       {
        "t": "text",
-       "text": "[Test answer] Write a cover letter of at most 220 words from these notes. Specific, warm, no clichés. Do"
+       "text": "Dear Hiring Team,\n\nWhen I read that your team cares deeply about speed and accessibility, I knew I had to apply. Those are the exact pillars that guide my frontend work. \n\nAt Fernway, I focused heavily on high-performance user experiences, cutting page load time by 40%. I know how much every millisecond matters, and I take pride in delivering snappy, responsive interfaces. \n\nBeyond raw performance, accessibility is central to my development practice. I believe building inclusive products is just as important as writing clean code. I also genuinely enjoy owning features from conception to release. Recently, I led the creation of a design system used across six teams, driving it from initial idea to broad adoption and cross-functional alignment. \n\nI am excited about the opportunity to bring this mix of performance optimization, accessibility focus, and end-to-end ownership to your engineering team. Thank you for your time and consideration.\n\nBest,\n\nSam"
       }
      ],
      "image": [],

@@ -67,7 +67,7 @@ export const TEMPLATES: Template[] = [
       w("about.text > names.context", "about.text > voice.context", "about.text > mood.prompt", "names.items > out1.text", "voice.text > out2.text", "mood.image > out3.image")) },
   { id: "article-audio", name: "Article to audio", tagline: "Turn a web page into a two-minute listen.", group: "Video and audio", keywords: "podcast audio listen web page article speech narrate url",
     graph: make(
-      n("page", "input.web", "Article address", { url: "https://en.wikipedia.org/wiki/Loft" }, false), n("script", "ai.text", "Write the script", { prompt: "Rewrite this page as a friendly spoken script of about 180 words. No headings, no lists, no web addresses." }),
+      n("page", "input.web", "Article address", { url: "https://en.wikipedia.org/wiki/Loft" }, true), n("script", "ai.text", "Write the script", { prompt: "Rewrite this page as a friendly spoken script of about 180 words. No headings, no lists, no web addresses." }),
       n("voice", "ai.speech", "Record it", { voice: "Aoede", tone: "Warm and unhurried" }), n("out1", "output", "Listen"), n("out2", "output", "Script"),
       w("page.text > script.context", "script.text > voice.text", "voice.audio > out1.audio", "script.text > out2.text")) },
   { id: "meeting-notes", name: "Recording to notes and actions", tagline: "Upload a recording and get what was decided and who does what.", group: "Video and audio", keywords: "meeting notes transcript action items recording summary audio",

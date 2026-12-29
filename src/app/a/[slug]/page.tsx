@@ -18,5 +18,5 @@ export default async function Page({ params }: P) {
   const { app } = d, io = workflowInterface(app.graph), feeds: Record<string, string[]> = {};
   for (const e of app.graph.edges) { (feeds[`${e.to}:${e.toPort}`] ??= []).push(e.from); (feeds[e.to] ??= []).push(e.from); }
   return <><SiteHeader /><main><AppRunner app={{ slug: app.slug, name: app.name, description: app.description, author: d.author, owner: d.me?.id === app.ownerId, results: app.results, feeds, questions: Object.fromEntries(app.graph.nodes.filter((n) => n.type === "logic.approval").map((n) => [n.id, String(n.params.question)])),
-    inputs: io.inputs.map((q) => ({ id: q.id, label: q.label, type: q.type, value: q.type === "text" ? q.node.params.text : (q.node.params.asset ?? null) })), outputs: io.outputs.map((o) => ({ id: o.id, label: o.label, node: o.node.id, port: o.id.split(":")[1]! })) }} /></main></>;
+    inputs: io.inputs.map((q) => ({ id: q.id, label: q.label, type: q.type, value: q.type === "text" ? (q.node.params.url ?? q.node.params.text) : (q.node.params.asset ?? null) })), outputs: io.outputs.map((o) => ({ id: o.id, label: o.label, node: o.node.id, port: o.id.split(":")[1]! })) }} /></main></>;
 }

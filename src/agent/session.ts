@@ -1,5 +1,5 @@
 import { applyCommand, CommandError, type Command } from "@/engine/commands";
-import { checkGraph, type Issue } from "@/engine/graph";
+import { checkGraph, type Issue, typesFit } from "@/engine/graph";
 import { tidy } from "@/engine/layout";
 import type { Graph, NodeDef, NodeOutcome } from "@/engine/types";
 import { getDef, NODE_DEFS, portsOf, toText } from "@/nodes/defs";
@@ -34,29 +34,59 @@ export class AgentSession {
   fresh(): Command[] { const f = this.commands.slice(this.sent); this.sent = this.commands.length; return f; }
   get newIds() { const had = new Set(this.start.nodes.map((n) => n.id)); return this.graph.nodes.filter((n) => !had.has(n.id)).map((n) => n.id); }
 
+  /** Settings the model sent, sorted into real ones, flags put in the wrong place, and mistakes. */
+  private settings(def: NodeDef, list: Edit["settings"] = []) {
+    const params: Record<string, unknown> = {}, wrong: string[] = [];
+    let asInput: boolean | undefined;
+    for (const { name, value } of list) {
+      if (/^as_?input$/i.test(name)) { asInput = /^(true|yes|1)$/i.test(value); continue; }
+      const p = def.params.find((q) => q.id === name || q.label.toLowerCase() === name.toLowerCase());
+      // Naming an input port here is harmless: the wire that fills it is a separate edit.
+      if (!p && def.inputs.some((q) => q.id === name)) continue;
+      try { params[p?.id ?? name] = coerce(def, name, value); } catch (e) { wrong.push(e instanceof Error ? e.message : "Unknown setting."); }
+    }
+    return { params, asInput, wrong };
+  }
+
+  /** Finds the ports a wire means. A slightly wrong name is matched by type when that leaves no doubt. */
+  private ports(a: Graph["nodes"][number], b: Graph["nodes"][number], from?: string, to?: string) {
+    const outs = portsOf(a).outputs, ins = portsOf(b).inputs, clean = (x?: string) => x?.replace(/\[\]$/, "").toLowerCase(), find = <T extends { id: string; label: string }>(l: T[], x?: string) => l.find((q) => q.id === clean(x) || q.label.toLowerCase() === clean(x));
+    const taken = (id: string) => this.graph.edges.some((e) => e.to === b.id && e.toPort === id);
+    let out = find(outs, from), into = find(ins, to);
+    if (!out) out = into ? outs.find((q) => typesFit(q.type, into!.type)) : outs.find((q) => ins.some((x) => typesFit(q.type, x.type)));
+    if (out && (!into || !typesFit(out.type, into.type))) { const fit = ins.filter((q) => typesFit(out!.type, q.type)); if (!into || fit.length === 1) into = fit.find((q) => q.multiple || !taken(q.id)) ?? fit[0] ?? into; }
+    return { fromPort: out?.id ?? from ?? "", toPort: into?.id ?? to ?? "" };
+  }
+
   edit(edits: Edit[]): { applied: number; problems: string[] } {
-    const problems: string[] = [];
+    const problems: string[] = [], had = new Set(this.start.nodes.map((n) => n.id)), renamed = new Map<string, string>(), ref = (id?: string) => renamed.get(id ?? "") ?? id ?? "";
     let applied = 0;
     for (const [i, e] of edits.entries()) {
+      const say = (m: string) => problems.push(`Edit ${i + 1} (${e.do}): ${m}`);
       try {
-        if (e.do === "add") {
-          const def = getDef(e.type ?? "");
-          if (!def) throw new CommandError(`Unknown node type "${e.type}". Use search_nodes.`);
-          const id = e.id && /^[\w-]{1,40}$/.test(e.id) ? e.id : `${def.type.split(".").pop()}-${this.graph.nodes.length + 1}`;
-          this.apply({ do: "add", id, type: def.type, title: e.title, exposed: e.asInput || undefined, params: Object.fromEntries((e.settings ?? []).map((s) => { const p = def.params.find((q) => q.id === s.name || q.label.toLowerCase() === s.name.toLowerCase()); return [p?.id ?? s.name, coerce(def, s.name, s.value)]; })) });
-        } else if (e.do === "set" || e.do === "rename") {
-          const node = this.graph.nodes.find((n) => n.id === e.id), def = node && getDef(node.type);
-          if (!def) throw new CommandError(`There is no node with the id "${e.id}".`);
-          this.apply({ do: "set", id: e.id!, title: e.title, exposed: e.asInput, params: e.settings && Object.fromEntries(e.settings.map((s) => { const p = def.params.find((q) => q.id === s.name || q.label.toLowerCase() === s.name.toLowerCase()); return [p?.id ?? s.name, coerce(def, s.name, s.value)]; })) });
+        if (e.do === "add" || e.do === "set" || e.do === "rename") {
+          const old = this.graph.nodes.find((n) => n.id === ref(e.id)), again = e.do === "add" && old && !had.has(old.id) && old.type === e.type, def = getDef(e.do === "add" ? (e.type ?? "") : (old?.type ?? ""));
+          if (!def) throw new CommandError(e.do === "add" ? `Unknown node type "${e.type}". Choose one from the list of node types.` : `There is no node with the id "${e.id}".`);
+          const { params, asInput = e.asInput, wrong } = this.settings(def, e.settings);
+          if (e.do === "add" && !again) {
+            let id = e.id && /^[\w-]{1,40}$/.test(e.id) ? e.id : def.type.split(".").pop()!;
+            if (this.graph.nodes.some((n) => n.id === id)) { let k = 2; while (this.graph.nodes.some((n) => n.id === `${id}-${k}`)) k++; id = `${id}-${k}`; }
+            if (e.id) renamed.set(e.id, id);
+            this.apply({ do: "add", id, type: def.type, title: e.title, exposed: asInput || undefined, params });
+          } else this.apply({ do: "set", id: old!.id, title: e.title, exposed: asInput, params });
+          wrong.forEach(say);
         } else if (e.do === "connect") {
-          const a = this.graph.nodes.find((n) => n.id === e.from), b = this.graph.nodes.find((n) => n.id === e.to);
+          const a = this.graph.nodes.find((n) => n.id === ref(e.from)), b = this.graph.nodes.find((n) => n.id === ref(e.to));
           if (!a || !b) throw new CommandError(`Cannot connect "${e.from}" to "${e.to}": one of them does not exist.`);
-          const outs = portsOf(a).outputs, ins = portsOf(b).inputs, fromPort = e.fromPort || outs[0]?.id || "", type = outs.find((q) => q.id === fromPort)?.type;
-          this.apply({ do: "connect", from: a.id, fromPort, to: b.id, toPort: e.toPort || ins.find((q) => q.type === type)?.id || "" });
-        } else if (e.do === "disconnect") this.apply({ do: "disconnect", ids: this.graph.edges.filter((x) => (e.ids ?? []).includes(x.id) || (x.from === e.from && x.to === e.to && (!e.toPort || x.toPort === e.toPort))).map((x) => x.id) });
-        else if (e.do === "remove") this.apply({ do: "remove", ids: e.ids ?? (e.id ? [e.id] : []) });
+          this.apply({ do: "connect", from: a.id, to: b.id, ...this.ports(a, b, e.fromPort, e.toPort) });
+        } else if (e.do === "disconnect") this.apply({ do: "disconnect", ids: this.graph.edges.filter((x) => (e.ids ?? []).includes(x.id) || (x.from === ref(e.from) && x.to === ref(e.to) && (!e.toPort || x.toPort === e.toPort))).map((x) => x.id) });
+        else if (e.do === "remove") {
+          const ids = (e.ids ?? (e.id ? [e.id] : [])).map(ref).filter((id) => this.graph.nodes.some((n) => n.id === id));
+          if (!ids.length) throw new CommandError("None of these nodes exist.");
+          this.apply({ do: "remove", ids });
+        }
         applied++;
-      } catch (err) { problems.push(`Edit ${i + 1} (${e.do}): ${err instanceof Error ? err.message : "failed"}`); }
+      } catch (err) { say(err instanceof Error ? err.message : "failed"); }
     }
     this.place();
     return { applied, problems };

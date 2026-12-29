@@ -10,7 +10,7 @@ export const DAILY: Record<Metric, { guest: number; user: number; label: string 
 };
 /** Whole-site stops, set below what the free plans allow. Cloudflare counts "neurons" and gives 10,000 a day. */
 export const SITE = { neurons: 8500, text: Number(process.env.SITE_TEXT_PER_DAY ?? 1200), speech: Number(process.env.SITE_SPEECH_PER_DAY ?? 80) };
-export const NEURONS = { "flux-1-schnell": 60, "flux-2-klein": 115, transcribe: 50 } as const;
+export const NEURONS = { "flux-1-schnell": 60, "flux-2-klein": 115, transcribe: 50, text: 90, agent: 550 } as const;
 
 const today = sql`to_char(now() at time zone 'utc', 'YYYY-MM-DD')`;
 
@@ -25,14 +25,17 @@ async function add(scope: string, metric: string, amount: number, limit: number)
 
 export interface Payer { id: string; guest: boolean; net?: string }
 
-export async function spend(who: Payer, metric: Metric, site?: { metric: keyof typeof SITE; amount: number }) {
+export async function spend(who: Payer, metric: Metric | null, site?: { metric: keyof typeof SITE; amount: number }) {
+  if (metric) await spendOwn(who, metric);
+  if (site && !(await add("site", site.metric, site.amount, SITE[site.metric]))) throw new Problem(429, "Nodeloft has used today's free AI allowance.", "Templates still open with saved results. Add your own key in Settings to keep creating.", { limit: "site" });
+}
+async function spendOwn(who: Payer, metric: Metric) {
   const d = DAILY[metric], limit = who.guest ? d.guest : d.user;
   if (!(await add(who.id, metric, 1, limit))) {
     throw new Problem(429, `You have used today's ${limit} free ${d.label}.`, who.guest ? "Sign in for a higher limit, or add your own key in Settings." : "Add your own key in Settings, or come back tomorrow.", { limit: metric });
   }
   // Several guests on one network share a wider limit, so new guest sessions do not reset it.
   if (who.guest && who.net && !(await add(`net:${who.net}`, metric, 1, d.guest * 4))) throw new Problem(429, `Today's free ${d.label} for this network are used up.`, "Sign in, or add your own key in Settings.", { limit: metric });
-  if (site && !(await add("site", site.metric, site.amount, SITE[site.metric]))) throw new Problem(429, "Nodeloft has used today's free AI allowance.", "Templates still open with saved results. Add your own key in Settings to keep creating.", { limit: "site" });
 }
 
 export async function usageToday(id: string): Promise<Partial<Record<Metric, number>>> {

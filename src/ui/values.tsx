@@ -5,6 +5,7 @@ import type { Value } from "@/engine/types";
 import { isMedia, toText } from "@/nodes/defs";
 import { fileUrl } from "./client";
 import { Dialog } from "./parts";
+import { RichText } from "./rich-text";
 
 export function CopyButton({ text, label = "Copy", className = "btn btn-quiet btn-icon" }: { text: string; label?: string; className?: string }) {
   const [ok, set] = useState(false);
@@ -26,7 +27,7 @@ export function Values({ values, compact }: { values: Value[]; compact?: boolean
     <div className="space-y-2">
       {media.length > 0 && <div style={compact ? ({ "--tall": "176px", ...(media.length > 1 && { "--shape": media.length > 3 ? "1" : "4/5" }) } as React.CSSProperties) : undefined} className={`grid gap-1.5 ${media.length > 1 && media[0]!.t === "image" ? (compact ? (media.length > 2 ? "grid-cols-3" : "grid-cols-2") : "grid-cols-2 sm:grid-cols-3") : ""}`}>{media.map((v, i) => <Media key={`${v.asset}${i}`} v={v} small={compact || media.length > 1} onOpen={v.t === "image" ? () => setOpen(v) : undefined} />)}</div>}
       {texts.map((t, i) => (
-        <div key={i} className={`group/t relative whitespace-pre-wrap break-words ${compact ? "text-[13px] leading-relaxed" : "rounded-lg border bg-bg p-3 text-sm leading-relaxed"}`}>{t}{!compact && <CopyButton text={t} className="btn btn-icon absolute right-2 top-2 size-7! opacity-0 focus:opacity-100 group-hover/t:opacity-100" />}</div>
+        <div key={i} className={`group/t relative break-words ${compact ? "text-[13px] leading-relaxed" : "rounded-lg border bg-bg p-3 text-sm leading-relaxed"}`}><RichText text={t} />{!compact && <CopyButton text={t} className="btn btn-icon absolute right-2 top-2 size-7! opacity-0 focus:opacity-100 group-hover/t:opacity-100" />}</div>
       ))}
       <Dialog open={Boolean(open)} onClose={() => setOpen(null)} title="Result" wide foot={open && <a className="btn" href={fileUrl(open.asset)} download={`nodeloft-${open.asset}`}><Download className="size-4" />Download</a>}>{open && <div className="mx-auto w-fit max-w-full [&_img]:max-h-[68dvh] [&_img]:w-auto"><Media v={open} /></div>}</Dialog>
     </div>

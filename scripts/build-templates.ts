@@ -38,7 +38,8 @@ if (!only.length || !existsSync(path.join(dir, "mug.webp")) || process.argv.incl
   writeFileSync(path.join(dir, "talk.wav"), (await speak(who, { voice: "Puck", tone: "Relaxed team meeting", text: "Okay, quick recap. We agreed to launch the new checkout on Friday the sixteenth. Priya will finish the payment tests by Wednesday. Tom writes the help page by Thursday. We still don't know who answers support questions over the weekend, so let's settle that tomorrow. That's everything, thank you all." })).bytes);
 }
 
-const saved = existsSync(out) && only.length ? (JSON.parse(readFileSync(out, "utf8")) as { results: Record<string, Record<string, NodeOutcome>> }) : { results: {} as Record<string, Record<string, NodeOutcome>> };
+type Saved = { kind: string; results: Record<string, Record<string, NodeOutcome>> };
+const kind = live ? "live" : "test", before = existsSync(out) ? (JSON.parse(readFileSync(out, "utf8")) as Saved) : null, saved: Saved = before && only.length && before.kind === kind ? before : { kind, results: {} };
 let bad = 0;
 for (const t of TEMPLATES.filter((x) => !only.length || only.includes(x.id))) {
   for (const f of readdirSync(dir)) if (f.startsWith(`${t.id}-`)) rmSync(path.join(dir, f));
@@ -63,6 +64,6 @@ for (const t of TEMPLATES.filter((x) => !only.length || only.includes(x.id))) {
   if (status !== "done") bad++;
   console.log(status === "done" ? "ok  " : "FAIL", t.id, Object.entries(results).filter(([, r]) => r.status === "failed").map(([k, r]) => `${k}: ${r.error}`).join(" | "));
   if (status === "done" || !saved.results[t.id]) saved.results[t.id] = status === "done" ? results : {};
+  writeFileSync(out, `${JSON.stringify(saved, null, 1)}\n`);
 }
-writeFileSync(out, `${JSON.stringify({ kind: live ? "live" : "test", results: saved.results }, null, 1)}\n`);
 process.exit(bad ? 1 : 0);

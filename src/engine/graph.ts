@@ -3,7 +3,7 @@ import type { Graph, GraphEdge, GraphNode, PortDef, PortType } from "./types";
 
 export interface Issue {
   level: "error" | "warning";
-  code: "unknown_node" | "missing_input" | "bad_wire" | "wrong_type" | "loop" | "empty" | "duplicate" | "needs_key" | "needs_file" | "unused" | "bad_param";
+  code: "unknown_node" | "missing_input" | "bad_wire" | "wrong_type" | "loop" | "empty" | "duplicate" | "needs_key" | "needs_file" /* only the person can provide it: a file or an address */ | "unused" | "bad_param";
   node?: string;
   edge?: string;
   port?: string;
@@ -115,7 +115,7 @@ export function checkGraph(graph: Graph, only?: Set<string>): Issue[] {
     if (n.type === "logic.workflow" && !n.params.workflow) issues.push({ level: "error", code: "missing_input", node: n.id, port: "workflow", message: `"${name}" has no workflow chosen.` });
     const main = ({ "ai.text": "prompt", "ai.list": "prompt", "ai.image": "prompt", "ai.edit": "prompt", "ai.video": "prompt", "ai.agent": "goal", "input.web": "url" } as Record<string, string>)[n.type];
     if (main && !wired.has(main) && isEmpty(n.params[main]) && !(n.type === "ai.text" && (wired.has("context") || wired.has("images")))) {
-      issues.push({ level: "error", code: "missing_input", node: n.id, port: main, message: `"${name}" needs a ${main === "url" ? "web address" : main}. Type one or connect a text node.` });
+      issues.push({ level: "error", code: main === "url" ? "needs_file" : "missing_input", node: n.id, port: main, message: `"${name}" needs a ${main === "url" ? "web address" : main}. Type one or connect a text node.` });
     }
   }
   return issues;
