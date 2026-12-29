@@ -149,7 +149,7 @@ export const useEditor = create<EditorState>((set, get) => {
       if (problem) { toast.bad(problem.message); if (problem.node) { s.select([problem.node]); set({ panel: "node" }); } return; }
       set({ run: { id: "", status: "running", status_: Object.fromEntries((targets ?? s.graph.nodes.filter((n) => !getDef(n.type)?.decorative).map((n) => n.id)).map((i) => [i, "queued"])), startedAt: Date.now() }, live: {} });
       try {
-        const r = await api<RunView>("/api/runs", { body: { workflow: s.id, graph: s.graph, targets, source } });
+        const r = await api<RunView>("/api/runs", { body: { workflow: s.id, graph: s.graph, targets, source }, retry: true });
         const status_ = Object.fromEntries(r.nodes.map((n) => [n.id, r.results[n.id]?.status ?? "queued"])) as Record<string, NodeStatus>;
         set((x) => ({ run: { id: r.id, status: r.endedAt ? "running" : r.status, status_, startedAt: Date.parse(r.startedAt) }, results: { ...x.results, ...r.results } }));
         if (r.endedAt) { finish(r.status); if (r.status === "done") toast.ok(r.nodes.some((n) => r.results[n.id]?.status === "cached") ? "Nothing changed, so saved results were used." : "Done."); } else await follow(r.id);

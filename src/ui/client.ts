@@ -3,10 +3,15 @@ import { create } from "zustand";
 
 export class ApiError extends Error { constructor(message: string, public status: number, public hint?: string, public data?: Record<string, unknown>) { super(message); } }
 
-export async function api<T = unknown>(url: string, o: { method?: string; body?: unknown; signal?: AbortSignal; keepalive?: boolean } = {}): Promise<T> {
-  let r: Response;
-  try { r = await fetch(url, { method: o.method ?? (o.body === undefined ? "GET" : "POST"), headers: o.body === undefined ? undefined : { "content-type": "application/json" }, body: o.body === undefined ? undefined : JSON.stringify(o.body), signal: o.signal, keepalive: o.keepalive }); }
-  catch (e) { if (o.signal?.aborted) throw e; throw new ApiError("You appear to be offline.", 0, "Check your connection and try again."); }
+export async function api<T = unknown>(url: string, o: { method?: string; body?: unknown; signal?: AbortSignal; keepalive?: boolean; retry?: boolean } = {}): Promise<T> {
+  const method = o.method ?? (o.body === undefined ? "GET" : "POST"), again = o.retry ?? method !== "POST";
+  let r: Response | undefined;
+  // A dropped or hanging connection is tried once more, when repeating the request is harmless.
+  for (let i = 0; !r; i++) {
+    const limit = AbortSignal.timeout(again ? 20_000 : 60_000);
+    try { r = await fetch(url, { method, headers: o.body === undefined ? undefined : { "content-type": "application/json" }, body: o.body === undefined ? undefined : JSON.stringify(o.body), signal: o.signal ? AbortSignal.any([o.signal, limit]) : limit, keepalive: o.keepalive }); }
+    catch (e) { if (o.signal?.aborted) throw e; if (!again || i > 0) throw new ApiError("The connection was lost.", 0, "Check your internet and try again."); await new Promise((ok) => setTimeout(ok, 800)); }
+  }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new ApiError(data.error ?? data.message ?? "Something went wrong.", r.status, data.hint, data);
   return data as T;

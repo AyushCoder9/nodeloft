@@ -19,9 +19,10 @@ test("a visitor asks for a workflow and the real agent builds and runs it", asyn
 });
 test("changing the brief redraws the posters, and an unchanged run is instant", async ({ page }) => {
   await openTemplate(page, "Product photo to three ad posters"); const t = Date.now(); await runButton(page).click(); await expect(page.getByText("Nothing changed, so saved results were used.")).toBeVisible(); console.log(`unchanged run ${Date.now() - t} ms`);
+  const words = () => node(page, "Three headlines").locator(".nowheel").first().innerText(), before = await words();
   await node(page, "Brief").getByRole("textbox", { name: "Text" }).fill("A travel mug for cyclists. Tough, light, leak-proof."); const r = Date.now(); await runButton(page).click();
   await expect(runButton(page)).toBeVisible({ timeout: 90_000 }); console.log(`changed run ${Date.now() - r} ms`);
-  await expect(node(page, "Set the headline").locator("img")).toHaveCount(3); await page.getByRole("button", { name: "Runs", exact: true }).click(); await page.waitForTimeout(1500); await page.screenshot({ path: "test-results/live-posters.png" });
+  expect(await words()).not.toBe(before); await expect(node(page, "Set the headline").locator("img")).toHaveCount(3); await expect(page.getByText("The connection was lost.")).toHaveCount(0); await page.getByRole("button", { name: "Runs", exact: true }).click(); await page.waitForTimeout(1500); await page.screenshot({ path: "test-results/live-posters.png" });
 });
 test("video frames work on the server", async ({ page }) => {
   await openTemplate(page, "Video to chapters and thumbnails"); await node(page, "Take four stills").click({ position: { x: 90, y: 18 } }); await page.getByLabel("Frames value").fill("2");
