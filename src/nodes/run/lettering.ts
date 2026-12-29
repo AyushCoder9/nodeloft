@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import opentype, { type Font } from "opentype.js";
+import { type Font, parse } from "opentype.js";
 import { Problem } from "@/server/problem";
 
 /** Draws text as shapes, so it looks the same on every server, even one without any fonts. */
 let font: Promise<Font> | undefined;
-const load = () => (font ??= readFile(path.join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Bold.ttf")).then((b) => opentype.parse(new Uint8Array(b).buffer)));
+const load = () => (font ??= readFile(path.join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Bold.ttf")).then((b) => parse(new Uint8Array(b).buffer)));
 
 export async function lettering(text: string, color: string, size: number, maxWidth: number): Promise<{ svg: Buffer; width: number; height: number }> {
   const f = await load(), wide = (s: string) => f.getAdvanceWidth(s, size, { letterSpacing: -0.02 }), missing = [...new Set(text.replace(/\s/g, ""))].filter((c) => f.charToGlyphIndex(c) === 0);
