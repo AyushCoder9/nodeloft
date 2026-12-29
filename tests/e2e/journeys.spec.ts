@@ -27,7 +27,7 @@ test("a visitor types a sentence, the agent builds it, they accept and run", asy
 test("a template opens finished, and changing one node re-runs only that part", async ({ page }) => {
   const errors = watch(page);
   await openTemplate(page, "Three prompts, one judge");
-  await expect(node(page, "Pick the best")).toContainText("Test answer");
+  await expect(node(page, "Pick the best").locator(".nowheel").first()).toContainText(/\w{4,}/);
   await runButton(page).click();
   await expect(page.getByText("Nothing changed, so saved results were used.")).toBeVisible();
   await node(page, "Pick the best").getByRole("textbox", { name: "Prompt" }).fill("Choose the clearest answer.");

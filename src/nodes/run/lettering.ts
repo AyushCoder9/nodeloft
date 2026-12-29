@@ -1,9 +1,12 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { type Font, parse } from "opentype.js";
+import * as opentype from "opentype.js";
 import { Problem } from "@/server/problem";
 
 /** Draws text as shapes, so it looks the same on every server, even one without any fonts. */
+type Font = opentype.Font;
+// Bundlers see named exports here, plain Node sees one default object.
+const kit = opentype as unknown as { parse?: typeof opentype.parse; default?: { parse: typeof opentype.parse } }, parse = kit.parse ?? kit.default!.parse;
 let font: Promise<Font> | undefined;
 const load = () => (font ??= readFile(path.join(process.cwd(), "node_modules/geist/dist/fonts/geist-sans/Geist-Bold.ttf")).then((b) => parse(new Uint8Array(b).buffer)));
 
