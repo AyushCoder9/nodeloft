@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nodeloft logo directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; font-family: "Geist", system-ui, sans-serif; color: #f5f5f5; }
+  .sheet { background: #0a0a0a; padding: 36px; border-radius: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .opt { background: #111; border: 1px solid #232323; border-radius: 16px; overflow: hidden; }
+  .head { display: flex; align-items: baseline; gap: 12px; padding: 18px 22px 0; }
+  .letter { font-size: 26px; font-weight: 600; }
+  .name { font-size: 17px; font-weight: 500; }
+  .why { padding: 4px 22px 0; font-size: 14px; line-height: 1.45; color: #a3a3a3; min-height: 42px; }
+  .hero { display: flex; align-items: center; justify-content: center; gap: 22px; height: 190px; }
+  .hero svg { width: 104px; height: 104px; }
+  .word { font-size: 50px; font-weight: 600; letter-spacing: -0.045em; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #232323; }
+  .cell { display: flex; align-items: center; justify-content: center; gap: 18px; height: 84px; }
+  .cell.light { background: #f6f6f7; color: #0a0a0a; }
+  .cell .word { font-size: 24px; }
+  .tile { width: 46px; height: 46px; border-radius: 11px; display: grid; place-items: center; background: #0a0a0a; border: 1px solid #2a2a2a; }
+  .tile svg { width: 32px; height: 32px; }
+  .s16 { width: 16px; height: 16px; }
+  .s28 { width: 28px; height: 28px; }
+  .dark { --p: #ffffff; --bg: #111111; }
+  .light { --p: #0a0a0a; --bg: #f6f6f7; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="wire" x1="16" y1="20" x2="48" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A7BFF" /><stop offset="1" stop-color="#A855F7" />
+    </linearGradient>
+    <symbol id="mA" viewBox="0 0 64 64">
+      <path d="M16 51V20" stroke="var(--p)" stroke-width="10" stroke-linecap="round" fill="none" />
+      <path d="M48 44V13" stroke="var(--p)" stroke-width="10" stroke-linecap="round" fill="none" />
+      <path d="M16 20C40 20 24 44 48 44" stroke="url(#wire)" stroke-width="10" stroke-linecap="round" fill="none" />
+      <circle cx="16" cy="20" r="3.2" fill="#fff" /><circle cx="48" cy="44" r="3.2" fill="#fff" />
+    </symbol>
+    <symbol id="mB" viewBox="0 0 64 64">
+      <path d="M12 48 32 16 52 48" stroke="var(--p)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path d="M12 48H52" stroke="var(--p)" stroke-width="6.5" stroke-linecap="round" opacity=".32" />
+      <circle cx="12" cy="48" r="7.5" fill="var(--p)" /><circle cx="52" cy="48" r="7.5" fill="var(--p)" />
+      <circle cx="32" cy="16" r="9.5" fill="#4A7BFF" />
+    </symbol>
+    <symbol id="mC" viewBox="0 0 64 64">
+      <path d="M9 13C32 13 24 32 46 32" stroke="#4A7BFF" stroke-width="7" stroke-linecap="round" fill="none" />
+      <path d="M9 51C32 51 24 32 46 32" stroke="#F97316" stroke-width="7" stroke-linecap="round" fill="none" />
+      <path d="M9 32H46" stroke="#22C55E" stroke-width="7" stroke-linecap="round" fill="none" />
+      <circle cx="48" cy="32" r="10.5" fill="var(--p)" />
+    </symbol>
+    <symbol id="mD" viewBox="0 0 64 64">
+      <path d="M18 36V26a7 7 0 0 1 7-7h9" stroke="var(--p)" stroke-width="5.5" fill="none" opacity=".55" />
+      <rect x="5" y="34" width="27" height="21" rx="6.5" fill="var(--p)" />
+      <rect x="32" y="9" width="27" height="21" rx="6.5" fill="#4A7BFF" />
+    </symbol>
+  </defs>
+</svg>
+
+<div class="sheet dark">
+  <div class="grid">
+    <section class="opt">
+      <div class="head"><span class="letter">A</span><span class="name">The wired N</span></div>
+      <div class="why">An N whose diagonal is a canvas wire plugged into two ports. The right post sits higher, like a loft.</div>
+      <div class="hero"><svg><use href="#mA" /></svg><span class="word">nodeloft</span></div>
+      <div class="row"><div class="cell"><span class="tile"><svg><use href="#mA" /></svg></span><svg class="s28"><use href="#mA" /></svg><svg class="s16"><use href="#mA" /></svg></div><div class="cell light"><svg class="s28"><use href="#mA" /></svg><span class="word">nodeloft</span></div></div>
+    </section>
+    <section class="opt">
+      <div class="head"><span class="letter">B</span><span class="name">The roof</span></div>
+      <div class="why">Three connected nodes that form a loft roof. The blue node at the top is the result.</div>
+      <div class="hero"><svg><use href="#mB" /></svg><span class="word">nodeloft</span></div>
+      <div class="row"><div class="cell"><span class="tile"><svg><use href="#mB" /></svg></span><svg class="s28"><use href="#mB" /></svg><svg class="s16"><use href="#mB" /></svg></div><div class="cell light"><svg class="s28"><use href="#mB" /></svg><span class="word">nodeloft</span></div></div>
+    </section>
+    <section class="opt">
+      <div class="head"><span class="letter">C</span><span class="name">Three wires, one result</span></div>
+      <div class="why">Text (blue), image (green) and video (orange) joining in one node. Same colours as the wires in the editor.</div>
+      <div class="hero"><svg><use href="#mC" /></svg><span class="word">nodeloft</span></div>
+      <div class="row"><div class="cell"><span class="tile"><svg><use href="#mC" /></svg></span><svg class="s28"><use href="#mC" /></svg><svg class="s16"><use href="#mC" /></svg></div><div class="cell light"><svg class="s28"><use href="#mC" /></svg><span class="word">nodeloft</span></div></div>
+    </section>
+    <section class="opt">
+      <div class="head"><span class="letter">D</span><span class="name">Two levels</span></div>
+      <div class="why">Two node cards on different floors, joined by a wire that climbs like a staircase to the loft.</div>
+      <div class="hero"><svg><use href="#mD" /></svg><span class="word">nodeloft</span></div>
+      <div class="row"><div class="cell"><span class="tile"><svg><use href="#mD" /></svg></span><svg class="s28"><use href="#mD" /></svg><svg class="s16"><use href="#mD" /></svg></div><div class="cell light"><svg class="s28"><use href="#mD" /></svg><span class="word">nodeloft</span></div></div>
+    </section>
+  </div>
+</div>
+</body>
+</html>

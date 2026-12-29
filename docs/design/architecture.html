@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Nodeloft architecture</title>
+<style>
+  :root { --wire: #4A7BFF; --wire2: #A855F7; }
+  body { margin: 0; font-family: var(--font-sans, system-ui, sans-serif); }
+  .scroll { overflow-x: auto; }
+  svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  .box { fill: var(--card, #161616); stroke: var(--border, #2a2a2a); }
+  .panel { fill: none; stroke: var(--border, #2a2a2a); }
+  .node { fill: var(--card, #161616); stroke: var(--border, #2a2a2a); }
+  .t { fill: var(--foreground, #f5f5f5); font-size: 14px; font-weight: 600; }
+  .s { fill: var(--muted-foreground, #a3a3a3); font-size: 12px; }
+  .n { fill: var(--foreground, #f5f5f5); font-size: 12px; font-weight: 500; }
+  .line { fill: none; stroke: var(--muted-foreground, #8a8a8a); stroke-width: 1.5; }
+  .wire { fill: none; stroke: url(#g); stroke-width: 2; }
+  .head { fill: var(--muted-foreground, #8a8a8a); }
+  .agent { stroke: var(--wire2); stroke-width: 1.5; }
+  .repair { fill: none; stroke: var(--wire2); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .headp { fill: var(--wire2); }
+</style>
+</head>
+<body>
+<div class="scroll">
+<svg viewBox="0 0 728 556" role="img" aria-label="You and the agent both send edit commands. A checker validates them and sends errors back to the agent for repair. The engine runs each node as soon as its inputs are ready, reuses cached results, and streams progress back. Published apps, the API and MCP tools use the same engine.">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#4A7BFF" /><stop offset="1" stop-color="#A855F7" /></linearGradient>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 8 4 0 8z" /></marker>
+    <marker id="p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="headp" d="M0 0 8 4 0 8z" /></marker>
+  </defs>
+
+  <rect class="box" x="8" y="8" width="204" height="62" rx="10" />
+  <text class="t" x="24" y="35">You</text><text class="s" x="24" y="54">Drag, type, paste, undo</text>
+  <rect class="box agent" x="262" y="8" width="204" height="62" rx="10" />
+  <text class="t" x="278" y="35">Agent</text><text class="s" x="278" y="54">Turns a sentence into edits</text>
+  <rect class="box" x="516" y="8" width="204" height="62" rx="10" />
+  <text class="t" x="532" y="35">App, API, MCP tool</text><text class="s" x="532" y="54">Runs a published version</text>
+
+  <rect class="box" x="8" y="140" width="204" height="62" rx="10" />
+  <text class="t" x="24" y="167">Edit commands</text><text class="s" x="24" y="186">Undo, autosave, versions</text>
+  <rect class="box" x="262" y="140" width="204" height="62" rx="10" />
+  <text class="t" x="278" y="167">Checker</text><text class="s" x="278" y="186">Types, loops, inputs, cost</text>
+
+  <path class="line" d="M80 70V138" marker-end="url(#a)" />
+  <path class="line" d="M300 70C300 112 160 92 160 138" marker-end="url(#a)" />
+  <path class="line" d="M212 171H260" marker-end="url(#a)" />
+  <path class="repair" d="M390 140V72" marker-end="url(#p)" />
+  <text class="s" x="400" y="102">errors go back,</text><text class="s" x="400" y="118">up to 3 repairs</text>
+  <path class="line" d="M364 202V250" marker-end="url(#a)" />
+  <text class="s" x="374" y="231">valid plan</text>
+  <path class="line" d="M618 70V250" marker-end="url(#a)" />
+  <text class="s" x="628" y="166">frozen version</text>
+
+  <rect class="panel" x="8" y="252" width="712" height="184" rx="12" />
+  <text class="t" x="24" y="279">Engine</text>
+  <text class="s" x="80" y="279">Each node starts as soon as its own inputs are ready. Only changed nodes run again.</text>
+
+  <path class="wire" d="M146 325C190 325 190 361 232 361" />
+  <path class="wire" d="M146 397C190 397 190 361 232 361.5" />
+  <path class="wire" d="M362 361C410 361 410 317 454 317" />
+  <path class="wire" d="M362 361C400 361 410 361.5 454 361.5" />
+  <path class="wire" d="M362 361C410 361 410 405 454 405" />
+
+  <rect class="node" x="24" y="306" width="122" height="38" rx="8" /><text class="n" x="36" y="322">Photo</text><text class="s" x="36" y="337" style="font-size:11px">from cache</text>
+  <rect class="node" x="24" y="378" width="122" height="38" rx="8" /><text class="n" x="36" y="394">Brief</text><text class="s" x="36" y="409" style="font-size:11px">from cache</text>
+  <rect class="node" x="232" y="342" width="130" height="38" rx="8" /><text class="n" x="244" y="358">Write copy</text><text class="s" x="244" y="373" style="font-size:11px">changed, ran again</text>
+  <rect class="node" x="454" y="298" width="122" height="38" rx="8" /><text class="n" x="466" y="314">Poster 1</text><text class="s" x="466" y="329" style="font-size:11px">running</text>
+  <rect class="node" x="454" y="342" width="122" height="38" rx="8" /><text class="n" x="466" y="358">Poster 2</text><text class="s" x="466" y="373" style="font-size:11px">running</text>
+  <rect class="node" x="454" y="386" width="122" height="38" rx="8" /><text class="n" x="466" y="402">Poster 3</text><text class="s" x="466" y="417" style="font-size:11px">running</text>
+  <text class="s" x="594" y="357">all three at</text><text class="s" x="594" y="373">the same time</text>
+
+  <path class="line" d="M110 436V484" marker-end="url(#a)" />
+  <path class="line" d="M364 438V484" marker-start="url(#a)" marker-end="url(#a)" />
+  <path class="line" d="M618 438V484" marker-start="url(#a)" marker-end="url(#a)" />
+
+  <rect class="box" x="8" y="486" width="204" height="62" rx="10" />
+  <text class="t" x="24" y="513">One live stream</text><text class="s" x="24" y="532">Back to canvas, app and API</text>
+  <rect class="box" x="262" y="486" width="204" height="62" rx="10" />
+  <text class="t" x="278" y="513">Models and tools</text><text class="s" x="278" y="532">Gemini, FLUX, your own keys</text>
+  <rect class="box" x="516" y="486" width="204" height="62" rx="10" />
+  <text class="t" x="532" y="513">Storage</text><text class="s" x="532" y="532">Runs, versions, cache, files</text>
+</svg>
+</div>
+</body>
+</html>
