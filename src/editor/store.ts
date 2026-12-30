@@ -177,7 +177,7 @@ export const useEditor = create<EditorState>((set, get) => {
       const base = s.draft?.from === "agent" ? s.draft.graph : s.graph, id = s.id;
       agentStop = new AbortController();
       set({ agentBusy: true, agentSteps: [], agentText: "", panel: "agent", chat: [...s.chat, { role: "user", text: message, at: Date.now() }] });
-      let question: AgentMessage["ask"], run = false, changed = 0;
+      let question: AgentMessage["ask"], run = false, changed = 0, problem = "";
       try {
         await s.flush();
         const res = await fetch("/api/agent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ workflow: id, message, mode: s.mode, graph: base, selection: s.selection }), signal: agentStop.signal });
@@ -195,8 +195,11 @@ export const useEditor = create<EditorState>((set, get) => {
           }
         }
         if (s.mode === "auto" && get().draft) { get().keepDraft(); if (run) void get().start(undefined, "agent"); }
-      } catch (e) { if (!agentStop.signal.aborted) showError(e); }
-      set((x) => ({ agentBusy: false, agentSteps: [], agentText: "", chat: [...x.chat, ...(x.agentText || question || changed ? [{ role: "agent" as const, text: x.agentText, steps: x.agentSteps, at: Date.now(), changed, ask: question }] : [])] }));
+      } catch (e) {
+        // Kept in the conversation too, so the reason is still there after the notice fades.
+        if (!agentStop.signal.aborted) { showError(e); problem = e instanceof ApiError ? [e.message, e.hint].filter(Boolean).join(" ") : "The agent did not answer. Please try again."; }
+      }
+      set((x) => ({ agentBusy: false, agentSteps: [], agentText: "", chat: [...x.chat, ...(x.agentText || question || changed || problem ? [{ role: "agent" as const, text: [x.agentText, problem].filter(Boolean).join("\n\n"), steps: x.agentSteps, at: Date.now(), changed, ask: question }] : [])] }));
     },
     stopAgent: () => agentStop?.abort(),
     keepDraft: () => {

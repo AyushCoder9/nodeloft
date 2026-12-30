@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/(.*)", headers: [
       { key: "x-content-type-options", value: "nosniff" }, { key: "referrer-policy", value: "strict-origin-when-cross-origin" }, { key: "x-frame-options", value: "SAMEORIGIN" },
       { key: "permissions-policy", value: "camera=(), geolocation=(), payment=()" }, { key: "strict-transport-security", value: "max-age=63072000; includeSubDomains; preload" },
-    ] }];
+    ] }, { source: "/video/:file*", headers: [{ key: "cache-control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
   },
 };
 export default withWorkflow(nextConfig);

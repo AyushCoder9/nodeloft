@@ -26,7 +26,7 @@ export default function Home() {
       <h1 className="mx-auto max-w-3xl text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl">Describe it. Watch it get built.</h1>
       <p className="mx-auto mt-5 max-w-xl text-lg text-dim">Nodeloft turns a sentence into a working AI workflow for text, images and video, on a canvas you can see and change.</p>
       <div className="mx-auto mt-8 max-w-2xl"><PromptBox placeholder="Turn a product photo into three ad posters" /></div>
-      <p className="mt-3 text-sm text-faint">No account needed. Free to start.</p>
+      <p className="mt-3 text-sm text-faint">No account needed. Free to start. <Link href="/watch" className="text-brand-text underline underline-offset-4">Watch the two-minute tour</Link></p>
       <div className="mt-12"><Suspense><LiveCanvas demo={demo} prompt={PROMPT} /></Suspense></div>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3"><StartButton template="ad-posters" className="btn">Open this workflow<ArrowRight className="size-4" /></StartButton></div>
     </section>

@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 import { graph, guest, live, openTemplate, saved, watch } from "./helpers";
 
-const PUBLIC = ["/", "/templates", "/gallery", "/docs", "/engineering", "/privacy", "/login"];
+const PUBLIC = ["/", "/templates", "/gallery", "/docs", "/watch", "/engineering", "/privacy", "/login"];
 const account = async (page: Page, name: string) => { await page.goto("/login"); expect((await page.request.post("/api/auth/sign-up/email", { data: { name, email: `${name}-${Date.now()}@example.com`, password: "a-long-test-password" }, headers: { origin: new URL(page.url()).origin } })).status()).toBe(200); };
 
 test("public pages: no errors, no sideways scrolling, readable by assistive tools", async ({ browser }) => {

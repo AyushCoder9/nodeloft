@@ -21,3 +21,4 @@ src/app/.well-known/
 /.workflow-data-e2e/
 /.data-live/
 /.workflow-vitest/
+/brag-output/

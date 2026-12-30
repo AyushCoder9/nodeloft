@@ -128,7 +128,8 @@ export async function makeImage(who: Payer, a: { model: string; prompt: string; 
     if (m.provider === "cloudflare") {
       await spend(who, "image", { metric: "neurons", amount: NEURONS[a.model as "flux-2-klein"] + (a.images?.length ?? 0) * 6 });
       let out: Record<string, unknown>;
-      if (a.model === "flux-1-schnell") out = await cloudflare(CF_MODEL["flux-1-schnell"], JSON.stringify({ prompt: a.prompt.slice(0, 2048), steps: 4, ...(a.seed && { seed: a.seed }) }), { "content-type": "application/json" });
+      // Cloudflare refuses a seed for this model. It picks its own, so repeats still differ.
+      if (a.model === "flux-1-schnell") out = await cloudflare(CF_MODEL["flux-1-schnell"], JSON.stringify({ prompt: a.prompt.slice(0, 2048), steps: 4 }), { "content-type": "application/json" });
       else {
         const form = new FormData();
         form.append("prompt", a.prompt); form.append("width", String(width)); form.append("height", String(height));

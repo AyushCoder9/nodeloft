@@ -1,0 +1,42 @@
+[
+ {
+  "at": 0,
+  "title": "One sentence, one workflow",
+  "text": "What if you could describe an idea once, and watch the whole workflow build itself? This is Nodeloft. A canvas for AI workflows, with an agent that builds them for you."
+ },
+ {
+  "at": 13.7,
+  "title": "The agent builds it",
+  "text": "Let's ask for something real. A short story, three painted scenes, and a voice to read it aloud. The agent picks the nodes, wires them together, and checks its own work. It all arrives as a preview, and nothing changes until you accept."
+ },
+ {
+  "at": 31.9,
+  "title": "Run it",
+  "text": "Press run, and every node starts the moment its inputs are ready. The scenes get painted while the narration is being recorded."
+ },
+ {
+  "at": 43.8,
+  "title": "Change one thing",
+  "text": "Now, change your mind. Ask for watercolour, and only the painting runs again. Everything else is reused."
+ },
+ {
+  "at": 54.9,
+  "title": "The canvas",
+  "text": "And it's still your canvas. Twenty-six kinds of nodes, for text, images, video, and audio. Drop a wire on empty space, and you only see the nodes that fit. Compare two models side by side, and keep the winner. Or step back to any earlier version."
+ },
+ {
+  "at": 75.2,
+  "title": "Templates, tools and library",
+  "text": "Short on ideas? Start from one of twelve templates, with the results already inside. Quick tools create, edit, and enlarge images, and everything lands in your library."
+ },
+ {
+  "at": 88.4,
+  "title": "Publish and share",
+  "text": "When it works, publish it. One workflow becomes an app anyone can open, an API, and a tool inside Claude. Or share it in the gallery, for others to remix."
+ },
+ {
+  "at": 101.2,
+  "title": "Try it",
+  "text": "Nodeloft. It's open source, free to start, and you don't need an account. Describe it. Watch it get built."
+ }
+]

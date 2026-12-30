@@ -14,6 +14,6 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t"><div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:justify-between"><div><Logo /><p className="mt-3 max-w-xs text-sm text-dim">A canvas for AI workflows. Free to use, with open code.</p></div>
-      <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-dim sm:grid-cols-3">{[...LINKS, ["API", "/docs#api"], ["Privacy", "/privacy"], ["GitHub", REPO]].map(([t, h]) => <Link key={h} href={h!} className="hover:text-fg">{t}</Link>)}</nav></div></footer>
+      <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-2 text-sm text-dim sm:grid-cols-3">{[...LINKS, ["Watch the tour", "/watch"], ["API", "/docs#api"], ["Privacy", "/privacy"], ["GitHub", REPO]].map(([t, h]) => <Link key={h} href={h!} className="hover:text-fg">{t}</Link>)}</nav></div></footer>
   );
 }

@@ -2,7 +2,7 @@ import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { applyAll, applyPatch, diffGraphs, type Command } from "@/engine/commands";
 import { buildPlan, checkGraph, expandSubflows, GraphError, topoOrder, wireProblem } from "@/engine/graph";
-import { heightOf, tidy } from "@/engine/layout";
+import { clearOf, heightOf, tidy } from "@/engine/layout";
 import { runStatus, schedule } from "@/engine/schedule";
 import type { Graph, NodeOutcome, Value } from "@/engine/types";
 import { EMPTY_GRAPH } from "@/engine/types";
@@ -96,6 +96,11 @@ describe("random graphs", () => {
     const spots = [...at.values()];
     for (const a of spots) for (const b of spots) if (a !== b && a.x === b.x) expect(Math.abs(a.y - b.y)).toBeGreaterThanOrEqual(heightOf("ai.text"));
     expect(topoOrder(g.nodes, g.edges)).not.toBeNull();
+  }), { numRuns: 100 }));
+  it("nodes added to a busy canvas never cover the ones already there", () => fc.assert(fc.property(dag, fc.integer({ min: 1, max: 4 }), ({ n, pairs }, extra) => {
+    const g = toGraph(n, pairs), old = applyAll(g, [{ do: "move", to: tidy(g) }]), fresh = Array.from({ length: extra }, (_, i) => `new${i}`), both = applyAll(old, fresh.map((id) => ({ do: "add" as const, id, type: "ai.text" })));
+    const moved = clearOf(both, tidy(both, new Set(fresh), { x: 380, y: 0 }));
+    for (const m of moved) for (const o of old.nodes) if (Math.abs(m.x - o.x) < 340) expect(Math.abs(m.y - o.y)).toBeGreaterThanOrEqual(heightOf("ai.text"));
   }), { numRuns: 100 }));
 });
 

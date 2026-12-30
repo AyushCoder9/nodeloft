@@ -1,7 +1,7 @@
 import { MODELS } from "@/ai/models";
 import { applyCommand, CommandError, type Command } from "@/engine/commands";
 import { checkGraph, type Issue, typesFit } from "@/engine/graph";
-import { tidy } from "@/engine/layout";
+import { clearOf, tidy } from "@/engine/layout";
 import type { Graph, NodeDef, NodeOutcome } from "@/engine/types";
 import { getDef, NODE_DEFS, portsOf, toText } from "@/nodes/defs";
 import { templateById } from "@/templates";
@@ -114,7 +114,7 @@ export class AgentSession {
     if (!fresh.size) return;
     const old = this.start.nodes, near = old.filter((n) => this.graph.edges.some((e) => (e.from === n.id && fresh.has(e.to)) || (e.to === n.id && fresh.has(e.from))));
     const origin = !old.length ? { x: 0, y: 0 } : near.length ? { x: Math.max(...near.map((n) => n.x)) + 380, y: Math.min(...near.map((n) => n.y)) } : { x: Math.min(...old.map((n) => n.x)), y: Math.max(...old.map((n) => n.y)) + 420 };
-    this.apply({ do: "move", to: tidy(this.graph, fresh, origin) });
+    this.apply({ do: "move", to: clearOf(this.graph, tidy(this.graph, fresh, origin)) });
   }
 
   issues(): Issue[] { return this.graph.nodes.length ? checkGraph(this.graph) : []; }
