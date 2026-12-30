@@ -153,5 +153,5 @@ test("edits made offline are kept and saved later", async ({ page, context }) =>
 test("the tour page has its video, captions, chapters and link preview", async ({ page, request }) => {
   await page.goto("/watch"); await expect(page.getByRole("heading", { level: 1 })).toBeVisible(); await expect(page.getByRole("button", { name: /The agent builds it/ })).toBeVisible();
   const part = await request.get("/video/nodeloft-walkthrough.mp4", { headers: { range: "bytes=0-99" } }); expect(part.status()).toBe(206); expect(part.headers()["content-type"]).toBe("video/mp4");
-  expect(await (await request.get("/video/captions.vtt")).text()).toMatch(/^WEBVTT/); expect(await page.locator('meta[property="og:video"]').getAttribute("content")).toMatch(/\/video\/nodeloft-walkthrough\.mp4$/);
+  expect(await (await request.get("/video/captions.vtt")).text()).toMatch(/^WEBVTT/); expect(await page.locator('meta[property="og:video"]').getAttribute("content")).toMatch(/^https?:\/\/.+\/video\/nodeloft-walkthrough\.mp4$/);
 });

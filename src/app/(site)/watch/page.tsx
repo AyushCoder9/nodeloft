@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { env } from "@/server/env";
 import { Tour } from "@/site/tour";
 import { StartButton } from "@/ui/start";
 
@@ -6,7 +7,7 @@ export const dynamic = "force-static";
 const title = "Watch the tour", description = "Nodeloft in under two minutes: ask for a workflow, watch the agent build it, change one thing and share it as an app, an API or a tool for Claude.", file = "/video/nodeloft-walkthrough.mp4", poster = { url: "/video/poster.jpg", width: 1920, height: 1080, alt: "A sentence turned into a workflow of connected nodes" };
 export const metadata: Metadata = {
   title, description, alternates: { canonical: "/watch" },
-  openGraph: { siteName: "Nodeloft", type: "video.other", title: "Nodeloft in under two minutes", description, url: "/watch", images: [poster], videos: [{ url: file, type: "video/mp4", width: 1920, height: 1080 }] },
+  openGraph: { siteName: "Nodeloft", type: "video.other", title: "Nodeloft in under two minutes", description, url: "/watch", images: [poster], videos: [{ url: env.url + file, type: "video/mp4", width: 1920, height: 1080 }] },
   twitter: { card: "summary_large_image", title: "Nodeloft in under two minutes", description, images: [poster] },
 };
 

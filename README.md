@@ -57,8 +57,8 @@ flowchart LR
   you --> agent[Agent]
   agent -- typed edits --> check{Checker}
   canvas -- typed edits --> check
-  check --> graph[(Workflow)]
-  graph --> engine[Engine]
+  check --> flow[(Workflow)]
+  flow --> engine[Engine]
   app([App page]) --> engine
   api([API]) --> engine
   mcp([Claude, MCP]) --> engine
